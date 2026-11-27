@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<!--
+  Mohammad Othman — portfolio
+  ───────────────────────────
+  To finish setting it up, edit the PROFILE object near the top of the <script> at the bottom of this file:
+    email     → your email address (the Email buttons stay hidden until you fill it in)
+    linkedin  → your LinkedIn URL (hidden until filled in)
+    resume    → the file name of your CV PDF. Upload that PDF next to this index.html.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Othman | Software Engineering Student</title>
+<meta name="description" content="Fourth-year software engineering student at Azrieli College in Jerusalem. Online multiplayer games in Unity, full-stack web apps in React, and machine learning from scratch in Python.">
+<meta property="og:title" content="Mohammad Othman | Software Engineering Student">
+<meta property="og:description" content="Games in Unity, web apps in React, machine learning from scratch. Play the level built from my name.">
+<meta name="theme-color" content="#E4E8EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='4' width='22' height='24' rx='4' fill='%23F2B400' stroke='%2317202B' stroke-width='2.5'/%3E%3Crect x='10' y='10' width='14' height='7' rx='1.5' fill='%2317202B'/%3E%3Crect x='18' y='12' width='4' height='3' fill='%23F2B400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script>
+  /* Set the theme before first paint so the page never flashes the wrong colours. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('mo-theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #E4E8EC;
+    --surface: #F3F5F7;
+    --ink: #17202B;
+    --muted: #536070;
+    --line: #C2CAD3;
+    --hazard: #F2B400;
+    --on-hazard: #17202B;
+    --link: #2443C9;
+    --grid: rgba(23, 32, 43, 0.06);
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg: #121923;
+    --surface: #1A2330;
+    --ink: #E6EBF1;
+    --muted: #98A4B4;
+    --line: #2C3849;
+    --hazard: #F2B400;
+    --on-hazard: #17202B;
+    --link: #9DB0FF;
+    --grid: rgba(230, 235, 241, 0.05);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 1rem; top: -3rem; z-index: 50; background: var(--hazard); color: var(--on-hazard); padding: 0.5rem 1rem; border-radius: 6px; font-weight: 700; }
+  .skip:focus { top: 0.75rem; }
+
+  /* ── Type ─────────────────────────────── */
+  .display, h2, h3 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.012em; }
+  h2 { font-size: clamp(2rem, 4.4vw, 2.75rem); line-height: 1.05; margin: 0 0 0.6rem; }
+  h3 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.12; margin: 0; }
+  h4 { font-size: 1.0625rem; font-weight: 700; margin: 0 0 0.6rem; }
+  .muted { color: var(--muted); }
+  .section-intro { max-width: 58ch; margin: 0 0 2rem; color: var(--muted); }
+
+  /* ── Buttons ──────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.55em;
+    font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2;
+    padding: 0.72em 1.15em; border-radius: 6px;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    text-decoration: none; cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, transform 0.1s;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 1.1em; height: 1.1em; flex: none; }
+  .btn-primary { background: var(--hazard); border-color: var(--hazard); color: var(--on-hazard); }
+  .btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn-small { font-size: 0.92rem; padding: 0.5em 0.85em; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  /* ── Top bar ──────────────────────────── */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.9rem; }
+  .brand { font-stretch: 125%; font-weight: 800; font-size: 1.05rem; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .nav-links { display: flex; gap: 1.4rem; }
+  .nav-links a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.98rem; }
+  .nav-links a:hover { text-decoration: underline; }
+  .icon-btn {
+    display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem;
+    border-radius: 6px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--ink); }
+  .icon-btn svg { width: 1.2rem; height: 1.2rem; }
+  [data-theme="dark"] .icon-sun, :root:not([data-theme="dark"]) .icon-moon { display: none; }
+  @media (max-width: 760px) { .nav-links { display: none; } .top .btn-label-long { display: none; } }
+
+  /* ── Hero level ───────────────────────── */
+  .stage { position: relative; background: var(--surface); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 340px; touch-action: none; }
+  .stage canvas:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; border-radius: 0; }
+  .prize {
+    position: absolute; top: 1rem; right: 1rem; max-width: 20rem;
+    background: var(--bg); border: 2px solid var(--ink); border-radius: 10px; padding: 1rem;
+    box-shadow: 6px 6px 0 var(--hazard);
+  }
+  .prize p { margin: 0 0 0.75rem; font-weight: 600; }
+  .hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding-block: 0.75rem; font-size: 0.92rem; color: var(--muted); min-height: 3.6rem; }
+  .hud-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+  @media (max-width: 600px) { .state-readout { display: none; } }
+  .hud kbd {
+    font: inherit; font-weight: 700; font-size: 0.82rem; color: var(--ink);
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0.05em 0.4em; background: var(--surface);
+  }
+  .state-readout b { color: var(--ink); display: inline-block; min-width: 3.2em; }
+  .pad { display: none; gap: 0.5rem; padding-bottom: 0.75rem; }
+  .pad.on { display: flex; }
+  .pad button {
+    flex: 1; font: inherit; font-weight: 700; padding: 0.9rem 0; border-radius: 8px;
+    border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .pad button.hold { background: var(--hazard); color: var(--on-hazard); border-color: var(--hazard); }
+
+  /* ── Intro ────────────────────────────── */
+  .intro { padding-block: clamp(2rem, 5vw, 3.25rem) clamp(3rem, 7vw, 4.5rem); }
+  .intro h1 { margin: 0 0 0.5rem; font-size: 1.0625rem; font-weight: 700; color: var(--muted); }
+  .lede { font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.38; max-width: 40ch; margin: 0 0 1rem; font-weight: 500; }
+  .intro .sub { max-width: 58ch; margin: 0 0 1.75rem; color: var(--muted); }
+
+  /* ── Sections ─────────────────────────── */
+  .block { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); }
+
+  /* ── Projects ─────────────────────────── */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .chip {
+    font: inherit; font-size: 0.95rem; font-weight: 600; line-height: 1.2;
+    padding: 0.45em 0.95em; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  }
+  .chip:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .filter-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; min-height: 2.2rem; margin-bottom: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+  .filter-status .clear { font: inherit; font-size: 0.95rem; font-weight: 700; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
+  .empty { padding: 1.5rem 0; color: var(--muted); }
+
+  .proj { border-top: 2px solid var(--ink); padding-block: 1.75rem 2rem; }
+  .proj-list .proj:last-of-type { border-bottom: 2px solid var(--ink); }
+  .proj-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: start; }
+  .proj .kicker { margin: 0.35rem 0 0; font-weight: 600; color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.35rem 1.75rem; margin: 0.9rem 0 0; font-size: 0.95rem; }
+  .facts div { display: flex; gap: 0.45rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .badge {
+    display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 0.15em 0.6em; border-radius: 4px;
+    color: var(--on-hazard);
+    background: repeating-linear-gradient(-45deg, var(--hazard) 0 8px, color-mix(in srgb, var(--hazard) 78%, #fff) 8px 16px);
+  }
+  .proj .summary { max-width: 64ch; margin: 1rem 0 1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
+  .tags li { font-size: 0.85rem; font-weight: 600; padding: 0.2em 0.6em; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+  .tags li.match { background: var(--hazard); border-color: var(--hazard); color: var(--on-hazard); }
+  .proj-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .toggle .chev { transition: transform 0.2s; }
+  .toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { .toggle .chev { transition: none; } }
+
+  .details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem 2.75rem; margin-top: 1.75rem; }
+  .details ul.built { margin: 0; padding-left: 1.15rem; }
+  .details ul.built li { margin-bottom: 0.55rem; max-width: 60ch; }
+  .details ul.built li::marker { color: var(--muted); }
+  .details .team-note { font-size: 0.92rem; color: var(--muted); margin-top: 1rem; }
+  .details.open { animation: reveal 0.22s ease-out; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .details.open { animation: none; } }
+  @media (max-width: 880px) { .details { grid-template-columns: 1fr; } .proj-head { grid-template-columns: 1fr; } }
+
+  /* Demos */
+  .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+  .demo h4 { margin-bottom: 0.25rem; }
+  .demo .note { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; }
+  .ctrl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 2rem; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; font-size: 0.95rem; }
+  .ctrl output { font-weight: 700; text-align: right; }
+  input[type="range"] { width: 100%; accent-color: var(--ink); }
+  .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; margin-bottom: 0.5rem; }
+  .seg button { font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.4em 0.9em; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  .seg button + button { border-left: 1.5px solid var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .who { font-size: 0.9rem; margin: 0 0 1rem; }
+
+  .rank { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
+  .rank li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) 5.5rem 2.8rem; align-items: center; gap: 0.6rem; padding: 0.5rem 0.6rem; background: var(--bg); border-radius: 6px; font-size: 0.92rem; }
+  .rank .pos { font-weight: 800; color: var(--muted); }
+  .rank .nm { font-weight: 700; }
+  .rank .why { display: block; font-size: 0.82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { height: 0.55rem; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--hazard); border-radius: inherit; transition: width 0.25s; }
+  .rank .pct { text-align: right; font-weight: 700; }
+  .rank li:first-child { outline: 2px solid var(--ink); }
+
+  .tree { width: 100%; height: auto; margin-top: 0.5rem; }
+  .tree .edge { stroke: var(--line); stroke-width: 2; fill: none; }
+  .tree .edge.on { stroke: var(--ink); stroke-width: 3.5; }
+  .tree .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+  .tree .node text { fill: var(--muted); font: 600 12.5px "Archivo", system-ui, sans-serif; }
+  .tree .node.on rect { stroke: var(--ink); stroke-width: 2.5; }
+  .tree .node.on text { fill: var(--ink); }
+  .tree .node.leaf.on rect { fill: var(--hazard); stroke: var(--hazard); }
+  .tree .node.leaf.on text { fill: var(--on-hazard); }
+  .tree .lbl { fill: var(--muted); font: 600 11px "Archivo", system-ui, sans-serif; }
+  .verdict { margin: 0.75rem 0 0; font-size: 1.05rem; }
+  .verdict b { font-stretch: 125%; }
+
+  .sm { width: 100%; height: auto; }
+  .sm .edge { stroke: var(--line); stroke-width: 2; fill: none; }
+  .sm .node rect { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; transition: fill 0.12s; }
+  .sm .node text { fill: var(--ink); font: 700 13px "Archivo", system-ui, sans-serif; }
+  .sm .node.on rect { fill: var(--hazard); stroke: var(--hazard); }
+  .sm .node.on text { fill: var(--on-hazard); }
+  .sm marker path { fill: var(--muted); }
+
+  .video { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+  .video button { all: unset; cursor: pointer; position: absolute; inset: 0; display: grid; place-items: center; }
+  .video button:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+  .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .video .play {
+    position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--hazard); color: var(--on-hazard); font-weight: 800; padding: 0.7rem 1.1rem; border-radius: 8px;
+    box-shadow: 4px 4px 0 #17202B;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.6rem; }
+  .shots button { all: unset; cursor: zoom-in; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--line); }
+  .shots button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .shots img { width: 100%; height: 100%; object-fit: cover; }
+  dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); }
+  dialog.lightbox::backdrop { background: rgba(10, 14, 20, 0.82); }
+  dialog.lightbox img { border-radius: 8px; max-height: 82vh; width: auto; margin: 0 auto; }
+  dialog.lightbox .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.6rem; color: #E6EBF1; }
+  dialog.lightbox .btn { border-color: #E6EBF1; color: #E6EBF1; }
+  dialog.lightbox .btn:hover { background: #E6EBF1; color: #17202B; }
+
+  /* ── Skills ───────────────────────────── */
+  .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 2.5rem; }
+  .skill-groups h3 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .skill {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font: inherit; font-size: 0.95rem; font-weight: 600; line-height: 1.2;
+    padding: 0.42em 0.7em; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  button.skill { cursor: pointer; border-color: var(--ink); }
+  button.skill:hover { background: var(--ink); color: var(--bg); }
+  .skill .n { font-size: 0.78rem; font-weight: 800; min-width: 1.35em; height: 1.35em; display: inline-grid; place-items: center; border-radius: 99px; background: var(--hazard); color: var(--on-hazard); }
+  .skills-foot { margin-top: 1.75rem; font-size: 0.95rem; color: var(--muted); }
+
+  /* ── Education ────────────────────────── */
+  .edu { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 2rem 3rem; }
+  .edu .school { font-stretch: 125%; font-weight: 800; font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.35rem; }
+  .edu .degree { margin: 0 0 1.25rem; font-weight: 600; }
+  .years { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0.5rem 0 0.4rem; max-width: 22rem; }
+  .years span { height: 0.6rem; border-radius: 2px; background: var(--line); }
+  .years span.done { background: var(--ink); }
+  .years span.now { background: repeating-linear-gradient(-45deg, var(--hazard) 0 6px, var(--ink) 6px 12px); }
+  .years-legend { font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; max-width: 22rem; }
+  .courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2rem; }
+  .courses h3 { font-size: 1.02rem; font-stretch: 100%; font-weight: 700; margin-bottom: 0.5rem; }
+  .courses ul { margin: 0; padding-left: 1.1rem; }
+  .courses li { margin-bottom: 0.25rem; }
+  @media (max-width: 780px) { .edu { grid-template-columns: 1fr; } }
+
+  /* ── Contact ──────────────────────────── */
+  .contact { background: var(--ink); color: var(--bg); border-top: 0; }
+  .contact h2 { color: var(--bg); }
+  .contact p { max-width: 52ch; color: color-mix(in srgb, var(--bg) 78%, var(--ink)); margin: 0 0 1.75rem; }
+  .contact .btn { border-color: var(--bg); color: var(--bg); }
+  .contact .btn:hover { background: var(--bg); color: var(--ink); }
+  .contact .btn-primary { background: var(--hazard); border-color: var(--hazard); color: var(--on-hazard); }
+  .contact .btn-primary:hover { background: var(--bg); border-color: var(--bg); color: var(--ink); }
+  footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--ink)); font-size: 0.9rem; padding-block: 0 2rem; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+    background: var(--ink); color: var(--bg); padding: 0.65rem 1rem; border-radius: 8px; font-weight: 600; z-index: 60;
+    box-shadow: 4px 4px 0 var(--hazard);
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Mohammad Othman</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn-primary btn-small resume-link" href="Mohammad_Othman_CV.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      <span>Resume<span class="btn-label-long"> (PDF)</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ── Hero: a playable level made of my name ── -->
+  <div id="top" class="stage" aria-label="Mini game">
+    <canvas id="level" tabindex="0" role="application"
+      aria-label="Playable mini game. A small robot starts on the letters of the name Mohammad Othman and fights 10 enemy robots in a factory. Arrow keys or A and D move, Space jumps, J swings, Shift dashes, Escape stops."></canvas>
+    <div class="prize" id="prize" hidden>
+      <p id="win-text">All 10 robots down. My resume is one click away.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-small resume-link" href="Mohammad_Othman_CV.pdf" download>Download resume</a>
+        <button class="btn btn-small" id="play-again" type="button">Play again</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hud">
+      <div class="hud-left">
+        <button class="btn btn-primary btn-small" id="play" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span id="play-label">Play the level</span>
+        </button>
+        <span id="hud-hint">My name is where the level starts. Defeat all 10 robots in the factory to finish.</span>
+        <span id="hud-keys" hidden><kbd>←</kbd> <kbd>→</kbd> move &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>J</kbd> or click to swing &nbsp; <kbd>Shift</kbd> dash &nbsp; <kbd>↓</kbd> drop &nbsp; <kbd>Esc</kbd> stop</span>
+        <span id="hud-touch" hidden>Use the buttons below.</span>
+      </div>
+      <span class="state-readout" aria-hidden="true">Robot state: <b id="robot-state">Idle</b></span>
+    </div>
+    <div class="pad" id="pad" aria-hidden="true">
+      <button type="button" data-key="left">Left</button>
+      <button type="button" data-key="right">Right</button>
+      <button type="button" data-key="dash">Dash</button>
+      <button type="button" data-key="swing">Swing</button>
+      <button type="button" data-key="jump">Jump</button>
+    </div>
+  </div>
+  <div class="sr-only" aria-live="polite" id="live"></div>
+
+  <!-- ── Intro ── -->
+  <section class="intro">
+    <div class="wrap">
+      <h1>Mohammad Othman, software engineering student</h1>
+      <p class="lede">I'm a fourth-year software engineering student at Azrieli College in Jerusalem. I build online multiplayer games in Unity and full-stack web apps in React.</p>
+      <p class="sub">I'm looking for a student or junior software engineer position. Below are four projects, from a final-year co-op game to a web app that a real elderly home uses.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary resume-link" href="Mohammad_Othman_CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download resume
+        </a>
+        <a class="btn" href="https://github.com/Mohammad-Othman-del" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          GitHub profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Projects ── -->
+  <section class="block" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <h2 id="projects-h">Projects</h2>
+      <p class="section-intro">Open a project for what I built and a small interactive demo. Filter by area, or pick a skill further down to see where I used it.</p>
+
+      <div class="filters" role="group" aria-label="Filter projects by area">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="games" aria-pressed="false">Games</button>
+        <button class="chip" type="button" data-cat="web" aria-pressed="false">Web</button>
+        <button class="chip" type="button" data-cat="ml" aria-pressed="false">Machine learning</button>
+      </div>
+      <div class="filter-status" aria-live="polite">
+        <span id="filter-count">Showing all 4 projects</span>
+        <button class="clear" id="clear-skill" type="button" hidden>Clear skill filter</button>
+      </div>
+
+      <div class="proj-list">
+
+        <!-- Metroidvania -->
+        <article class="proj" id="p-metroidvania" data-cat="games"
+          data-skills="C#|Unity|URP|Netcode for GameObjects|Unity Relay & Lobby|Cinemachine|Git|Git LFS">
+          <div class="proj-head">
+            <div>
+              <h3>Metroidvania Game</h3>
+              <p class="kicker">Final-year capstone project</p>
+              <dl class="facts">
+                <div><dt>When</dt><dd>2026 to present</dd></div>
+                <div><dt>Team</dt><dd>2 developers and a faculty advisor</dd></div>
+                <div><dt>Status</dt><dd><span class="badge">In progress</span></dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="summary">A 2.5D online co-op Metroidvania in Unity 6. Two robots with opposite strengths, one agile and one heavy, explore an industrial mega-factory together, solve co-op puzzles and fight bosses. Solo players get an AI companion.</p>
+          <ul class="tags"><li>C#</li><li>Unity 6</li><li>URP</li><li>Netcode for GameObjects</li><li>Unity Relay &amp; Lobby</li><li>Cinemachine</li><li>Input System</li><li>Git LFS</li></ul>
+          <div class="proj-actions">
+            <button class="btn btn-small toggle" type="button" aria-expanded="false" aria-controls="d-metroidvania">
+              <span class="t-label">Show details</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <a class="btn btn-small" href="https://github.com/Mohammad-Othman-del/Metroidvania_Game" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div class="details" id="d-metroidvania" hidden>
+            <div>
+              <h4>What I built</h4>
+              <ul class="built">
+                <li>A kinematic collide-and-slide character controller that handles slopes, wall detection, ground snapping and one-way platforms.</li>
+                <li>A state machine for player behaviour: idle, run, jump, fall and dodge.</li>
+                <li>Online co-op through Unity Relay and Lobby. The host shares a join code, nobody has to open ports, and the game recovers cleanly when a partner disconnects or crashes.</li>
+                <li>An input-provider interface, so a local player, the AI companion or a remote player can drive the same character without changing its code.</li>
+                <li>A smooth side-scrolling camera, character switching for testing, and an in-game debug panel that tunes movement values while the game runs.</li>
+              </ul>
+            </div>
+            <div class="demo">
+              <h4>State machine, live</h4>
+              <p class="note">The robot at the top of this page runs on a small JavaScript version of the same idea, now with a swing attack. Its current state lights up here while you play.</p>
+              <svg class="sm" viewBox="0 0 400 236" role="img" aria-label="State diagram with six states: Idle, Run, Jump, Fall, Dash and Swing, and the transitions between them. Swing can start from any state.">
+                <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+                <path class="edge" d="M58 68 V146" marker-end="url(#arr)" marker-start="url(#arr)"/>
+                <path class="edge" d="M96 50 H150" marker-end="url(#arr)"/>
+                <path class="edge" d="M96 156 L152 70" marker-end="url(#arr)"/>
+                <path class="edge" d="M190 68 V146" marker-end="url(#arr)"/>
+                <path class="edge" d="M152 172 H98" marker-end="url(#arr)"/>
+                <path class="edge" d="M152 156 L96 70" marker-end="url(#arr)"/>
+                <path class="edge" d="M228 50 H286" marker-end="url(#arr)"/>
+                <path class="edge" d="M290 68 L226 150" marker-end="url(#arr)"/>
+                <path class="edge" d="M286 172 H230" marker-end="url(#arr)" marker-start="url(#arr)"/>
+                <g class="node" data-state="Idle"><rect x="20" y="32" width="76" height="36" rx="8"/><text x="58" y="55" text-anchor="middle">Idle</text></g>
+                <g class="node" data-state="Run"><rect x="20" y="146" width="76" height="36" rx="8"/><text x="58" y="169" text-anchor="middle">Run</text></g>
+                <g class="node" data-state="Jump"><rect x="152" y="32" width="76" height="36" rx="8"/><text x="190" y="55" text-anchor="middle">Jump</text></g>
+                <g class="node" data-state="Fall"><rect x="152" y="146" width="76" height="36" rx="8"/><text x="190" y="169" text-anchor="middle">Fall</text></g>
+                <g class="node" data-state="Dash"><rect x="288" y="32" width="76" height="36" rx="8"/><text x="326" y="55" text-anchor="middle">Dash</text></g>
+                <g class="node" data-state="Swing"><rect x="288" y="146" width="76" height="36" rx="8"/><text x="326" y="169" text-anchor="middle">Swing</text></g>
+                <text x="326" y="204" text-anchor="middle" style="fill:var(--muted);font:600 11px Archivo,system-ui,sans-serif">from any state</text>
+              </svg>
+              <button class="btn btn-small" type="button" id="goto-level">Play the level</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Volunteer Management System -->
+        <article class="proj" id="p-volunteer" data-cat="web"
+          data-skills="TypeScript|JavaScript|React|Redux Toolkit|React Query|Firebase|Tailwind CSS|Vite|i18next|HTML & CSS|Git">
+          <div class="proj-head">
+            <div>
+              <h3>Volunteer Management System</h3>
+              <p class="kicker">For Neveh Horim, an elderly home in Jerusalem</p>
+              <dl class="facts">
+                <div><dt>When</dt><dd>Apr to Sep 2025</dd></div>
+                <div><dt>Team</dt><dd>4 developers</dd></div>
+                <div><dt>Course</dt><dd>Software Engineering in the Service of the Community</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="summary">A web app that runs an elderly home's volunteer program. Managers schedule sessions, approve volunteer requests, track attendance and match volunteers with residents. Volunteers browse open sessions, sign up and log their attendance.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>Redux Toolkit</li><li>React Query</li><li>Firebase</li><li>Tailwind CSS</li><li>Vite</li><li>i18next</li></ul>
+          <div class="proj-actions">
+            <button class="btn btn-small toggle" type="button" aria-expanded="false" aria-controls="d-volunteer">
+              <span class="t-label">Show details</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <a class="btn btn-small" href="https://github.com/Mohammad-Othman-del/Volunteer-Management-System" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div class="details" id="d-volunteer" hidden>
+            <div>
+              <h4>What we built</h4>
+              <ul class="built">
+                <li>Role-based access, with separate dashboards and permissions for managers and volunteers.</li>
+                <li>A calendar with recurring sessions for music, gardening, crafts, art and baking, plus request approval and attendance tracking.</li>
+                <li>Configurable matching rules that weigh language, availability, skills, hobbies, age, gender preferences and visit history.</li>
+                <li>Real-time updates through Firebase, PDF reports, and CSV import and export.</li>
+                <li>A full Hebrew and English interface with right-to-left layout.</li>
+              </ul>
+              <p class="team-note">Built with three teammates for a real client, from requirements to a working system.</p>
+            </div>
+            <div class="demo" id="match-demo">
+              <h4>Try the matching idea</h4>
+              <p class="note">Sample data. Choose a resident and decide what matters most. The volunteers re-rank as you go.</p>
+              <div class="seg" role="group" aria-label="Resident">
+                <button type="button" data-res="0" aria-pressed="true">Resident A</button>
+                <button type="button" data-res="1" aria-pressed="false">Resident B</button>
+              </div>
+              <p class="who" id="res-desc"></p>
+              <div class="ctrl"><label for="w-lang">Language</label><input type="range" id="w-lang" min="0" max="5" value="4"><output for="w-lang">4</output></div>
+              <div class="ctrl"><label for="w-time">Availability</label><input type="range" id="w-time" min="0" max="5" value="3"><output for="w-time">3</output></div>
+              <div class="ctrl"><label for="w-hob">Shared hobbies</label><input type="range" id="w-hob" min="0" max="5" value="2"><output for="w-hob">2</output></div>
+              <ol class="rank" id="rank" aria-live="polite"></ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- VAULT & VAULT -->
+        <article class="proj" id="p-vault" data-cat="games"
+          data-skills="C#|Unity|URP|ProBuilder|Git">
+          <div class="proj-head">
+            <div>
+              <h3>VAULT &amp; VAULT</h3>
+              <p class="kicker">3D first-person parkour game</p>
+              <dl class="facts">
+                <div><dt>When</dt><dd>May to Aug 2026</dd></div>
+                <div><dt>Role</dt><dd>Project lead</dd></div>
+                <div><dt>Team</dt><dd>4 developers</dd></div>
+                <div><dt>Course</dt><dd>3D Interactive Development &amp; Game Design</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="summary">A cyberpunk parkour game. You break into an underground vault, grab a data fragment and escape a pursuer bot by wall-running, climbing, swinging on bars and sliding. Three levels, each with a speedrun rank to chase.</p>
+          <ul class="tags"><li>C#</li><li>Unity</li><li>URP</li><li>ProBuilder</li><li>Level design</li><li>Lighting</li></ul>
+          <div class="proj-actions">
+            <button class="btn btn-small toggle" type="button" aria-expanded="false" aria-controls="d-vault">
+              <span class="t-label">Show details</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <a class="btn btn-small" href="https://www.youtube.com/watch?v=-eIDERGnmZ0" target="_blank" rel="noopener">Watch on YouTube</a>
+            <a class="btn btn-small" href="https://github.com/Mohammad-Othman-del/Vault-And-Vault" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div class="details" id="d-vault" hidden>
+            <div>
+              <h4>What I built</h4>
+              <ul class="built">
+                <li>Led the four-person team and owned level design and environment art for all three levels.</li>
+                <li>Built the lighting, skybox, god rays and alarm lights that set the mood.</li>
+                <li>Built the dialogue system: timed auto-advance, character images and scripted triggers.</li>
+                <li>Built the checkpoints, loading screen, level transitions and map boundaries.</li>
+                <li>Redesigned the main menu and added turning controls while wall-running and climbing.</li>
+              </ul>
+            </div>
+            <div class="demo">
+              <h4>Gameplay</h4>
+              <div class="video" id="vault-video">
+                <button type="button" aria-label="Play the VAULT &amp; VAULT gameplay video">
+                  <img src="https://img.youtube.com/vi/-eIDERGnmZ0/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+                  <span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play video</span>
+                </button>
+              </div>
+              <div class="shots" id="vault-shots">
+                <button type="button" data-full="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/Parkour.png" aria-label="Enlarge screenshot: wall-running"><img loading="lazy" alt="Wall-running" src="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/Parkour.png"></button>
+                <button type="button" data-full="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/Chasing%201.png" aria-label="Enlarge screenshot: the pursuer bot"><img loading="lazy" alt="The pursuer bot" src="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/Chasing%201.png"></button>
+                <button type="button" data-full="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/Gameplay%201.png" aria-label="Enlarge screenshot: a vault level"><img loading="lazy" alt="A vault level" src="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/Gameplay%201.png"></button>
+                <button type="button" data-full="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/LevelCompleteRank.png" aria-label="Enlarge screenshot: level complete with rank S"><img loading="lazy" alt="Level complete, rank S" src="https://media.githubusercontent.com/media/Mohammad-Othman-del/Vault-And-Vault/main/Media/LevelCompleteRank.png"></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Personality Prediction -->
+        <article class="proj" id="p-personality" data-cat="ml"
+          data-skills="Python|NumPy|pandas|Jupyter|Decision trees|Random forest|AdaBoost|Git">
+          <div class="proj-head">
+            <div>
+              <h3>Personality Prediction</h3>
+              <p class="kicker">Machine learning from scratch</p>
+              <dl class="facts">
+                <div><dt>When</dt><dd>Oct to Nov 2025</dd></div>
+                <div><dt>Team</dt><dd>Solo</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="summary">Three classic classifiers written from the ground up in Python, then compared on predicting whether a person is an introvert, an extrovert or an ambivert from 29 behavioural traits.</p>
+          <ul class="tags"><li>Python</li><li>NumPy</li><li>pandas</li><li>Jupyter</li><li>Decision trees</li><li>Random forest</li><li>AdaBoost</li></ul>
+          <div class="proj-actions">
+            <button class="btn btn-small toggle" type="button" aria-expanded="false" aria-controls="d-personality">
+              <span class="t-label">Show details</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <a class="btn btn-small" href="https://github.com/Mohammad-Othman-del/Personality_Prediction_Model" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div class="details" id="d-personality" hidden>
+            <div>
+              <h4>What I built</h4>
+              <ul class="built">
+                <li>A decision tree that chooses its splits by Gini impurity.</li>
+                <li>A random forest, where every tree trains on a random sample of the rows and features.</li>
+                <li>AdaBoost, which trains small trees one after another, each focusing on the mistakes of the ones before it.</li>
+                <li>A 60/30/10 train, validation and test split over 20,000 records, with my own accuracy, macro F1 and per-class precision and recall.</li>
+              </ul>
+              <p class="team-note">No machine learning library for the models themselves: every split, vote and weight update is my own code.</p>
+            </div>
+            <div class="demo" id="tree-demo">
+              <h4>Follow a decision tree</h4>
+              <p class="note">A hand-written three-question tree for illustration. The real models learn their splits from the data.</p>
+              <div class="ctrl"><label for="t-social">Social energy</label><input type="range" id="t-social" min="0" max="10" value="7"><output for="t-social">7</output></div>
+              <div class="ctrl"><label for="t-alone">Time alone</label><input type="range" id="t-alone" min="0" max="10" value="4"><output for="t-alone">4</output></div>
+              <div class="ctrl"><label for="t-talk">Talkativeness</label><input type="range" id="t-talk" min="0" max="10" value="8"><output for="t-talk">8</output></div>
+              <svg class="tree" viewBox="0 0 400 230" role="img" aria-labelledby="tree-verdict">
+                <path class="edge" data-e="root-L" d="M200 46 L104 104"/>
+                <path class="edge" data-e="root-R" d="M200 46 L296 104"/>
+                <path class="edge" data-e="L-LL" d="M104 132 L52 186"/>
+                <path class="edge" data-e="L-LR" d="M104 132 L152 186"/>
+                <path class="edge" data-e="R-RL" d="M296 132 L248 186"/>
+                <path class="edge" data-e="R-RR" d="M296 132 L348 186"/>
+                <text class="lbl" x="136" y="70">yes</text><text class="lbl" x="250" y="70">no</text>
+                <text class="lbl" x="56" y="160">yes</text><text class="lbl" x="134" y="160">no</text>
+                <text class="lbl" x="250" y="160">yes</text><text class="lbl" x="328" y="160">no</text>
+                <g class="node" data-n="root"><rect x="122" y="14" width="156" height="32" rx="7"/><text x="200" y="35" text-anchor="middle">Social energy above 6?</text></g>
+                <g class="node" data-n="L"><rect x="30" y="104" width="148" height="30" rx="7"/><text x="104" y="124" text-anchor="middle">Talkativeness above 5?</text></g>
+                <g class="node" data-n="R"><rect x="226" y="104" width="140" height="30" rx="7"/><text x="296" y="124" text-anchor="middle">Time alone above 6?</text></g>
+                <g class="node leaf" data-n="LL"><rect x="8" y="186" width="88" height="30" rx="7"/><text x="52" y="206" text-anchor="middle">Extrovert</text></g>
+                <g class="node leaf" data-n="LR"><rect x="108" y="186" width="88" height="30" rx="7"/><text x="152" y="206" text-anchor="middle">Ambivert</text></g>
+                <g class="node leaf" data-n="RL"><rect x="204" y="186" width="88" height="30" rx="7"/><text x="248" y="206" text-anchor="middle">Introvert</text></g>
+                <g class="node leaf" data-n="RR"><rect x="304" y="186" width="88" height="30" rx="7"/><text x="348" y="206" text-anchor="middle">Ambivert</text></g>
+              </svg>
+              <p class="verdict" id="tree-verdict">Prediction: <b>Extrovert</b></p>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Skills ── -->
+  <section class="block" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 id="skills-h">Skills</h2>
+      <p class="section-intro">The number shows how many of my projects use each skill. Pick one to filter the project list.</p>
+      <div class="skill-groups">
+        <div>
+          <h3>Languages</h3>
+          <ul class="skill-list">
+            <li data-skill="C#"></li><li data-skill="Python"></li><li data-skill="TypeScript"></li><li data-skill="JavaScript"></li>
+            <li data-skill="C++"></li><li data-skill="C"></li><li data-skill="SQL"></li><li data-skill="HTML & CSS"></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Game development</h3>
+          <ul class="skill-list">
+            <li data-skill="Unity"></li><li data-skill="URP"></li><li data-skill="Netcode for GameObjects"></li>
+            <li data-skill="Unity Relay & Lobby"></li><li data-skill="Cinemachine"></li><li data-skill="ProBuilder"></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Web development</h3>
+          <ul class="skill-list">
+            <li data-skill="React"></li><li data-skill="Redux Toolkit"></li><li data-skill="React Query"></li><li data-skill="Firebase"></li>
+            <li data-skill="Tailwind CSS"></li><li data-skill="Vite"></li><li data-skill="i18next"></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Machine learning and data</h3>
+          <ul class="skill-list">
+            <li data-skill="NumPy"></li><li data-skill="pandas"></li><li data-skill="Jupyter"></li>
+            <li data-skill="Decision trees"></li><li data-skill="Random forest"></li><li data-skill="AdaBoost"></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul class="skill-list">
+            <li data-skill="Git"></li><li data-skill="Git LFS"></li><li data-skill="DevOps"></li>
+          </ul>
+        </div>
+      </div>
+      <p class="skills-foot">Skills without a number come from coursework rather than the projects here.</p>
+    </div>
+  </section>
+
+  <!-- ── Education ── -->
+  <section class="block" id="education" aria-labelledby="edu-h">
+    <div class="wrap">
+      <h2 id="edu-h">Education</h2>
+      <div class="edu">
+        <div>
+          <p class="school">Azrieli College of Engineering Jerusalem</p>
+          <p class="degree">B.Sc. in Software Engineering, 2022 to 2027 (expected)</p>
+          <div class="years" role="img" aria-label="Fourth year of a four-year degree, final year in progress">
+            <span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span>
+          </div>
+          <div class="years-legend"><span>2022</span><span>Final year</span><span>2027</span></div>
+          <p class="muted" style="margin-top:1.25rem">Final project: the <a href="#p-metroidvania" data-open="d-metroidvania">online co-op Metroidvania game</a>.</p>
+        </div>
+        <div class="courses">
+          <div>
+            <h3>Software engineering</h3>
+            <ul><li>Introduction to Software Engineering</li><li>Object-Oriented Design</li><li>Software Project Planning and Management</li><li>DevOps</li></ul>
+          </div>
+          <div>
+            <h3>Web and security</h3>
+            <ul><li>Web Programming</li><li>Web Application Security</li><li>Software Systems Security</li></ul>
+          </div>
+          <div>
+            <h3>Systems</h3>
+            <ul><li>Operating Systems</li><li>Computer Networks</li><li>Databases</li><li>Microprocessors</li></ul>
+          </div>
+          <div>
+            <h3>Algorithms and theory</h3>
+            <ul><li>Data Structures</li><li>Algorithms 1 and 2</li><li>Automata and Formal Languages</li><li>Computability and Complexity</li></ul>
+          </div>
+          <div>
+            <h3>AI and data</h3>
+            <ul><li>Machine Learning</li><li>Computational Learning</li><li>Probability and Statistics</li></ul>
+          </div>
+          <div>
+            <h3>Programming</h3>
+            <ul><li>C and C++</li><li>Advanced C++</li><li>3D Interactive Development</li><li>Mobile App Development Workshop</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section class="block contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Let's talk</h2>
+      <p>I'm looking for a student or junior software engineer position. Email is the fastest way to reach me, and my resume has the full picture.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary resume-link" href="Mohammad_Othman_CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download resume
+        </a>
+        <a class="btn" id="email-link" href="#" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span id="email-text">Email me</span>
+        </a>
+        <button class="btn" id="copy-email" type="button" hidden>Copy email address</button>
+        <a class="btn" id="linkedin-link" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+        <a class="btn" href="https://github.com/Mohammad-Othman-del" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year">2026</span> Mohammad Othman</div></footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <img id="lb-img" alt="">
+  <div class="lb-bar"><span id="lb-cap"></span><button class="btn btn-small" type="button" id="lb-close">Close</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ─────────────────────────────────────────────────────────
+   EDIT THESE. Empty values hide the matching buttons.
+   ───────────────────────────────────────────────────────── */
+const PROFILE = {
+  email: "",            // e.g. "mohammad.othman@example.com"
+  linkedin: "",         // e.g. "https://www.linkedin.com/in/your-profile"
+  resume: "Mohammad_Othman_CV.pdf"  // upload this PDF next to index.html
+};
+
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const live = $('#live');
+  const say = (msg) => { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 30); };
+
+  /* ── Profile wiring ─────────────────────── */
+  $$('.resume-link').forEach(a => a.setAttribute('href', PROFILE.resume));
+  if (PROFILE.email) {
+    const a = $('#email-link');
+    a.href = 'mailto:' + PROFILE.email;
+    $('#email-text').textContent = PROFILE.email;
+    a.hidden = false;
+    $('#copy-email').hidden = false;
+  }
+  if (PROFILE.linkedin) { const l = $('#linkedin-link'); l.href = PROFILE.linkedin; l.hidden = false; }
+  $('#year').textContent = new Date().getFullYear();
+
+  const toastEl = $('#toast');
+  let toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
+  }
+  $('#copy-email').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(PROFILE.email); toast('Email address copied'); }
+    catch (e) { toast(PROFILE.email); }
+  });
+
+  /* ── Theme ──────────────────────────────── */
+  const themeBtn = $('#theme-toggle');
+  function syncThemeLabel() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    $('meta[name="theme-color"]').setAttribute('content', dark ? '#121923' : '#E4E8EC');
+  }
+  syncThemeLabel();
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('mo-theme', next); } catch (e) {}
+    syncThemeLabel();
+    document.dispatchEvent(new Event('themechange'));
+  });
+
+  /* ── Project expand / collapse ──────────── */
+  function setOpen(btn, open) {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', String(open));
+    $('.t-label', btn).textContent = open ? 'Hide details' : 'Show details';
+    panel.hidden = !open;
+    panel.classList.toggle('open', open);
+  }
+  $$('.toggle').forEach(btn => btn.addEventListener('click', () => setOpen(btn, btn.getAttribute('aria-expanded') !== 'true')));
+  $$('[data-open]').forEach(a => a.addEventListener('click', () => {
+    const btn = $(`.toggle[aria-controls="${a.dataset.open}"]`);
+    if (btn) setOpen(btn, true);
+  }));
+
+  /* ── Filters: area + skill ──────────────── */
+  const projects = $$('.proj');
+  const projSkills = new Map(projects.map(p => [p, p.dataset.skills.split('|')]));
+  const filter = { cat: 'all', skill: null };
+  const catLabels = { all: 'All', games: 'Games', web: 'Web', ml: 'Machine learning' };
+
+  function applyFilter() {
+    let shown = 0;
+    projects.forEach(p => {
+      const okCat = filter.cat === 'all' || p.dataset.cat === filter.cat;
+      const okSkill = !filter.skill || projSkills.get(p).includes(filter.skill);
+      p.hidden = !(okCat && okSkill);
+      if (!p.hidden) shown++;
+      $$('.tags li', p).forEach(li => li.classList.toggle('match', !!filter.skill && tagMatches(li.textContent, filter.skill)));
+    });
+    $$('.chip[data-cat]').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.cat === filter.cat)));
+    const n = shown === 1 ? '1 project' : `${shown} projects`;
+    let text = shown === projects.length ? `Showing all ${projects.length} projects` : `Showing ${n}`;
+    if (filter.skill) text += ` that use ${filter.skill}`;
+    if (filter.cat !== 'all') text += ` in ${catLabels[filter.cat]}`;
+    $('#filter-count').textContent = text;
+    $('#clear-skill').hidden = !filter.skill;
+    const empty = $('#empty');
+    empty.hidden = shown > 0;
+    if (!shown) empty.textContent = `None of my ${catLabels[filter.cat].toLowerCase()} projects use ${filter.skill}. Clear the skill filter to see them.`;
+  }
+  function tagMatches(tag, skill) {
+    const t = tag.trim().toLowerCase(), s = skill.toLowerCase();
+    // exact name, or the same name with a version number ("Unity 6")
+    return t === s || (t.startsWith(s + ' ') && /^\d/.test(t.slice(s.length + 1)));
+  }
+  $$('.chip[data-cat]').forEach(c => c.addEventListener('click', () => { filter.cat = c.dataset.cat; applyFilter(); }));
+  $('#clear-skill').addEventListener('click', () => { filter.skill = null; applyFilter(); });
+
+  /* Skills list built from the projects, so counts never go stale */
+  $$('[data-skill]').forEach(li => {
+    const skill = li.dataset.skill;
+    const count = projects.filter(p => projSkills.get(p).includes(skill)).length;
+    if (count) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'skill';
+      b.innerHTML = `<span></span><span class="n" aria-hidden="true">${count}</span>`;
+      b.firstChild.textContent = skill;
+      b.setAttribute('aria-label', `${skill}, used in ${count} project${count > 1 ? 's' : ''}. Show them.`);
+      b.addEventListener('click', () => {
+        filter.skill = skill; filter.cat = 'all'; applyFilter();
+        $('#projects').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      });
+      li.appendChild(b);
+    } else {
+      const s = document.createElement('span');
+      s.className = 'skill'; s.textContent = skill;
+      li.appendChild(s);
+    }
+  });
+  applyFilter();
+
+  /* ── Matching demo ──────────────────────── */
+  const residents = [
+    { name: 'Resident A', langs: ['Hebrew', 'Arabic'], hobbies: ['Music', 'Gardening'], time: 'Mornings' },
+    { name: 'Resident B', langs: ['Hebrew', 'English'], hobbies: ['Art', 'Baking'], time: 'Afternoons' }
+  ];
+  const volunteers = [
+    { name: 'Noa', langs: ['Hebrew', 'English'], hobbies: ['Music', 'Art'], time: 'Afternoons' },
+    { name: 'Yousef', langs: ['Arabic', 'Hebrew'], hobbies: ['Gardening', 'Baking'], time: 'Mornings' },
+    { name: 'Dana', langs: ['English'], hobbies: ['Music', 'Gardening'], time: 'Mornings' },
+    { name: 'Rami', langs: ['Arabic'], hobbies: ['Art', 'Baking'], time: 'Afternoons' },
+    { name: 'Lior', langs: ['Hebrew'], hobbies: ['Crafts', 'Music'], time: 'Mornings' }
+  ];
+  let resIdx = 0;
+  const rankEl = $('#rank');
+  const wIn = { lang: $('#w-lang'), time: $('#w-time'), hob: $('#w-hob') };
+
+  function renderMatch() {
+    const r = residents[resIdx];
+    $('#res-desc').textContent = `Speaks ${r.langs.join(' and ')}, enjoys ${r.hobbies.join(' and ').toLowerCase()}, free in the ${r.time.toLowerCase()}.`;
+    const w = { lang: +wIn.lang.value, time: +wIn.time.value, hob: +wIn.hob.value };
+    Object.entries(wIn).forEach(([k, el]) => { el.nextElementSibling.textContent = el.value; });
+    const max = w.lang + w.time + w.hob || 1;
+    const scored = volunteers.map(v => {
+      const lang = v.langs.some(l => r.langs.includes(l)) ? 1 : 0;
+      const time = v.time === r.time ? 1 : 0;
+      const shared = v.hobbies.filter(h => r.hobbies.includes(h));
+      const hob = Math.min(shared.length / 2, 1);
+      const score = (w.lang * lang + w.time * time + w.hob * hob) / max;
+      const why = [];
+      if (lang) why.push('shared language');
+      if (time) why.push(r.time.toLowerCase());
+      if (shared.length) why.push(shared.join(', ').toLowerCase());
+      return { v, score, why: why.length ? why.join(', ') : 'no overlap' };
+    }).sort((a, b) => b.score - a.score || a.v.name.localeCompare(b.v.name));
+
+    // FLIP: remember where each row was, re-render, then animate from old to new position
+    const before = new Map($$('li', rankEl).map(li => [li.dataset.name, li.getBoundingClientRect().top]));
+    rankEl.innerHTML = '';
+    scored.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.dataset.name = s.v.name;
+      li.innerHTML = `<span class="pos">${i + 1}</span><span><span class="nm"></span><span class="why"></span></span><span class="bar"><i style="width:${Math.round(s.score * 100)}%"></i></span><span class="pct">${Math.round(s.score * 100)}%</span>`;
+      $('.nm', li).textContent = s.v.name;
+      $('.why', li).textContent = s.why;
+      rankEl.appendChild(li);
+    });
+    if (!reduceMotion.matches && before.size) {
+      $$('li', rankEl).forEach(li => {
+        const old = before.get(li.dataset.name);
+        if (old == null) return;
+        const dy = old - li.getBoundingClientRect().top;
+        if (dy) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      });
+    }
+  }
+  $$('#match-demo .seg button').forEach(b => b.addEventListener('click', () => {
+    resIdx = +b.dataset.res;
+    $$('#match-demo .seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderMatch();
+  }));
+  Object.values(wIn).forEach(el => el.addEventListener('input', renderMatch));
+  renderMatch();
+
+  /* ── Decision tree demo ─────────────────── */
+  const tIn = { social: $('#t-social'), alone: $('#t-alone'), talk: $('#t-talk') };
+  function renderTree() {
+    Object.values(tIn).forEach(el => { el.nextElementSibling.textContent = el.value; });
+    const s = +tIn.social.value, a = +tIn.alone.value, t = +tIn.talk.value;
+    let path, leaf;
+    if (s > 6) { leaf = t > 5 ? 'LL' : 'LR'; path = ['root', 'L', leaf]; }
+    else { leaf = a > 6 ? 'RL' : 'RR'; path = ['root', 'R', leaf]; }
+    const edges = path[1] === 'L' ? ['root-L', 'L-' + leaf] : ['root-R', 'R-' + leaf];
+    $$('#tree-demo .node').forEach(n => n.classList.toggle('on', path.includes(n.dataset.n)));
+    $$('#tree-demo .edge').forEach(e => e.classList.toggle('on', edges.includes(e.dataset.e)));
+    const label = { LL: 'Extrovert', LR: 'Ambivert', RL: 'Introvert', RR: 'Ambivert' }[leaf];
+    $('#tree-verdict').innerHTML = `Prediction: <b>${label}</b>`;
+  }
+  Object.values(tIn).forEach(el => el.addEventListener('input', renderTree));
+  renderTree();
+
+  /* ── Video facade + screenshots ─────────── */
+  $('#vault-video button').addEventListener('click', () => {
+    const box = $('#vault-video');
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/-eIDERGnmZ0?autoplay=1&rel=0" title="VAULT &amp; VAULT gameplay video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    $('iframe', box).focus();
+  });
+  const shots = $('#vault-shots');
+  $$('img', shots).forEach(img => {
+    const drop = () => { img.closest('button').remove(); if (!$('button', shots)) shots.remove(); };
+    if (img.complete && !img.naturalWidth) drop(); else img.addEventListener('error', drop);
+  });
+  const lb = $('#lightbox');
+  shots.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('#lb-img').src = b.dataset.full;
+    $('#lb-img').alt = $('img', b).alt;
+    $('#lb-cap').textContent = $('img', b).alt;
+    lb.showModal();
+  });
+  $('#lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  /* ── State machine diagram follows the robot ── */
+  document.addEventListener('robotstate', e => {
+    $$('.sm .node').forEach(n => n.classList.toggle('on', n.dataset.state === e.detail));
+  });
+  $('#goto-level').addEventListener('click', () => {
+    $('#top').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => window.__startLevel && window.__startLevel(), reduceMotion.matches ? 0 : 450);
+  });
+})();
+
+/* ═════════════════════════════════════════════════════════
+   The level: a side-scrolling platformer. The letters of my
+   name are the first stretch of solid ground (collision comes
+   from a pixel mask of the rendered text), then a factory floor
+   with 10 enemy robots. Swing to hit them, or bat their energy
+   bolts straight back at them.
+   ═════════════════════════════════════════════════════════ */
+(() => {
+  'use strict';
+  const $id = id => document.getElementById(id);
+  const canvas = $id('level');
+  const ctx = canvas.getContext('2d');
+  const playBtn = $id('play'), playLabel = $id('play-label');
+  const winBox = $id('prize'), winText = $id('win-text');
+  const stateOut = $id('robot-state'), pad = $id('pad'), live = $id('live');
+  const hint = $id('hud-hint'), hudKeys = $id('hud-keys'), hudTouch = $id('hud-touch');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const coarse = matchMedia('(pointer: coarse)');
+
+  const TOTAL = 10, MAX_HP = 5, RED = '#E5484D';
+  const CHARGE_T = 0.55;
+
+  let W = 0, H = 0, WW = 0, dpr = 1, U = 60, cell = 4, cols = 0, rows = 0, mask = null;
+  let groundY = 0, words = [], ledges = [], blocks = [], checkpoints = [], startX = 0;
+  let enemies = [], bolts = [], parts = [], floaters = [], banner = null;
+  let colors = {}, stripe = null;
+  let camX = 0, t = 0, started = false;
+  const defeated = new Array(TOTAL).fill(false);
+  let cpIndex = -1, kills = 0, runTime = 0, won = false;
+  const robot = {
+    x: 0, y: 0, w: 20, h: 28, vx: 0, vy: 0, face: 1, grounded: false, state: 'Idle',
+    coyote: 0, buffer: 0, dash: 0, dashCd: 0, airDash: true, cut: false, drop: 0, squash: 0, walk: 0, trail: [],
+    hp: MAX_HP, inv: 0, swing: 0, swingCd: 0, swingBuf: 0, swingHits: new Set()
+  };
+  const keys = { left: false, right: false, jump: false, down: false, dash: false };
+  const P = {};
+  let playing = false, visible = true, raf = 0, last = 0;
+  let clearBolts = false;
+
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    const v = n => cs.getPropertyValue(n).trim();
+    colors = { bg: v('--bg'), surface: v('--surface'), ink: v('--ink'), line: v('--line'), hazard: v('--hazard'), grid: v('--grid'), muted: v('--muted') };
+    colors.dark = document.documentElement.dataset.theme === 'dark';
+  }
+  function setFont(c, size, weight = 800, stretch = 'expanded') {
+    try { c.fontStretch = stretch; } catch (e) {}
+    c.font = `${weight} ${size}px Archivo, system-ui, sans-serif`;
+  }
+  function makeStripe() {
+    const T = Math.max(10, Math.round(U * 0.2));
+    const c = document.createElement('canvas');
+    c.width = c.height = Math.round(T * dpr);
+    const s = c.getContext('2d');
+    s.scale(dpr, dpr);
+    s.fillStyle = colors.hazard; s.fillRect(0, 0, T, T);
+    s.fillStyle = '#17202B';
+    s.beginPath(); s.moveTo(0, T / 2); s.lineTo(T / 2, 0); s.lineTo(T, 0); s.lineTo(0, T); s.closePath(); s.fill();
+    s.beginPath(); s.moveTo(T, T / 2); s.lineTo(T, T); s.lineTo(T / 2, T); s.closePath(); s.fill();
+    stripe = ctx.createPattern(c, 'repeat');
+    if (stripe.setTransform) stripe.setTransform(new DOMMatrix().scale(1 / dpr));
+  }
+
+  /* ── Level geometry ────────────────────── */
+  function build() {
+    readColors();
+    W = Math.max(280, Math.round(canvas.parentElement.clientWidth));
+    const m = document.createElement('canvas').getContext('2d');
+    setFont(m, 100);
+    const wTop = m.measureText('MOHAMMAD').width / 100;
+    const capR = (m.measureText('H').actualBoundingBoxAscent || 72) / 100;
+    const side = Math.max(16, W * 0.04);
+    const ledgeCol = Math.max(0.16 * W, 70);
+    const em = Math.min((W - side * 2 - ledgeCol) / wTop, 170);
+    U = em * capR;                       // one "unit" = the height of a capital letter
+    cell = Math.max(2, Math.round(U / 24));
+    const strip = Math.max(22, U * 0.32);
+    H = Math.round(U * 3.75 + strip);
+    groundY = Math.round((H - strip) / cell) * cell;
+    canvas.style.height = H + 'px';
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+
+    // Physics scales with the letter height, so it feels the same on any screen.
+    const reach = U * 1.78, tApex = 0.36;
+    P.jumpV = 2 * reach / tApex; P.g = P.jumpV / tApex;
+    P.run = U * 4.4; P.accel = P.run / 0.07; P.airAccel = P.run / 0.14; P.friction = P.run / 0.06;
+    P.fallMax = P.jumpV * 1.35; P.dashV = U * 10; P.dashT = 0.14; P.step = U * 0.2;
+    P.swingT = 0.24; P.swingCd = 0.3; P.reach = U * 0.9; P.boltV = U * 5; P.range = U * 7.5;
+    robot.w = Math.max(9, Math.round(U * 0.34));
+    robot.h = Math.max(12, Math.round(U * 0.46));
+
+    // Stretch one: my name. OTHMAN on the ground, MOHAMMAD floating above, two ledges on the right.
+    const x0 = side;
+    const gapV = Math.max(robot.h * 1.25, U * 0.6);
+    const topBase = groundY - U - gapV;
+    words = [
+      { text: 'MOHAMMAD', x: x0, base: topBase, size: em },
+      { text: 'OTHMAN', x: x0, base: groundY, size: em }
+    ];
+    const lx = x0 + wTop * em + Math.max(U * 0.28, 10);
+    const lw = Math.min(W - side * 0.5 - lx, U * 1.6);
+    const thick = Math.max(5, U * 0.11);
+    const topSurface = topBase - U;
+    ledges = [
+      { x: lx, y: groundY - (groundY - topSurface) * 0.36, w: lw, h: thick },
+      { x: lx, y: groundY - (groundY - topSurface) * 0.70, w: lw, h: thick }
+    ];
+    startX = lx + lw / 2 - robot.w / 2;
+
+    // Stretch two: the factory floor, 40 units long.
+    const S = W + U * 0.5;
+    WW = Math.round(S + U * 40);
+    const fy = h => groundY - h * U;
+    const L = (a, h, w) => ({ x: S + a * U, y: fy(h), w: w * U, h: thick });
+    ledges.push(L(5.5, 1.35, 2.6), L(21.4, 0.9, 2.2), L(24.1, 1.75, 2.3), L(26.9, 2.55, 2.4), L(34.4, 1.5, 2.4));
+    const snap = v => Math.round(v / cell) * cell;
+    const B = (a, h, w) => { const x = snap(S + a * U), y = snap(fy(h)); return { x, y, w: snap(S + (a + w) * U) - x, h: groundY - y }; };
+    blocks = [B(3, 0.9, 1), B(12, 1.5, 0.9), B(31.4, 0.8, 1.4)];
+    checkpoints = [10, 20.2, 30].map((a, i) => ({ x: S + a * U, on: i <= cpIndex }));
+
+    // Collision mask: letters from a rendered bitmap, then blocks and ground.
+    cols = Math.ceil(WW / cell);
+    rows = Math.ceil(H / cell);
+    const nameCols = Math.ceil(W / cell);
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const o = off.getContext('2d', { willReadFrequently: true });
+    o.fillStyle = '#000';
+    words.forEach(wd => { setFont(o, wd.size); o.fillText(wd.text, wd.x, wd.base); });
+    const data = o.getImageData(0, 0, W, H).data;
+    mask = new Uint8Array(cols * rows);
+    const groundRow = Math.round(groundY / cell);
+    const pts = [[0.5, 0.5], [0.2, 0.2], [0.8, 0.8]];
+    for (let cy = 0; cy < rows; cy++) {
+      for (let cx = 0; cx < cols; cx++) {
+        let solid = cy >= groundRow;
+        if (!solid && cx < nameCols) {
+          for (const [fx, fyy] of pts) {
+            const px = Math.min(W - 1, Math.floor(cx * cell + fx * cell));
+            const py = Math.min(H - 1, Math.floor(cy * cell + fyy * cell));
+            if (data[(py * W + px) * 4 + 3] > 110) { solid = true; break; }
+          }
+        }
+        mask[cy * cols + cx] = solid ? 1 : 0;
+      }
+    }
+    // Close narrow gaps between letters (and inside H, M, N) so the robot walks across the tops.
+    const r = Math.ceil((robot.w * 1.15) / cell);
+    const rowBuf = new Uint8Array(nameCols);
+    for (let cy = 0; cy < groundRow; cy++) {
+      const o2 = cy * cols;
+      for (let cx = 0; cx < nameCols; cx++) {
+        let d = 0;
+        for (let k = Math.max(0, cx - r); k <= Math.min(nameCols - 1, cx + r); k++) if (mask[o2 + k]) { d = 1; break; }
+        rowBuf[cx] = d;
+      }
+      for (let cx = 0; cx < nameCols; cx++) {
+        if (mask[o2 + cx]) continue;
+        let all = 1;
+        for (let k = cx - r; k <= cx + r; k++) { if (k < 0 || k >= nameCols || !rowBuf[k]) { all = 0; break; } }
+        if (all) mask[o2 + cx] = 1;
+      }
+    }
+    blocks.forEach(b => {
+      for (let cy = Math.round(b.y / cell); cy < Math.round((b.y + b.h) / cell); cy++)
+        for (let cx = Math.round(b.x / cell); cx < Math.round((b.x + b.w) / cell); cx++) mask[cy * cols + cx] = 1;
+    });
+
+    makeStripe();
+    makeEnemies();
+    bolts = []; parts = []; floaters = [];
+    respawn();
+    if (!started) camX = 0;
+    camX = Math.max(0, Math.min(WW - W, camX));
+  }
+
+  function makeEnemies() {
+    const S = W + U * 0.5;
+    const G = (a, sy) => ({ type: 'gunner', cx: S + a * U, sy });
+    const Wk = (a, b) => ({ type: 'walker', min: S + a * U, max: S + b * U, sy: groundY });
+    const defs = [
+      Wk(4.3, 9.6), G(6.9, ledges[2].y), G(12.45, blocks[1].y), Wk(13.3, 18.6), G(19.2, groundY),
+      Wk(20.6, 30.8), G(25.5, ledges[4].y), G(28.6, ledges[5].y), G(32.1, blocks[2].y), Wk(33.2, 39.6)
+    ];
+    enemies = defs.map((d, i) => {
+      const e = { i, type: d.type, hp: 2, dead: defeated[i], face: -1, flash: 0, stun: 0, vx: 0, cd: 0.6 + (i % 3) * 0.35, charge: 0 };
+      if (d.type === 'gunner') { e.w = U * 0.5; e.h = U * 0.58; e.x = d.cx - e.w / 2; e.y = d.sy - e.h; }
+      else { e.w = U * 0.62; e.h = U * 0.44; e.min = d.min; e.max = d.max; e.x = (d.min + d.max) / 2 - e.w / 2; e.y = d.sy - e.h; e.face = i % 2 ? 1 : -1; }
+      return e;
+    });
+    kills = defeated.filter(Boolean).length;
+  }
+
+  function respawn() {
+    robot.vx = robot.vy = 0; robot.dash = 0; robot.swing = 0; robot.trail.length = 0;
+    robot.x = cpIndex >= 0 ? checkpoints[cpIndex].x + U * 0.3 : startX;
+    robot.y = groundY - robot.h;
+    let guard = 0;
+    while (hits(robot.x, robot.y, robot.w, robot.h) && guard++ < 500) robot.x += cell;
+    robot.face = cpIndex >= 0 ? 1 : -1;
+  }
+
+  function resetGame() {
+    defeated.fill(false); cpIndex = -1; kills = 0; runTime = 0; won = false;
+    checkpoints.forEach(c => { c.on = false; });
+    robot.hp = MAX_HP; robot.inv = 0;
+    bolts = []; parts = []; floaters = []; banner = null;
+    makeEnemies(); respawn(); camX = 0;
+    winBox.hidden = true;
+  }
+
+  /* ── Collision helpers ─────────────────── */
+  function hits(x, y, w, h) {
+    const x0 = Math.floor(x / cell), x1 = Math.floor((x + w - 0.01) / cell);
+    const y0 = Math.floor(y / cell), y1 = Math.floor((y + h - 0.01) / cell);
+    for (let cy = y0; cy <= y1; cy++) {
+      for (let cx = x0; cx <= x1; cx++) {
+        if (cx < 0 || cx >= cols || cy < 0 || cy >= rows) return true;
+        if (mask[cy * cols + cx]) return true;
+      }
+    }
+    return false;
+  }
+  function solidAt(x, y) {
+    const cx = Math.floor(x / cell), cy = Math.floor(y / cell);
+    if (cx < 0 || cx >= cols || cy >= rows) return true;
+    if (cy < 0) return false;
+    return mask[cy * cols + cx] === 1;
+  }
+  function ledgeUnder(x, w, fromBottom, toBottom) {
+    if (robot.drop > 0) return null;
+    for (const l of ledges) {
+      if (x + w > l.x && x < l.x + l.w && fromBottom <= l.y + 0.5 && toBottom >= l.y) return l;
+    }
+    return null;
+  }
+  function onGround() {
+    const b = robot.y + robot.h;
+    return hits(robot.x, robot.y + 1, robot.w, robot.h) || !!ledgeUnder(robot.x, robot.w, b, b + 1);
+  }
+  const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  function circleRect(cx, cy, r, b) {
+    const nx = Math.max(b.x, Math.min(cx, b.x + b.w)), ny = Math.max(b.y, Math.min(cy, b.y + b.h));
+    return (cx - nx) ** 2 + (cy - ny) ** 2 < r * r;
+  }
+
+  function moveX(dx) {
+    const n = Math.max(1, Math.ceil(Math.abs(dx) / (cell * 0.5)));
+    const s = dx / n;
+    for (let i = 0; i < n; i++) {
+      const nx = robot.x + s;
+      if (!hits(nx, robot.y, robot.w, robot.h)) { robot.x = nx; continue; }
+      let stepped = false;
+      if (robot.grounded) {
+        for (let up = 1; up <= P.step; up += 1) {
+          if (!hits(nx, robot.y - up, robot.w, robot.h)) { robot.x = nx; robot.y -= up; stepped = true; break; }
+        }
+      }
+      if (!stepped) { robot.vx = 0; if (robot.dash > 0) robot.dash = 0; break; }
+    }
+  }
+  function moveY(dy) {
+    const n = Math.max(1, Math.ceil(Math.abs(dy) / (cell * 0.5)));
+    const s = dy / n;
+    for (let i = 0; i < n; i++) {
+      const ny = robot.y + s;
+      if (s > 0) {
+        const l = ledgeUnder(robot.x, robot.w, robot.y + robot.h, ny + robot.h);
+        if (l) { robot.y = l.y - robot.h; land(); return; }
+      }
+      if (!hits(robot.x, ny, robot.w, robot.h)) { robot.y = ny; continue; }
+      if (s > 0) land(); else robot.vy = 0;
+      return;
+    }
+  }
+  function land() {
+    if (robot.vy > P.jumpV * 0.55) robot.squash = 1;
+    robot.vy = 0;
+  }
+
+  /* ── Effects ───────────────────────────── */
+  function burst(x, y, n, color, speed = 1) {
+    if (reduceMotion.matches) n = Math.ceil(n / 3);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, s = U * (1.5 + Math.random() * 3) * speed;
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - U * 1.5, life: 0.5 + Math.random() * 0.3, max: 0.8, size: U * (0.05 + Math.random() * 0.06), color });
+    }
+  }
+  function floater(x, y, text) { floaters.push({ x, y, text, life: 1.1 }); }
+  function say(text, secs = 1.6) { banner = { text, life: secs }; }
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  /* ── Combat ────────────────────────────── */
+  function swingActive() {
+    const e = P.swingT - robot.swing;
+    return robot.swing > 0 && e >= 0.02 && e <= 0.17;
+  }
+  function swingBox() {
+    const r = P.reach;
+    return { x: robot.face > 0 ? robot.x + robot.w * 0.4 : robot.x + robot.w * 0.6 - r, y: robot.y - U * 0.25, w: r, h: robot.h + U * 0.38 };
+  }
+  function damage(e, n, dir) {
+    if (e.dead) return;
+    e.hp -= n; e.flash = 0.12;
+    burst(e.x + e.w / 2, e.y + e.h / 2, 5, colors.ink, 0.7);
+    if (e.type === 'walker') { e.stun = 0.4; e.vx = dir * U * 5; }
+    else { e.charge = 0; e.cd = Math.max(e.cd, 0.7); }
+    if (e.hp <= 0) kill(e);
+  }
+  function kill(e) {
+    e.dead = true; defeated[e.i] = true; kills++;
+    burst(e.x + e.w / 2, e.y + e.h / 2, 16, colors.hazard, 1.2);
+    burst(e.x + e.w / 2, e.y + e.h / 2, 8, colors.ink, 1);
+    floater(e.x + e.w / 2, e.y - U * 0.1, `${kills}/${TOTAL}`);
+    if (kills >= TOTAL) win();
+  }
+  function win() {
+    won = true; bolts = []; clearBolts = true;
+    say('Factory cleared', 2.5);
+    winText.textContent = `All ${TOTAL} robots down in ${fmt(runTime)}. My resume is one click away.`;
+    winBox.hidden = false;
+    live.textContent = `You defeated all ${TOTAL} robots in ${fmt(runTime)}. A download link for my resume appeared.`;
+  }
+  function hurt(dir) {
+    if (robot.inv > 0 || robot.dash > 0 || won) return;
+    robot.hp--; robot.inv = 1.0;
+    robot.vx = dir * P.run; robot.vy = -P.jumpV * 0.4; robot.swing = 0;
+    burst(robot.x + robot.w / 2, robot.y + robot.h / 2, 8, RED, 0.8);
+    if (robot.hp <= 0) {
+      say('Out of energy. Back to the checkpoint');
+      live.textContent = 'Out of energy. Back to the last checkpoint.';
+      bolts = []; clearBolts = true;
+      enemies.forEach(e => { e.charge = 0; e.cd = 1.2; if (!e.dead) e.hp = 2; });
+      respawn(); robot.hp = MAX_HP; robot.inv = 1.5;
+    }
+  }
+  function fire(e) {
+    const mx = e.x + e.w / 2 + e.face * e.w * 0.75, my = e.y + e.h * 0.37;
+    let dx = (robot.x + robot.w / 2) - mx, dy = (robot.y + robot.h * 0.45) - my;
+    const len = Math.hypot(dx, dy) || 1;
+    dx /= len; dy /= len;
+    if (Math.abs(dy) > 0.6) { dy = Math.sign(dy) * 0.6; dx = Math.sign(dx || e.face) * 0.8; }
+    bolts.push({ x: mx, y: my, vx: dx * P.boltV, vy: dy * P.boltV, r: Math.max(3, U * 0.09), friendly: false, owner: e, life: 4 });
+  }
+
+  function updateEnemies(dt) {
+    const rcx = robot.x + robot.w / 2, rcy = robot.y + robot.h / 2;
+    for (const e of enemies) {
+      if (e.dead) continue;
+      e.flash = Math.max(0, e.flash - dt);
+      const dx = rcx - (e.x + e.w / 2), dy = rcy - (e.y + e.h / 2);
+      if (e.type === 'gunner') {
+        e.face = dx > 0 ? 1 : -1;
+        e.cd -= dt;
+        if (e.charge > 0) { e.charge -= dt; if (e.charge <= 0) { fire(e); e.cd = 1.7 + Math.random() * 0.7; } }
+        else if (e.cd <= 0 && Math.abs(dx) < P.range && Math.abs(dy) < U * 3) e.charge = CHARGE_T;
+      } else {
+        if (e.stun > 0) {
+          e.stun -= dt; e.x += e.vx * dt; e.vx *= Math.max(0, 1 - dt * 8);
+        } else {
+          const near = Math.abs(dx) < U * 5 && Math.abs(dy) < U * 1.1;
+          if (near) e.face = dx > 0 ? 1 : -1;
+          e.x += e.face * (near ? U * 2.6 : U * 1.4) * dt;
+        }
+        if (e.x < e.min) { e.x = e.min; e.face = 1; }
+        if (e.x + e.w > e.max) { e.x = e.max - e.w; e.face = -1; }
+      }
+      // touching an enemy: a stomp from above hurts it, anything else hurts you
+      if (overlap(robot, e)) {
+        if (robot.vy > 0 && robot.y + robot.h - e.y < U * 0.28) {
+          damage(e, 1, robot.face); robot.vy = -P.jumpV * 0.62; robot.cut = true;
+        } else hurt(rcx < e.x + e.w / 2 ? -1 : 1);
+      }
+    }
+    if (swingActive()) {
+      const box = swingBox();
+      for (const e of enemies) {
+        if (e.dead || robot.swingHits.has(e)) continue;
+        if (overlap(box, e)) { robot.swingHits.add(e); damage(e, 1, robot.face); }
+      }
+    }
+  }
+
+  function updateBolts(dt) {
+    const box = swingActive() ? swingBox() : null;
+    bolts = bolts.filter(b => {
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+      if (b.life <= 0 || solidAt(b.x, b.y)) { burst(b.x, b.y, 4, b.friendly ? colors.hazard : RED, 0.5); return false; }
+      if (!b.friendly) {
+        if (box && circleRect(b.x, b.y, b.r * 1.6, box)) {
+          // deflect: send it back at whoever fired it, faster
+          b.friendly = true; b.life = 3;
+          const tgt = b.owner && !b.owner.dead ? b.owner : null;
+          const sp = P.boltV * 1.6;
+          if (tgt) {
+            const dx = tgt.x + tgt.w / 2 - b.x, dy = tgt.y + tgt.h * 0.45 - b.y, l = Math.hypot(dx, dy) || 1;
+            b.vx = dx / l * sp; b.vy = dy / l * sp;
+          } else { b.vx = robot.face * sp; b.vy = 0; }
+          burst(b.x, b.y, 6, colors.hazard, 0.6);
+          floater(b.x, b.y - U * 0.2, 'Deflected');
+          return true;
+        }
+        if (circleRect(b.x, b.y, b.r, robot)) {
+          if (robot.dash > 0) return true;          // dashing passes straight through
+          hurt(b.vx > 0 ? 1 : -1);
+          return false;
+        }
+        return true;
+      }
+      for (const e of enemies) {
+        if (!e.dead && circleRect(b.x, b.y, b.r, e)) { damage(e, 2, Math.sign(b.vx)); return false; }
+      }
+      return true;
+    });
+    if (clearBolts) { bolts = []; clearBolts = false; }
+  }
+
+  /* ── Simulation ─────────────────────────── */
+  function step(dt) {
+    t += dt;
+    const wasGrounded = robot.grounded;
+    const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    if (dir && robot.dash <= 0) robot.face = dir;
+
+    robot.coyote = robot.grounded ? 0.1 : Math.max(0, robot.coyote - dt);
+    robot.buffer = Math.max(0, robot.buffer - dt);
+    robot.dashCd = Math.max(0, robot.dashCd - dt);
+    robot.drop = Math.max(0, robot.drop - dt);
+    robot.squash = Math.max(0, robot.squash - dt * 6);
+    robot.inv = Math.max(0, robot.inv - dt);
+    robot.swingCd = Math.max(0, robot.swingCd - dt);
+    robot.swingBuf = Math.max(0, robot.swingBuf - dt);
+    robot.swing = Math.max(0, robot.swing - dt);
+    if (robot.swingBuf > 0 && robot.swingCd === 0 && robot.dash <= 0) {
+      robot.swing = P.swingT; robot.swingCd = P.swingCd; robot.swingBuf = 0; robot.swingHits = new Set();
+    }
+
+    if (keys.dash && robot.dashCd === 0 && (robot.grounded || robot.airDash)) {
+      robot.dash = P.dashT; robot.dashCd = 0.45;
+      if (!robot.grounded) robot.airDash = false;
+      robot.vx = robot.face * P.dashV; robot.vy = 0;
+      keys.dash = false;
+    }
+
+    if (robot.dash > 0) {
+      robot.dash -= dt;
+      robot.trail.push({ x: robot.x, y: robot.y, a: 1 });
+      if (robot.dash <= 0) robot.vx = robot.face * P.run;
+    } else {
+      const target = dir * P.run;
+      const a = robot.grounded ? (dir ? P.accel : P.friction) : P.airAccel;
+      if (robot.vx < target) robot.vx = Math.min(target, robot.vx + a * dt);
+      else if (robot.vx > target) robot.vx = Math.max(target, robot.vx - a * dt);
+      if (robot.buffer > 0 && robot.coyote > 0) {
+        robot.vy = -P.jumpV; robot.buffer = 0; robot.coyote = 0; robot.cut = false; robot.grounded = false;
+      }
+      if (!keys.jump && robot.vy < 0 && !robot.cut) { robot.vy *= 0.5; robot.cut = true; }
+      robot.vy = Math.min(P.fallMax, robot.vy + P.g * dt);
+    }
+    robot.trail.forEach(p => { p.a -= dt * 6; });
+    robot.trail = robot.trail.filter(p => p.a > 0);
+
+    if (keys.down && robot.grounded && !hits(robot.x, robot.y + 1, robot.w, robot.h)) robot.drop = 0.22;
+
+    moveX(robot.vx * dt);
+    moveY(robot.vy * dt);
+
+    robot.grounded = robot.vy >= 0 && onGround();
+    if (wasGrounded && !robot.grounded && robot.vy >= 0 && robot.dash <= 0) {
+      for (let d = 1; d <= P.step; d++) {
+        if (hits(robot.x, robot.y + d, robot.w, robot.h) || ledgeUnder(robot.x, robot.w, robot.y + robot.h, robot.y + robot.h + d)) {
+          robot.y += d - 1; robot.grounded = true; break;
+        }
+      }
+    }
+    if (robot.grounded) robot.airDash = true;
+    if (robot.y > H) respawn();
+    robot.walk += Math.abs(robot.vx) * dt / Math.max(1, U * 0.35);
+
+    if (playing && !won) {
+      runTime += dt;
+      updateEnemies(dt);
+      updateBolts(dt);
+      for (let i = cpIndex + 1; i < checkpoints.length; i++) {
+        if (robot.x > checkpoints[i].x) {
+          cpIndex = i; checkpoints[i].on = true; robot.hp = MAX_HP;
+          say('Checkpoint. Energy refilled');
+        }
+      }
+    }
+    parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += P.g * 0.5 * dt; p.life -= dt; });
+    parts = parts.filter(p => p.life > 0);
+    floaters.forEach(f => { f.y -= U * 0.7 * dt; f.life -= dt; });
+    floaters = floaters.filter(f => f.life > 0);
+    if (banner) { banner.life -= dt; if (banner.life <= 0) banner = null; }
+
+    // camera with a dead zone, so it only moves when the robot nears an edge
+    if (started) {
+      const sx = robot.x + robot.w / 2 - camX;
+      let tc = camX;
+      if (sx > W * 0.6) tc = robot.x + robot.w / 2 - W * 0.6;
+      else if (sx < W * 0.32) tc = robot.x + robot.w / 2 - W * 0.32;
+      tc = Math.max(0, Math.min(WW - W, tc));
+      camX += (tc - camX) * Math.min(1, dt * 8);
+    }
+
+    const st = robot.dash > 0 ? 'Dash' : robot.swing > 0 ? 'Swing' : robot.grounded ? (Math.abs(robot.vx) > P.run * 0.12 ? 'Run' : 'Idle') : (robot.vy < 0 ? 'Jump' : 'Fall');
+    if (st !== robot.state) {
+      robot.state = st;
+      stateOut.textContent = st;
+      document.dispatchEvent(new CustomEvent('robotstate', { detail: st }));
+    }
+  }
+
+  /* ── Rendering ─────────────────────────── */
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h);
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = colors.surface; ctx.fillRect(0, 0, W, H);
+    const cam = Math.round(camX * dpr) / dpr;
+
+    // faint editor grid that scrolls with the world
+    const g = Math.max(12, Math.round(U / 2));
+    ctx.strokeStyle = colors.grid; ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = ((-cam % g) + g) % g + 0.5; x < W; x += g) { ctx.moveTo(x, 0); ctx.lineTo(x, groundY); }
+    for (let y = groundY - g + 0.5; y > 0; y -= g) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(-cam, 0);
+    const v0 = cam - 40, v1 = cam + W + 40;
+    const seen = (x, w) => x + w > v0 && x < v1;
+
+    if (cam < W) { ctx.fillStyle = colors.ink; words.forEach(wd => { setFont(ctx, wd.size); ctx.fillText(wd.text, wd.x, wd.base); }); }
+    blocks.forEach(b => {
+      if (!seen(b.x, b.w)) return;
+      ctx.fillStyle = colors.ink; ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.fillStyle = stripe; ctx.fillRect(b.x, b.y, b.w, Math.max(4, U * 0.08));
+    });
+    ledges.forEach(l => { if (seen(l.x, l.w)) { ctx.fillStyle = stripe; ctx.fillRect(l.x, l.y, l.w, l.h); } });
+    ctx.fillStyle = colors.dark ? colors.bg : colors.ink; ctx.fillRect(v0, groundY, v1 - v0, H - groundY);
+    ctx.fillStyle = stripe; ctx.fillRect(v0, groundY, v1 - v0, Math.max(6, U * 0.09));
+    if (seen(WW - 10, 10)) { ctx.fillStyle = stripe; ctx.fillRect(WW - Math.max(6, U * 0.1), 0, Math.max(6, U * 0.1), groundY); }
+
+    // checkpoints
+    checkpoints.forEach(c => {
+      if (!seen(c.x - 20, 60)) return;
+      const ph = U * 1.05, pw = Math.max(2, U * 0.05);
+      ctx.fillStyle = colors.muted; ctx.fillRect(c.x, groundY - ph, pw, ph);
+      ctx.beginPath(); ctx.moveTo(c.x + pw, groundY - ph); ctx.lineTo(c.x + pw + U * 0.42, groundY - ph + U * 0.14); ctx.lineTo(c.x + pw, groundY - ph + U * 0.28); ctx.closePath();
+      ctx.fillStyle = c.on ? colors.hazard : colors.line; ctx.fill();
+      ctx.strokeStyle = colors.ink; ctx.lineWidth = Math.max(1, U * 0.02); ctx.stroke();
+    });
+
+    enemies.forEach(e => { if (!e.dead && seen(e.x, e.w)) (e.type === 'gunner' ? drawGunner : drawWalker)(e); });
+
+    bolts.forEach(b => {
+      ctx.strokeStyle = b.friendly ? colors.hazard : RED; ctx.lineWidth = b.r; ctx.lineCap = 'round'; ctx.globalAlpha = 0.35;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.vx * 0.05, b.y - b.vy * 0.05); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = b.friendly ? colors.hazard : RED; ctx.fill();
+      ctx.strokeStyle = b.friendly ? '#17202B' : colors.surface; ctx.lineWidth = Math.max(1, b.r * 0.35); ctx.stroke();
+    });
+
+    drawRobot();
+
+    parts.forEach(p => { ctx.globalAlpha = Math.max(0, p.life / p.max); ctx.fillStyle = p.color; ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size); });
+    ctx.globalAlpha = 1;
+    floaters.forEach(f => {
+      ctx.globalAlpha = Math.min(1, f.life * 2);
+      setFont(ctx, Math.max(12, Math.round(U * 0.24)), 800, 'normal');
+      ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = colors.surface; ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = colors.ink; ctx.fillText(f.text, f.x, f.y); ctx.textAlign = 'start';
+    });
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    drawHud(cam);
+  }
+
+  function drawRobot() {
+    robot.trail.forEach(p => {
+      ctx.globalAlpha = p.a * 0.35; ctx.fillStyle = colors.hazard;
+      roundRect(ctx, p.x, p.y, robot.w, robot.h, robot.w * 0.22); ctx.fill();
+    });
+    ctx.globalAlpha = (robot.inv > 0 && Math.floor(t * 16) % 2 === 0) ? 0.3 : 1;
+    const { x, y, w, h } = robot;
+    const sq = robot.squash * 0.22;
+    const dw = w * (1 + sq), dh = h * (1 - sq);
+    const dx = x - (dw - w) / 2, dy = y + (h - dh);
+    const leg = Math.max(2, h * 0.16), lw = Math.max(2, w * 0.24);
+    ctx.fillStyle = colors.ink;
+    const swing = robot.grounded && Math.abs(robot.vx) > 1 ? Math.sin(robot.walk * 2) * leg * 0.6 : 0;
+    ctx.fillRect(dx + dw * 0.2, dy + dh - leg + Math.max(0, swing), lw, leg - Math.max(0, swing));
+    ctx.fillRect(dx + dw * 0.8 - lw, dy + dh - leg + Math.max(0, -swing), lw, leg - Math.max(0, -swing));
+    ctx.fillStyle = colors.hazard; ctx.strokeStyle = colors.ink; ctx.lineWidth = Math.max(1.5, w * 0.1);
+    roundRect(ctx, dx, dy, dw, dh - leg * 0.8, dw * 0.22); ctx.fill(); ctx.stroke();
+    const vx = dx + dw * 0.18, vy = dy + dh * 0.2, vw = dw * 0.64, vh = dh * 0.24;
+    ctx.fillStyle = colors.ink; roundRect(ctx, vx, vy, vw, vh, vh * 0.3); ctx.fill();
+    ctx.fillStyle = colors.hazard;
+    ctx.fillRect(robot.face > 0 ? vx + vw * 0.58 : vx + vw * 0.12, vy + vh * 0.25, vw * 0.3, vh * 0.5);
+    ctx.globalAlpha = 1;
+
+    if (robot.swing > 0) {
+      const p = 1 - robot.swing / P.swingT;
+      const r = P.reach * 0.9;
+      const a0 = -Math.PI * 0.72, sweep = Math.PI * 1.05;
+      const end = a0 + sweep * Math.min(1, p * 1.7);
+      const start = Math.max(a0, end - Math.PI * 0.65);
+      ctx.save();
+      ctx.translate(x + w / 2, y + h * 0.45);
+      ctx.scale(robot.face, 1);
+      ctx.globalAlpha = p < 0.6 ? 1 : Math.max(0, 1 - (p - 0.6) / 0.4);
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = colors.ink; ctx.lineWidth = Math.max(4, U * 0.15);
+      ctx.beginPath(); ctx.arc(0, 0, r, start, end); ctx.stroke();
+      ctx.strokeStyle = colors.hazard; ctx.lineWidth = Math.max(2.5, U * 0.09);
+      ctx.beginPath(); ctx.arc(0, 0, r, start, end); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawGunner(e) {
+    const { x, y, w, h } = e;
+    const body = e.flash > 0 ? colors.surface : colors.ink;
+    ctx.fillStyle = colors.ink; ctx.fillRect(x + w * 0.18, y + h * 0.8, w * 0.64, h * 0.2);
+    roundRect(ctx, x, y, w, h * 0.82, w * 0.2); ctx.fillStyle = body; ctx.fill();
+    ctx.strokeStyle = colors.ink; ctx.lineWidth = Math.max(1.5, w * 0.07); ctx.stroke();
+    const bw = w * 0.42, bh = Math.max(3, h * 0.15), by = y + h * 0.3;
+    ctx.fillStyle = colors.ink; ctx.fillRect(e.face > 0 ? x + w - 1 : x - bw + 1, by, bw, bh);
+    const ew = w * 0.36, eh = Math.max(2, h * 0.13);
+    const ex = e.face > 0 ? x + w * 0.5 : x + w * 0.14, ey = y + h * 0.13;
+    ctx.fillStyle = RED; ctx.fillRect(ex, ey, ew, eh);
+    if (e.charge > 0) {
+      const p = 1 - e.charge / CHARGE_T;
+      const mx = x + w / 2 + e.face * w * 0.75, my = y + h * 0.37;
+      ctx.globalAlpha = 0.35 + 0.65 * p;
+      ctx.strokeStyle = RED; ctx.lineWidth = Math.max(1.5, U * 0.035);
+      ctx.beginPath(); ctx.arc(mx, my, U * (0.05 + 0.16 * (1 - p)), 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    hpPips(e);
+  }
+  function drawWalker(e) {
+    const { x, y, w, h } = e;
+    const body = e.flash > 0 ? colors.surface : colors.ink;
+    const wr = h * 0.2;
+    [x + w * 0.24, x + w * 0.76].forEach(wx => {
+      ctx.beginPath(); ctx.arc(wx, y + h - wr, wr, 0, Math.PI * 2); ctx.fillStyle = colors.ink; ctx.fill();
+      const a = (e.x / wr);
+      ctx.strokeStyle = colors.surface; ctx.lineWidth = Math.max(1, wr * 0.3);
+      ctx.beginPath(); ctx.moveTo(wx, y + h - wr); ctx.lineTo(wx + Math.cos(a) * wr * 0.8, y + h - wr + Math.sin(a) * wr * 0.8); ctx.stroke();
+    });
+    ctx.fillStyle = colors.ink;
+    for (let i = 0; i < 3; i++) {
+      const sx = x + w * (0.22 + i * 0.28);
+      ctx.beginPath(); ctx.moveTo(sx - w * 0.08, y + h * 0.16); ctx.lineTo(sx, y); ctx.lineTo(sx + w * 0.08, y + h * 0.16); ctx.closePath(); ctx.fill();
+    }
+    roundRect(ctx, x, y + h * 0.14, w, h * 0.58, h * 0.16); ctx.fillStyle = body; ctx.fill();
+    ctx.strokeStyle = colors.ink; ctx.lineWidth = Math.max(1.5, w * 0.06); ctx.stroke();
+    ctx.fillStyle = RED;
+    ctx.fillRect(e.face > 0 ? x + w * 0.56 : x + w * 0.12, y + h * 0.3, w * 0.32, Math.max(2, h * 0.14));
+    hpPips(e);
+  }
+  function hpPips(e) {
+    if (e.hp >= 2) return;
+    const s = Math.max(3, U * 0.07);
+    ctx.fillStyle = RED; ctx.fillRect(e.x + e.w / 2 - s - 1, e.y - s * 2, s, s);
+    ctx.strokeStyle = colors.ink; ctx.lineWidth = 1; ctx.strokeRect(e.x + e.w / 2 + 1, e.y - s * 2, s, s);
+  }
+
+  function drawHud(cam) {
+    const pad = Math.max(8, Math.round(U * 0.12));
+    const cs = Math.max(8, Math.round(U * 0.15));
+    const fs = Math.max(11, Math.round(U * 0.19));
+    setFont(ctx, fs, 700, 'normal');
+    const label = won ? 'Factory cleared' : `Robots ${kills}/${TOTAL}`;
+    const tw = ctx.measureText(label).width;
+    const pw = MAX_HP * (cs + 3) + pad * 3 + tw, ph = Math.max(cs, fs) + pad * 1.2;
+    ctx.globalAlpha = 0.92; ctx.fillStyle = colors.bg;
+    roundRect(ctx, pad, pad, pw, ph, 6); ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = colors.line; ctx.lineWidth = 1; ctx.stroke();
+    for (let i = 0; i < MAX_HP; i++) {
+      const cx = pad * 2 + i * (cs + 3), cy = pad + (ph - cs) / 2;
+      ctx.fillStyle = i < robot.hp ? colors.hazard : 'transparent';
+      ctx.fillRect(cx, cy, cs, cs);
+      ctx.strokeStyle = i < robot.hp ? colors.ink : colors.muted; ctx.strokeRect(cx + 0.5, cy + 0.5, cs - 1, cs - 1);
+    }
+    ctx.fillStyle = colors.ink; ctx.textBaseline = 'middle';
+    ctx.fillText(label, pad * 2 + MAX_HP * (cs + 3) + pad * 0.5, pad + ph / 2 + 1);
+    ctx.textBaseline = 'alphabetic';
+
+    // arrows toward robots that are off screen
+    let right = 0, left = 0;
+    enemies.forEach(e => { if (e.dead) return; if (e.x > cam + W) right++; else if (e.x + e.w < cam) left++; });
+    const pulse = reduceMotion.matches ? 1 : 0.6 + 0.4 * Math.sin(t * 5);
+    const ay = groundY - U * 2.25, as = Math.max(8, U * 0.17);
+    const arrow = (x, d) => {
+      ctx.globalAlpha = pulse; ctx.fillStyle = colors.ink;
+      for (let i = 0; i < 2; i++) {
+        const ox = x + d * i * as * 0.9;
+        ctx.beginPath(); ctx.moveTo(ox, ay - as); ctx.lineTo(ox + d * as, ay); ctx.lineTo(ox, ay + as); ctx.lineTo(ox + d * as * 0.35, ay); ctx.closePath(); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    if (right && !won) arrow(W - pad - as * 2, 1);
+    if (left && !won) arrow(pad + as * 2, -1);
+
+    if (banner) {
+      setFont(ctx, fs, 700, 'normal');
+      const bw = ctx.measureText(banner.text).width + pad * 3, bh = fs + pad * 1.4;
+      const bx = (W - bw) / 2, by = pad;
+      ctx.globalAlpha = Math.min(1, banner.life * 3);
+      ctx.fillStyle = colors.ink; roundRect(ctx, bx, by, bw, bh, 6); ctx.fill();
+      ctx.fillStyle = colors.bg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(banner.text, W / 2, by + bh / 2 + 1);
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
+    }
+  }
+
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(1 / 30, (now - last) / 1000 || 0);
+    last = now;
+    step(dt);
+    draw();
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function startLoop() { if (!raf && visible && !document.hidden && W) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  /* ── Input ─────────────────────────────── */
+  const map = {
+    ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
+    Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', ArrowDown: 'down', KeyS: 'down',
+    ShiftLeft: 'dash', ShiftRight: 'dash', KeyK: 'dash', KeyJ: 'swing', KeyX: 'swing'
+  };
+  function press(k) {
+    if (k === 'jump' && !keys.jump) robot.buffer = 0.12;
+    if (k === 'swing') { robot.swingBuf = 0.12; return; }
+    keys[k] = true;
+  }
+  canvas.addEventListener('keydown', e => {
+    if (e.code === 'Escape') { canvas.blur(); return; }
+    const k = map[e.code]; if (!k) return;
+    e.preventDefault();
+    if (e.repeat && (k === 'dash' || k === 'swing')) return;
+    press(k);
+  });
+  canvas.addEventListener('keyup', e => { const k = map[e.code]; if (k) { e.preventDefault(); if (k !== 'swing') keys[k] = false; } });
+
+  function setPlaying(on) {
+    playing = on;
+    const touch = coarse.matches;
+    hint.hidden = on;
+    hudKeys.hidden = !on || touch;
+    hudTouch.hidden = !on || !touch;
+    pad.classList.toggle('on', on && touch);
+    if (touch) {
+      playBtn.hidden = false;
+      playLabel.textContent = on ? 'Stop playing' : 'Play the level';
+      playBtn.querySelector('svg').style.display = on ? 'none' : '';
+    } else playBtn.hidden = on;
+    if (!on) Object.keys(keys).forEach(k => { keys[k] = false; });
+    startLoop();
+  }
+  function startLevel() {
+    started = true;
+    setPlaying(true);
+    if (!coarse.matches) canvas.focus({ preventScroll: true });
+  }
+  window.__startLevel = startLevel;
+  canvas.addEventListener('focus', () => { if (!playing) { started = true; setPlaying(true); } });
+  canvas.addEventListener('blur', () => {
+    if (!coarse.matches) {
+      setPlaying(false);
+      if (document.activeElement === document.body) playBtn.focus({ preventScroll: true });
+    }
+  });
+  canvas.addEventListener('pointerdown', e => {
+    if (!playing) { startLevel(); return; }
+    if (e.pointerType === 'mouse' && e.button === 0) robot.swingBuf = 0.12;
+  });
+  playBtn.addEventListener('click', () => { if (coarse.matches && playing) setPlaying(false); else startLevel(); });
+  $id('play-again').addEventListener('click', () => { resetGame(); startLevel(); });
+
+  pad.querySelectorAll('button').forEach(b => {
+    const k = b.dataset.key;
+    const on = e => { e.preventDefault(); b.classList.add('hold'); press(k); if (b.setPointerCapture) b.setPointerCapture(e.pointerId); };
+    const off = () => { b.classList.remove('hold'); if (k !== 'swing') keys[k] = false; };
+    b.addEventListener('pointerdown', on);
+    b.addEventListener('pointerup', off);
+    b.addEventListener('pointercancel', off);
+    b.addEventListener('lostpointercapture', off);
+  });
+
+  /* ── Lifecycle ─────────────────────────── */
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    if (visible) startLoop();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', startLoop);
+  document.addEventListener('themechange', () => { readColors(); makeStripe(); if (!raf) draw(); });
+
+  let rt = 0, lastW = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const w = Math.round(canvas.parentElement.clientWidth);
+      if (w !== lastW) { lastW = w; build(); draw(); }
+    }, 150);
+  });
+
+  function init() {
+    lastW = Math.round(canvas.parentElement.clientWidth);
+    build(); draw(); startLoop();
+  }
+  const fontReady = document.fonts && document.fonts.load ? document.fonts.load('800 100px Archivo') : Promise.resolve();
+  Promise.race([fontReady, new Promise(r => setTimeout(r, 1500))]).then(init, init);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (W) { build(); draw(); } });
+
+})();
+</script>
+</body>
+</html>
