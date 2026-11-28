@@ -1,5 +1,5 @@
 export type RobotStateName = 'Idle' | 'Run' | 'Jump' | 'Fall' | 'Dash' | 'Swing'
-export type KeyName = 'left' | 'right' | 'jump' | 'down' | 'dash' | 'swing'
+export type KeyName = 'left' | 'right' | 'jump' | 'dash' | 'swing'
 export type HeldKey = Exclude<KeyName, 'swing'>
 
 export interface Rect {

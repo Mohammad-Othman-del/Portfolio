@@ -19,9 +19,11 @@ export interface GameCallbacks {
 }
 
 const KEYMAP: Record<string, KeyName> = {
-  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
-  Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', ArrowDown: 'down', KeyS: 'down',
-  ShiftLeft: 'dash', ShiftRight: 'dash', KeyK: 'dash', KeyJ: 'swing', KeyX: 'swing',
+  KeyA: 'left',
+  KeyD: 'right',
+  KeyW: 'jump',
+  ShiftLeft: 'dash',
+  ShiftRight: 'dash',
 }
 
 /**
@@ -45,7 +47,7 @@ export class Game {
   parts: Particle[] = []
   floaters: Floater[] = []
   banner: { text: string; life: number } | null = null
-  keys: Record<HeldKey, boolean> = { left: false, right: false, jump: false, down: false, dash: false }
+  keys: Record<HeldKey, boolean> = { left: false, right: false, jump: false, dash: false }
 
   camX = 0
   t = 0
@@ -301,17 +303,19 @@ export class Game {
   }
 
   release(k: KeyName) {
-    if (k !== 'swing') this.keys[k] = false
+    // swing and dash are taps, handled on press
+    if (k !== 'swing' && k !== 'dash') this.keys[k] = false
   }
 
   private attachInput() {
     const c = this.canvas
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'Escape') { c.blur(); return }
+      // Space and the arrow keys aren't controls, but they would scroll the page mid-game
+      if (e.code === 'Space' || e.code.startsWith('Arrow')) { e.preventDefault(); return }
       const k = KEYMAP[e.code]
       if (!k) return
       e.preventDefault()
-      if (e.repeat && (k === 'dash' || k === 'swing')) return
+      if (e.repeat && k === 'dash') return
       this.press(k)
     }
     const onKeyUp = (e: KeyboardEvent) => {

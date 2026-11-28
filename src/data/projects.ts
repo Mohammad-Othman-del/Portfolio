@@ -3,8 +3,8 @@
  * `skills` drives the skill filter and the counts in the Skills section, so use the
  * exact names from src/data/skills.ts.
  */
-export type ProjectCategory = 'games' | 'web' | 'ml'
-export type DemoKind = 'state-machine' | 'matching' | 'decision-tree' | 'vault-media'
+export type ProjectCategory = 'games' | 'web' | 'mobile' | 'systems' | 'ml'
+export type DemoKind = 'state-machine' | 'matching' | 'decision-tree' | 'vault-media' | 'nand' | 'shell' | 'markov'
 
 export interface Project {
   id: string
@@ -21,13 +21,19 @@ export interface Project {
   built: string[]
   note?: string
   links: { label: string; href: string }[]
-  demo: DemoKind
+  demo?: DemoKind
+  /** Featured projects get the big layout; the rest go under "More projects". */
+  featured?: boolean
+  /** The code lives in a private repo, so there's no public link. */
+  privateRepo?: boolean
 }
 
 export const CATEGORY_LABELS: Record<ProjectCategory | 'all', string> = {
   all: 'All',
   games: 'Games',
   web: 'Web',
+  mobile: 'Mobile',
+  systems: 'Systems',
   ml: 'Machine learning',
 }
 
@@ -56,6 +62,7 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'View code on GitHub', href: 'https://github.com/Mohammad-Othman-del/Metroidvania_Game' }],
     demo: 'state-machine',
+    featured: true,
   },
   {
     id: 'volunteer',
@@ -82,6 +89,7 @@ export const projects: Project[] = [
     note: 'Built with three teammates for a real client, from requirements to a working system.',
     links: [{ label: 'View code on GitHub', href: 'https://github.com/Mohammad-Othman-del/Volunteer-Management-System' }],
     demo: 'matching',
+    featured: true,
   },
   {
     id: 'vault',
@@ -111,6 +119,7 @@ export const projects: Project[] = [
       { label: 'View code on GitHub', href: 'https://github.com/Mohammad-Othman-del/Vault-And-Vault' },
     ],
     demo: 'vault-media',
+    featured: true,
   },
   {
     id: 'personality',
@@ -135,5 +144,159 @@ export const projects: Project[] = [
     note: 'No machine learning library for the models themselves: every split, vote and weight update is my own code.',
     links: [{ label: 'View code on GitHub', href: 'https://github.com/Mohammad-Othman-del/Personality_Prediction_Model' }],
     demo: 'decision-tree',
+    featured: true,
+  },
+  // ── More projects ──
+  {
+    id: 'nand2tetris',
+    title: 'Nand to Tetris Computer',
+    kicker: 'A working computer, built up from a single NAND gate',
+    category: 'systems',
+    facts: [
+      { label: 'When', value: 'Spring 2026' },
+      { label: 'Team', value: '2 developers' },
+    ],
+    summary:
+      'Starting from nothing but a NAND gate, we built the logic gates, ALU, memory and CPU of a complete computer in a hardware description language, then wrote the assembler and the virtual machine translator that run programs on it.',
+    tags: ['HDL', 'Python', 'Computer architecture'],
+    skills: ['HDL', 'Python', 'Computer architecture', 'Git'],
+    builtHeading: 'What we built',
+    built: [
+      'Logic gates, multiplexers, adders and the ALU in HDL, each one wired only from simpler chips.',
+      'Registers, RAM and the CPU, combined into the full Hack computer.',
+      'An assembler in Python that turns Hack assembly into machine code, resolving labels and variables.',
+      'A VM translator in Python that compiles stack-based VM code, including branching and function calls, into assembly.',
+    ],
+    links: [],
+    privateRepo: true,
+    demo: 'nand',
+  },
+  {
+    id: 'http-server',
+    title: 'Multithreaded HTTP Server',
+    kicker: 'A web server in C, from raw sockets up',
+    category: 'systems',
+    facts: [
+      { label: 'When', value: 'Jan 2025' },
+      { label: 'Team', value: 'Solo' },
+    ],
+    summary:
+      'A web server written in C that serves files and folder listings over HTTP/1.0 and 1.1, and handles many visitors at once with a thread pool I wrote myself.',
+    tags: ['C', 'POSIX threads', 'Sockets', 'Linux'],
+    skills: ['C', 'Linux', 'Sockets', 'Multithreading'],
+    builtHeading: 'What I built',
+    built: [
+      'A thread pool with a fixed number of workers and a bounded job queue, synchronised with mutexes and condition variables.',
+      'Request parsing and validation, with the right status codes: 200, 302, 400, 403, 404, 500 and 501.',
+      'File serving with correct content types, and an automatic folder listing when there is no index.html.',
+    ],
+    links: [],
+    privateRepo: true,
+  },
+  {
+    id: 'game-server',
+    title: 'Multiplayer Game Server',
+    kicker: 'Many players, one thread',
+    category: 'systems',
+    facts: [
+      { label: 'When', value: 'Feb 2025' },
+      { label: 'Team', value: 'Solo' },
+    ],
+    summary:
+      'A C server for a multiplayer number-guessing game. Players connect over TCP, take turns guessing, and every guess is broadcast to everyone, all handled by a single thread with select().',
+    tags: ['C', 'TCP sockets', 'select()', 'Linux'],
+    skills: ['C', 'Linux', 'Sockets'],
+    builtHeading: 'What I built',
+    built: [
+      'Many connections served at once by one thread, using select() to watch every socket for incoming and outgoing data.',
+      'Player IDs, join and leave announcements, and a broadcast of every guess to all players.',
+      'Clean handling of disconnects and a player limit, a new round after each win, and a graceful shutdown on Ctrl+C.',
+    ],
+    links: [],
+    privateRepo: true,
+  },
+  {
+    id: 'shell',
+    title: 'Unix Shell',
+    kicker: 'A command line written in C',
+    category: 'systems',
+    facts: [{ label: 'Team', value: 'Solo' }],
+    summary:
+      'A shell in C that runs programs with fork and exec, chains commands with && and ||, runs jobs in the background with &, lists them with jobs, and sends error output to a file with 2>.',
+    tags: ['C', 'fork / exec', 'Processes', 'Linux'],
+    skills: ['C', 'Linux', 'Processes'],
+    builtHeading: 'What I built',
+    built: [
+      'A command loop that parses input and runs programs in child processes with fork and exec.',
+      'Conditional chaining: && runs the next command only on success, || only on failure.',
+      'Background jobs with &, tracked and listed by the built-in jobs command.',
+      'Error redirection with 2>, so a command’s errors land in a file instead of the screen.',
+    ],
+    links: [],
+    privateRepo: true,
+    demo: 'shell',
+  },
+  {
+    id: 'markov',
+    title: 'Markov Chain Text Generator',
+    kicker: 'New tweets from old ones',
+    category: 'ml',
+    facts: [
+      { label: 'When', value: 'Jan 2025' },
+      { label: 'Team', value: 'Solo' },
+    ],
+    summary:
+      'A C program that reads a body of text, records which words follow which and how often, then writes brand-new tweets by walking that chain at random.',
+    tags: ['C', 'Markov chains', 'Linked lists'],
+    skills: ['C', 'Markov chains'],
+    builtHeading: 'What I built',
+    built: [
+      'A Markov chain stored in my own generic linked list, with a frequency count for every word that follows another.',
+      'Weighted random generation, seeded so a run can be reproduced exactly.',
+      'Punctuation rules so tweets never start mid-sentence and end on a full stop.',
+    ],
+    links: [],
+    privateRepo: true,
+    demo: 'markov',
+  },
+  {
+    id: 'geomemo',
+    title: 'GeoMemo',
+    kicker: 'Android notes that remind you where you left them',
+    category: 'mobile',
+    facts: [
+      { label: 'When', value: 'Jun 2026' },
+      { label: 'Team', value: '3 developers' },
+    ],
+    summary:
+      'An Android app for notes tied to places. Pin a memo on the map, and a background location service notifies you when you come within range of it.',
+    tags: ['Java', 'Android', 'SQLite', 'OpenStreetMap'],
+    skills: ['Java', 'Android', 'SQLite', 'Git'],
+    builtHeading: 'What we built',
+    built: [
+      'A map of memo pins built on OpenStreetMap (osmdroid), with a list view of all notes.',
+      'A foreground location service that checks your distance to each memo and sends a notification inside an adjustable radius.',
+      'Local storage in SQLite, and a restart of the service after the phone reboots.',
+    ],
+    links: [{ label: 'View code on GitHub', href: 'https://github.com/itsIbrahim03/GeoMemo' }],
+  },
+  {
+    id: 'game-finder',
+    title: 'Game Finder',
+    kicker: 'Browse and search thousands of games',
+    category: 'web',
+    facts: [{ label: 'When', value: 'Feb 2026' }],
+    summary:
+      'A web app for discovering video games, written in plain JavaScript. Search, trending and top-rated lists, sorting, grid and list views, and a details view with screenshots, all from live data through the RAWG API.',
+    tags: ['JavaScript', 'HTML & CSS', 'REST API'],
+    skills: ['JavaScript', 'HTML & CSS', 'REST APIs'],
+    builtHeading: 'What I built',
+    built: [
+      'Live data from the RAWG video games API, with loading states and clear error messages when a request fails.',
+      'Search, sorting by rating, popularity or release date, and a switch between grid and list views.',
+      'A featured-games carousel and a details window with ratings, genres, platforms and a screenshot gallery.',
+    ],
+    links: [],
+    privateRepo: true,
   },
 ]

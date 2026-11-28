@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { TOTAL_ENEMIES } from '../game/constants'
 import { Game } from '../game/Game'
-import { robotStore, useRobotState } from '../game/store'
+import { robotStore } from '../game/store'
 import type { KeyName } from '../game/types'
 import type { Theme } from '../hooks/useTheme'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -32,7 +32,6 @@ export function Hero({ theme, announce }: HeroProps) {
   const [playing, setPlaying] = useState(false)
   const [winSeconds, setWinSeconds] = useState<number | null>(null)
   const touch = useMediaQuery('(pointer: coarse)')
-  const robotState = useRobotState()
 
   useEffect(() => {
     announceRef.current = announce
@@ -68,7 +67,8 @@ export function Hero({ theme, announce }: HeroProps) {
     }
   }, [])
 
-  useEffect(() => {
+  // layout effect: the canvas must redraw before the theme transition takes its snapshot
+  useLayoutEffect(() => {
     gameRef.current?.setTheme()
   }, [theme])
 
@@ -108,7 +108,7 @@ export function Hero({ theme, announce }: HeroProps) {
           ref={canvasRef}
           tabIndex={0}
           role="application"
-          aria-label={`Playable mini game. A small robot starts on the letters of the name Mohammad Othman and fights ${TOTAL_ENEMIES} enemy robots in a factory. Arrow keys or A and D move, Space jumps, J swings, Shift dashes, Escape stops.`}
+          aria-label={`Playable mini game. A small robot starts on the letters of the name Mohammad Othman and fights ${TOTAL_ENEMIES} enemy robots in a factory. A and D move, W jumps, a mouse click swings and Shift dashes. Click outside the level to stop.`}
         />
         {winSeconds !== null && (
           <div className="prize">
@@ -132,14 +132,15 @@ export function Hero({ theme, announce }: HeroProps) {
             )}
             {!playing && <span>My name is where the level starts. Defeat all {TOTAL_ENEMIES} robots in the factory to finish.</span>}
             {playing && !touch && (
-              <span>
-                <kbd>←</kbd> <kbd>→</kbd> move &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>J</kbd> or click to swing &nbsp;{' '}
-                <kbd>Shift</kbd> dash &nbsp; <kbd>↓</kbd> drop &nbsp; <kbd>Esc</kbd> stop
+              <span className="keys">
+                <span><kbd>A</kbd> <kbd>D</kbd> move</span>
+                <span><kbd>W</kbd> jump</span>
+                <span><kbd>Click</kbd> swing</span>
+                <span><kbd>Shift</kbd> dash</span>
               </span>
             )}
             {playing && touch && <span>Use the buttons below.</span>}
           </div>
-          <span className="state-readout" aria-hidden="true">Robot state: <b>{robotState}</b></span>
         </div>
         {playing && touch && (
           <div className="pad on" aria-hidden="true">
