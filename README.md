@@ -21,7 +21,7 @@ Most changes only touch the data files, not the components:
 
 | What                                 | Where                    |
 | ------------------------------------ | ------------------------ |
-| Email, LinkedIn, GitHub, resume file | `src/config.ts`          |
+| Email, GitHub, resume file | `src/config.ts`          |
 | Projects (text, links, skills, demo) | `src/data/projects.ts`   |
 | Skills list                          | `src/data/skills.ts`     |
 | Degree and courses                   | `src/data/education.ts`  |
