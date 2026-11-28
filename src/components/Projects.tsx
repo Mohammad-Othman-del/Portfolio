@@ -21,6 +21,9 @@ export function Projects({ filter, onFilterChange, openIds, onToggleOpen }: Proj
     p => (filter.cat === 'all' || p.category === filter.cat) && (!filter.skill || p.skills.includes(filter.skill)),
   )
 
+  const featured = visible.filter(p => p.featured)
+  const more = visible.filter(p => !p.featured)
+
   let status = visible.length === projects.length
     ? `Showing all ${projects.length} projects`
     : `Showing ${visible.length === 1 ? '1 project' : `${visible.length} projects`}`
@@ -58,15 +61,28 @@ export function Projects({ filter, onFilterChange, openIds, onToggleOpen }: Proj
         </div>
 
         <div className="proj-list">
-          {visible.map(p => (
+          {featured.map(p => (
             <ProjectCard key={p.id} project={p} open={openIds.has(p.id)} onToggle={() => onToggleOpen(p.id)} highlightSkill={filter.skill} />
           ))}
-          {visible.length === 0 && (
-            <p className="empty">
-              None of my {CATEGORY_LABELS[filter.cat].toLowerCase()} projects use {filter.skill}. Clear the skill filter to see them.
-            </p>
-          )}
         </div>
+
+        {more.length > 0 && (
+          <>
+            <h3 className="more-h">More projects</h3>
+            <p className="section-intro">Coursework and side projects: servers, a shell and a computer built from logic gates, among others. Open one to see more.</p>
+            <div className="more-grid">
+              {more.map(p => (
+                <ProjectCard key={p.id} compact project={p} open={openIds.has(p.id)} onToggle={() => onToggleOpen(p.id)} highlightSkill={filter.skill} />
+              ))}
+            </div>
+          </>
+        )}
+
+        {visible.length === 0 && (
+          <p className="empty">
+            None of my {CATEGORY_LABELS[filter.cat].toLowerCase()} projects use {filter.skill}. Clear the skill filter to see them.
+          </p>
+        )}
       </div>
     </section>
   )

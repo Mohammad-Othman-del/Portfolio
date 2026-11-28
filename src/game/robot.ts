@@ -36,13 +36,16 @@ export function stepRobot(g: Game, dt: number) {
     r.swingHits = new Set()
   }
 
-  if (keys.dash && r.dashCd === 0 && (r.grounded || r.airDash)) {
-    r.dash = P.dashT
-    r.dashCd = 0.45
-    if (!r.grounded) r.airDash = false
-    r.vx = r.face * P.dashV
-    r.vy = 0
+  // dash is a tap: one press, one dash (a quick tap still counts even if released before this frame)
+  if (keys.dash) {
     keys.dash = false
+    if (r.dashCd === 0 && (r.grounded || r.airDash)) {
+      r.dash = P.dashT
+      r.dashCd = 0.45
+      if (!r.grounded) r.airDash = false
+      r.vx = r.face * P.dashV
+      r.vy = 0
+    }
   }
 
   if (r.dash > 0) {
@@ -67,8 +70,6 @@ export function stepRobot(g: Game, dt: number) {
   }
   r.trail.forEach(p => { p.a -= dt * 6 })
   r.trail = r.trail.filter(p => p.a > 0)
-
-  if (keys.down && r.grounded && !hits(g.level, r.x, r.y + 1, r.w, r.h)) r.drop = 0.22
 
   moveX(g, r.vx * dt)
   moveY(g, r.vy * dt)
