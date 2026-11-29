@@ -36,9 +36,15 @@ export interface Physics {
   range: number
 }
 
+/** Gunners can shuffle along their platform (min to max); burst gunners fire three shots. */
 export type EnemyDef =
-  | { type: 'gunner'; cx: number; sy: number }
+  | { type: 'gunner'; cx: number; sy: number; min: number; max: number; burst: boolean }
   | { type: 'walker'; min: number; max: number; sy: number }
+
+/** What a walker is doing: see ai.ts for how it moves between these. */
+export type WalkerState = 'patrol' | 'alert' | 'chase' | 'search' | 'windup' | 'lunge' | 'recover'
+/** What a gunner is doing: see ai.ts. */
+export type GunnerState = 'idle' | 'alert' | 'ready' | 'aim'
 
 /** Static geometry of the level, rebuilt whenever the canvas width changes. */
 export interface Level {
@@ -85,12 +91,23 @@ export interface Robot extends Rect {
   squash: number
   walk: number
   trail: { x: number; y: number; a: number }[]
+  /** animation-only values (they never affect physics) */
+  anim: RobotAnim
   hp: number
   inv: number
   swing: number
   swingCd: number
   swingBuf: number
   swingHits: Set<Enemy>
+}
+
+export interface RobotAnim {
+  lean: number
+  antenna: number
+  antennaV: number
+  blink: number
+  nextBlink: number
+  stepDust: number
 }
 
 export interface Enemy extends Rect {
@@ -100,13 +117,36 @@ export interface Enemy extends Rect {
   dead: boolean
   face: number
   flash: number
+  /** knocked back and unable to act */
   stun: number
-  vx: number
-  cd: number
-  charge: number
-  /** patrol range (walkers) */
+  /** knockback or dodge velocity, decays over time */
+  kx: number
+  vy: number
+  /** the floor or platform it stands on */
+  groundY: number
+  /** how far it may move along its floor or platform */
   min: number
   max: number
+  state: WalkerState | GunnerState
+  stateT: number
+  /** seconds since it last saw the player, and where */
+  sawT: number
+  lastSeenX: number
+  /** "!" when it spots you, "?" when it gives up looking */
+  mark: '!' | '?' | null
+  markT: number
+  /** gunner: turret angle in radians, wait before the next shot, burst shots left */
+  aim: number
+  wait: number
+  burst: boolean
+  burstLeft: number
+  burstT: number
+  recoil: number
+  /** walker: pause at patrol ends, and cooldown for dodging a swing */
+  pause: number
+  dodgeCd: number
+  /** running counter for wheel and tread animation */
+  roll: number
 }
 
 export interface Bolt {
@@ -129,6 +169,10 @@ export interface Particle {
   max: number
   size: number
   color: string
+  /** debris chunks spin; dust floats instead of falling */
+  spin?: number
+  angle?: number
+  dust?: boolean
 }
 
 export interface Floater {

@@ -1,4 +1,5 @@
-import { CHARGE_TIME, MAX_HP, RED, TOTAL_ENEMIES } from './constants'
+import { MAX_HP, RED, TOTAL_ENEMIES } from './constants'
+import { isDangerous, updateEnemyAI } from './ai'
 import { circleRect, overlap, solidAt } from './collision'
 import type { Game } from './Game'
 import type { Bolt, Enemy, Level, Rect } from './types'
@@ -6,13 +7,18 @@ import type { Bolt, Enemy, Level, Rect } from './types'
 export function makeEnemies(L: Level, defeated: boolean[]): Enemy[] {
   const U = L.U
   return L.enemyDefs.map((d, i): Enemy => {
-    const base = { i, hp: 2, dead: defeated[i], flash: 0, stun: 0, vx: 0, cd: 0.6 + (i % 3) * 0.35, charge: 0 }
+    const base = {
+      i, hp: 2, dead: defeated[i], flash: 0, stun: 0, kx: 0, vy: 0, groundY: d.sy,
+      stateT: 0, sawT: 99, lastSeenX: 0, mark: null, markT: 0,
+      wait: 0.3 + (i % 3) * 0.3, burstLeft: 0, burstT: 0, recoil: 0, pause: 0, dodgeCd: 0, roll: 0,
+    }
     if (d.type === 'gunner') {
       const w = U * 0.5, h = U * 0.58
-      return { ...base, type: 'gunner', w, h, x: d.cx - w / 2, y: d.sy - h, face: -1, min: 0, max: 0 }
+      return { ...base, type: 'gunner', w, h, x: d.cx - w / 2, y: d.sy - h, face: -1, aim: Math.PI, min: d.min, max: d.max, burst: d.burst, state: 'idle' }
     }
     const w = U * 0.62, h = U * 0.44
-    return { ...base, type: 'walker', w, h, x: (d.min + d.max) / 2 - w / 2, y: d.sy - h, face: i % 2 ? 1 : -1, min: d.min, max: d.max }
+    const face = i % 2 ? 1 : -1
+    return { ...base, type: 'walker', w, h, x: (d.min + d.max) / 2 - w / 2, y: d.sy - h, face, aim: 0, min: d.min, max: d.max, burst: false, state: 'patrol' }
   })
 }
 
@@ -37,11 +43,18 @@ export function swingBox(g: Game): Rect {
 
 export function damage(g: Game, e: Enemy, amount: number, dir: number) {
   if (e.dead) return
+  // a walker that's dizzy after a lunge takes double damage
+  if (e.type === 'walker' && e.state === 'recover') amount *= 2
   e.hp -= amount
-  e.flash = 0.12
-  g.burst(e.x + e.w / 2, e.y + e.h / 2, 5, g.colors.ink, 0.7)
-  if (e.type === 'walker') { e.stun = 0.4; e.vx = dir * g.level.U * 5 }
-  else { e.charge = 0; e.cd = Math.max(e.cd, 0.7) }
+  e.flash = 0.14
+  e.stun = e.type === 'walker' ? 0.4 : 0.25
+  e.kx = dir * g.level.U * (e.type === 'walker' ? 5 : 2)
+  g.burst(e.x + e.w / 2, e.y + e.h / 2, 6, '#FFFFFF', 0.7)
+  // getting hit always gets an enemy's attention
+  if (e.type === 'gunner') { e.state = 'ready'; e.stateT = 0; e.wait = 0.7; e.burstLeft = 0 }
+  else if (e.state !== 'recover') { e.state = 'chase'; e.stateT = 0 }
+  e.sawT = 0
+  e.lastSeenX = g.robot.x + g.robot.w / 2
   if (e.hp <= 0) kill(g, e)
 }
 
@@ -49,8 +62,8 @@ export function kill(g: Game, e: Enemy) {
   e.dead = true
   g.defeated[e.i] = true
   g.kills++
-  g.burst(e.x + e.w / 2, e.y + e.h / 2, 16, g.colors.hazard, 1.2)
-  g.burst(e.x + e.w / 2, e.y + e.h / 2, 8, g.colors.ink, 1)
+  g.debris(e)
+  g.burst(e.x + e.w / 2, e.y + e.h / 2, 14, g.colors.hazard, 1.2)
   g.floater(e.x + e.w / 2, e.y - g.level.U * 0.1, `${g.kills}/${TOTAL_ENEMIES}`)
   if (g.kills >= TOTAL_ENEMIES) g.win()
 }
@@ -63,31 +76,25 @@ export function hurt(g: Game, dir: number) {
   r.vx = dir * g.level.P.run
   r.vy = -g.level.P.jumpV * 0.4
   r.swing = 0
+  r.anim.lean = dir * -0.5
   g.burst(r.x + r.w / 2, r.y + r.h / 2, 8, RED, 0.8)
   if (r.hp <= 0) {
     g.say('Out of energy. Back to the checkpoint')
     g.announce('Out of energy. Back to the last checkpoint.')
     g.clearBolts = true
-    g.enemies.forEach(en => { en.charge = 0; en.cd = 1.2; if (!en.dead) en.hp = 2 })
+    g.enemies.forEach(en => {
+      if (en.dead) return
+      en.hp = 2
+      en.stun = 0
+      en.state = en.type === 'gunner' ? 'idle' : 'patrol'
+      en.stateT = 0
+      en.sawT = 99
+      en.burstLeft = 0
+    })
     g.respawn()
     r.hp = MAX_HP
     r.inv = 1.5
   }
-}
-
-function fire(g: Game, e: Enemy) {
-  const r = g.robot
-  const mx = e.x + e.w / 2 + e.face * e.w * 0.75
-  const my = e.y + e.h * 0.37
-  let dx = r.x + r.w / 2 - mx
-  let dy = r.y + r.h * 0.45 - my
-  const len = Math.hypot(dx, dy) || 1
-  dx /= len
-  dy /= len
-  // keep shots fairly flat so they can be jumped over
-  if (Math.abs(dy) > 0.6) { dy = Math.sign(dy) * 0.6; dx = Math.sign(dx || e.face) * 0.8 }
-  const v = g.level.P.boltV
-  g.bolts.push({ x: mx, y: my, vx: dx * v, vy: dy * v, r: Math.max(3, g.level.U * 0.09), friendly: false, owner: e, life: 4 })
 }
 
 export function updateEnemies(g: Game, dt: number) {
@@ -95,41 +102,16 @@ export function updateEnemies(g: Game, dt: number) {
   const U = g.level.U
   const P = g.level.P
   const rcx = r.x + r.w / 2
-  const rcy = r.y + r.h / 2
   for (const e of g.enemies) {
     if (e.dead) continue
-    e.flash = Math.max(0, e.flash - dt)
-    const dx = rcx - (e.x + e.w / 2)
-    const dy = rcy - (e.y + e.h / 2)
-    if (e.type === 'gunner') {
-      // turn to face the player, glow for a moment, then fire
-      e.face = dx > 0 ? 1 : -1
-      e.cd -= dt
-      if (e.charge > 0) {
-        e.charge -= dt
-        if (e.charge <= 0) { fire(g, e); e.cd = 1.7 + Math.random() * 0.7 }
-      } else if (e.cd <= 0 && Math.abs(dx) < P.range && Math.abs(dy) < U * 3) e.charge = CHARGE_TIME
-    } else {
-      // patrol, and charge when the player is close and on the same level
-      if (e.stun > 0) {
-        e.stun -= dt
-        e.x += e.vx * dt
-        e.vx *= Math.max(0, 1 - dt * 8)
-      } else {
-        const near = Math.abs(dx) < U * 5 && Math.abs(dy) < U * 1.1
-        if (near) e.face = dx > 0 ? 1 : -1
-        e.x += e.face * (near ? U * 2.6 : U * 1.4) * dt
-      }
-      if (e.x < e.min) { e.x = e.min; e.face = 1 }
-      if (e.x + e.w > e.max) { e.x = e.max - e.w; e.face = -1 }
-    }
+    updateEnemyAI(g, e, dt)
     // touching an enemy: landing on top hurts it, anything else hurts you
     if (overlap(r, e)) {
-      if (r.vy > 0 && r.y + r.h - e.y < U * 0.28) {
+      if (r.vy > 0 && r.y + r.h - e.y < U * 0.3) {
         damage(g, e, 1, r.face)
         r.vy = -P.jumpV * 0.62
         r.cut = true
-      } else hurt(g, rcx < e.x + e.w / 2 ? -1 : 1)
+      } else if (isDangerous(e)) hurt(g, rcx < e.x + e.w / 2 ? -1 : 1)
     }
   }
   if (swingActive(g)) {

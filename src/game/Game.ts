@@ -58,6 +58,8 @@ export class Game {
   runTime = 0
   cpIndex = -1
   defeated: boolean[] = new Array(TOTAL_ENEMIES).fill(false)
+  /** When a gunner last started aiming, so they take turns. */
+  lastAimStart = -10
   /** Set during a bolt update to wipe all bolts once the update finishes. */
   clearBolts = false
 
@@ -162,6 +164,7 @@ export class Game {
     this.parts = []
     this.floaters = []
     this.banner = null
+    this.lastAimStart = -10
     this.enemies = makeEnemies(this.level, this.defeated)
     this.respawn()
     this.camX = 0
@@ -192,6 +195,26 @@ export class Game {
     }
   }
 
+  /** Little puffs that drift up from the ground: footsteps, jumps, landings. */
+  dust(x: number, y: number, n: number) {
+    const U = this.level.U
+    for (let i = 0; i < n; i++) {
+      const dir = n === 1 ? (Math.random() - 0.5) : (i % 2 ? 1 : -1) * (0.4 + Math.random())
+      this.parts.push({ x, y: y - 1, vx: dir * U * 1.6, vy: -U * (0.2 + Math.random() * 0.4), life: 0.35 + Math.random() * 0.2, max: 0.55, size: U * (0.06 + Math.random() * 0.05), color: this.colors.muted, dust: true })
+    }
+  }
+
+  /** A destroyed enemy breaks into spinning pieces. */
+  debris(e: Enemy) {
+    const U = this.level.U
+    const n = this.reduceMotion.matches ? 3 : 8
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2
+      const s = U * (2.5 + Math.random() * 3)
+      this.parts.push({ x: e.x + e.w / 2, y: e.y + e.h / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.9 + Math.random() * 0.4, max: 1.3, size: U * (0.08 + Math.random() * 0.1), color: this.colors.ink, spin: (Math.random() - 0.5) * 18, angle: 0 })
+    }
+  }
+
   floater(x: number, y: number, text: string) {
     this.floaters.push({ x, y, text, life: 1.1 })
   }
@@ -216,7 +239,13 @@ export class Game {
     }
 
     const g = this.level.P.g
-    this.parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += g * 0.5 * dt; p.life -= dt })
+    this.parts.forEach(p => {
+      p.x += p.vx * dt
+      p.y += p.vy * dt
+      if (p.dust) { p.vx *= 1 - dt * 5; p.vy *= 1 - dt * 3 } else p.vy += g * (p.spin ? 1 : 0.5) * dt
+      if (p.spin) p.angle = (p.angle ?? 0) + p.spin * dt
+      p.life -= dt
+    })
     this.parts = this.parts.filter(p => p.life > 0)
     this.floaters.forEach(f => { f.y -= this.level.U * 0.7 * dt; f.life -= dt })
     this.floaters = this.floaters.filter(f => f.life > 0)

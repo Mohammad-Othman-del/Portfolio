@@ -63,11 +63,13 @@ export function buildLevel(width: number): Level {
   const blocks = [B(3, 0.9, 1), B(12, 1.5, 0.9), B(31.4, 0.8, 1.4)]
   const checkpointXs = [10, 20.2, 30].map(a => S + a * U)
 
-  const G = (a: number, sy: number): EnemyDef => ({ type: 'gunner', cx: S + a * U, sy })
+  // a gunner may shuffle along the surface it stands on
+  const onLedge = (a: number, l: Rect, burst = false): EnemyDef => ({ type: 'gunner', cx: S + a * U, sy: l.y, min: l.x, max: l.x + l.w, burst })
+  const onFloor = (a: number, from: number, to: number, burst = false): EnemyDef => ({ type: 'gunner', cx: S + a * U, sy: groundY, min: S + from * U, max: S + to * U, burst })
   const Wk = (a: number, b: number): EnemyDef => ({ type: 'walker', min: S + a * U, max: S + b * U, sy: groundY })
   const enemyDefs: EnemyDef[] = [
-    Wk(4.3, 9.6), G(6.9, ledges[2].y), G(12.45, blocks[1].y), Wk(13.3, 18.6), G(19.2, groundY),
-    Wk(20.6, 30.8), G(25.5, ledges[4].y), G(28.6, ledges[5].y), G(32.1, blocks[2].y), Wk(33.2, 39.6),
+    Wk(4.3, 9.6), onLedge(6.9, ledges[2]), onLedge(12.45, blocks[1]), Wk(13.3, 18.6), onFloor(19.2, 18.7, 20.1, true),
+    Wk(20.6, 30.8), onLedge(25.5, ledges[4]), onLedge(28.6, ledges[5], true), onLedge(32.1, blocks[2], true), Wk(33.2, 39.6),
   ]
 
   const cols = Math.ceil(WW / cell)

@@ -7,6 +7,7 @@ export function createRobot(): Robot {
   return {
     x: 0, y: 0, w: 20, h: 28, vx: 0, vy: 0, face: 1, grounded: false, state: 'Idle',
     coyote: 0, buffer: 0, dash: 0, dashCd: 0, airDash: true, cut: false, drop: 0, squash: 0, walk: 0, trail: [],
+    anim: { lean: 0, antenna: 0, antennaV: 0, blink: 0, nextBlink: 2, stepDust: 0 },
     hp: MAX_HP, inv: 0, swing: 0, swingCd: 0, swingBuf: 0, swingHits: new Set(),
   }
 }
@@ -58,6 +59,7 @@ export function stepRobot(g: Game, dt: number) {
     if (r.vx < target) r.vx = Math.min(target, r.vx + a * dt)
     else if (r.vx > target) r.vx = Math.max(target, r.vx - a * dt)
     if (r.buffer > 0 && r.coyote > 0) {
+      g.dust(r.x + r.w / 2, r.y + r.h, 3)
       r.vy = -P.jumpV
       r.buffer = 0
       r.coyote = 0
@@ -88,6 +90,27 @@ export function stepRobot(g: Game, dt: number) {
   if (r.grounded) r.airDash = true
   if (r.y > g.level.H) g.respawn()
   r.walk += (Math.abs(r.vx) * dt) / Math.max(1, g.level.U * 0.35)
+  animate(g, dt)
+}
+
+/** Animation-only values: lean, a springy antenna, blinking and running dust. */
+function animate(g: Game, dt: number) {
+  const r = g.robot
+  const a = r.anim
+  const P = g.level.P
+  const targetLean = r.dash > 0 ? r.face * 0.3 : (r.vx / P.run) * 0.16
+  a.lean += (targetLean - a.lean) * Math.min(1, dt * 12)
+  // the antenna is a damped spring that trails behind the robot's motion
+  const target = -a.lean * 2.2 + Math.max(-1, Math.min(1, r.vy / P.jumpV)) * 0.5
+  a.antennaV += ((target - a.antenna) * 170 - a.antennaV * 9) * dt
+  a.antenna += a.antennaV * dt
+  a.nextBlink -= dt
+  if (a.nextBlink <= 0) { a.blink = 0.12; a.nextBlink = 2 + Math.random() * 3 }
+  a.blink = Math.max(0, a.blink - dt)
+  if (r.grounded && Math.abs(r.vx) > P.run * 0.6) {
+    a.stepDust -= dt
+    if (a.stepDust <= 0) { g.dust(r.x + r.w / 2 - r.face * r.w * 0.3, r.y + r.h, 1); a.stepDust = 0.16 }
+  }
 }
 
 function landingLedge(g: Game, fromBottom: number, toBottom: number) {
@@ -144,6 +167,9 @@ function moveY(g: Game, dy: number) {
 
 function land(g: Game) {
   const r = g.robot
-  if (r.vy > g.level.P.jumpV * 0.55) r.squash = 1
+  if (r.vy > g.level.P.jumpV * 0.55) {
+    r.squash = 1
+    g.dust(r.x + r.w / 2, r.y + r.h, 6)
+  }
   r.vy = 0
 }
