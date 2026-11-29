@@ -179,16 +179,41 @@ h4 { font-size: 1.0625rem; font-weight: 700; margin: 0 0 0.6rem; }
 @media (prefers-reduced-motion: reduce) { .details.open { animation: none; } }
 @media (max-width: 880px) { .details { grid-template-columns: 1fr; } .proj-head { grid-template-columns: 1fr; } }
 
-/* More projects: a compact grid; an open card spans the full width */
-.more-h { font-size: clamp(1.4rem, 2.6vw, 1.75rem); margin: 3.5rem 0 0.4rem; }
-.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0 2.5rem; }
-.mini { border-top: 2px solid var(--ink); padding-block: 1.25rem 1.6rem; }
-.mini.is-open { grid-column: 1 / -1; }
-.mini h3 { font-size: 1.25rem; }
-.mini .summary { margin: 0.75rem 0; font-size: 0.98rem; }
-.mini .facts { margin-top: 0.5rem; }
-.private-tag { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
-.private-tag svg { width: 0.95em; height: 0.95em; }
+/* Project deck: one floating card at a time, dragged or swiped sideways */
+.deck-stage { position: relative; max-width: 58rem; margin: 0 auto; }
+.deck-card {
+  position: relative; z-index: 2;
+  background: var(--surface); border: 2px solid var(--ink); border-radius: 14px;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  box-shadow: 8px 8px 0 var(--ink);
+  cursor: grab; touch-action: pan-y;
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+}
+.deck-card .proj { border: 0; padding: 0; }
+.deck-dragging { transition: none; cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.deck-leaving { transition: transform 0.22s ease-in, opacity 0.22s ease-in; }
+.deck-card .details { cursor: auto; }
+.deck-ghost {
+  position: absolute; inset: 0; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface);
+}
+.deck-ghost-1 { transform: rotate(1.6deg) translate(6px, 8px); opacity: 0.75; }
+.deck-ghost-2 { transform: rotate(-2.2deg) translate(-4px, 14px); opacity: 0.45; }
+.deck-nav { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-top: 2rem; }
+.deck-arrow svg { animation: none; }
+.deck-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.dot {
+  width: 0.7rem; height: 0.7rem; padding: 0; border-radius: 99px; cursor: pointer;
+  border: 1.5px solid var(--ink); background: transparent; transition: width 0.25s, background-color 0.25s;
+}
+.dot.on { width: 1.7rem; background: var(--ink); }
+.deck-count { font-weight: 700; color: var(--muted); min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .deck-card { box-shadow: 5px 5px 0 var(--ink); }
+  .deck-count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-card, .deck-leaving, .dot { transition: none; }
+}
 
 /* Demos */
 .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }

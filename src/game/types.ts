@@ -67,7 +67,6 @@ export interface Level {
   ledges: Rect[]
   /** solid crates and pillars */
   blocks: Rect[]
-  checkpointXs: number[]
   startX: number
   P: Physics
   robotW: number

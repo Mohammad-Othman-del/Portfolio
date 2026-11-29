@@ -53,24 +53,6 @@ export function draw(g: Game) {
     ctx.fillRect(L.WW - t, 0, t, groundY)
   }
 
-  L.checkpointXs.forEach((x, i) => {
-    if (!seen(x - 20, 60)) return
-    const ph = U * 1.05
-    const pw = Math.max(2, U * 0.05)
-    ctx.fillStyle = colors.muted
-    ctx.fillRect(x, groundY - ph, pw, ph)
-    ctx.beginPath()
-    ctx.moveTo(x + pw, groundY - ph)
-    ctx.lineTo(x + pw + U * 0.42, groundY - ph + U * 0.14)
-    ctx.lineTo(x + pw, groundY - ph + U * 0.28)
-    ctx.closePath()
-    ctx.fillStyle = i <= g.cpIndex ? colors.hazard : colors.line
-    ctx.fill()
-    ctx.strokeStyle = colors.ink
-    ctx.lineWidth = Math.max(1, U * 0.02)
-    ctx.stroke()
-  })
-
   for (const e of g.enemies) {
     if (e.dead || !seen(e.x, e.w)) continue
     if (e.type === 'gunner') drawGunner(g, e)

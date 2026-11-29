@@ -18,7 +18,7 @@ export function Education({ onOpenProject }: { onOpenProject: (id: string) => vo
             <div className="years-legend"><span>{education.start}</span><span>Final year</span><span>{education.end}</span></div>
             <p className="muted" style={{ marginTop: '1.25rem' }}>
               Final project: the{' '}
-              <a href="#p-metroidvania" onClick={() => onOpenProject('metroidvania')}>online co-op Metroidvania game</a>.
+              <a href="#projects" onClick={e => { e.preventDefault(); onOpenProject('metroidvania') }}>online co-op Metroidvania game</a>.
             </p>
           </div>
           <div className="courses">
