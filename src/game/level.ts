@@ -9,7 +9,7 @@ import type { EnemyDef, Level, Physics, Rect, Word } from './types'
  * comes from a pixel mask of the rendered text, so any font or screen size works.
  *
  * Stretch two is a 40-unit factory floor with crates, a pillar, a staircase of
- * ledges, checkpoints and the 10 enemies.
+ * ledges and the 10 enemies.
  */
 export function buildLevel(width: number): Level {
   const W = Math.max(280, Math.round(width))
@@ -61,7 +61,6 @@ export function buildLevel(width: number): Level {
     return { x, y, w: snap(S + (a + w) * U) - x, h: groundY - y }
   }
   const blocks = [B(3, 0.9, 1), B(12, 1.5, 0.9), B(31.4, 0.8, 1.4)]
-  const checkpointXs = [10, 20.2, 30].map(a => S + a * U)
 
   // a gunner may shuffle along the surface it stands on
   const onLedge = (a: number, l: Rect, burst = false): EnemyDef => ({ type: 'gunner', cx: S + a * U, sy: l.y, min: l.x, max: l.x + l.w, burst })
@@ -76,7 +75,7 @@ export function buildLevel(width: number): Level {
   const rows = Math.ceil(H / cell)
   const mask = buildMask({ W, H, cell, cols, rows, groundY, words, blocks, closeRadius: Math.ceil((robotW * 1.15) / cell) })
 
-  return { W, H, WW, U, cell, cols, rows, mask, groundY, words, ledges, blocks, checkpointXs, startX, P, robotW, robotH, enemyDefs }
+  return { W, H, WW, U, cell, cols, rows, mask, groundY, words, ledges, blocks, startX, P, robotW, robotH, enemyDefs }
 }
 
 function physicsFor(U: number): Physics {

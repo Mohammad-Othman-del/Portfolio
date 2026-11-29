@@ -1,32 +1,41 @@
 import { CATEGORY_LABELS, projects } from '../data/projects'
 import type { ProjectCategory } from '../data/projects'
-import { ProjectCard } from './ProjectCard'
+import { ProjectDeck } from './ProjectDeck'
 
 export interface ProjectFilter {
   cat: ProjectCategory | 'all'
   skill: string | null
 }
 
+/** Which project the deck shows, and whether its details are open. */
+export interface DeckState {
+  id: string | null
+  expanded: boolean
+}
+
 interface ProjectsProps {
   filter: ProjectFilter
   onFilterChange: (filter: ProjectFilter) => void
-  openIds: Set<string>
-  onToggleOpen: (id: string) => void
+  deck: DeckState
+  onDeckChange: (deck: DeckState) => void
 }
 
 const CATEGORIES = Object.keys(CATEGORY_LABELS) as (ProjectCategory | 'all')[]
+// featured projects first, then the rest, each in the order of the data file
+const ORDERED = [...projects.filter(p => p.featured), ...projects.filter(p => !p.featured)]
 
-export function Projects({ filter, onFilterChange, openIds, onToggleOpen }: ProjectsProps) {
-  const visible = projects.filter(
+export function Projects({ filter, onFilterChange, deck, onDeckChange }: ProjectsProps) {
+  const visible = ORDERED.filter(
     p => (filter.cat === 'all' || p.category === filter.cat) && (!filter.skill || p.skills.includes(filter.skill)),
   )
-
-  const featured = visible.filter(p => p.featured)
-  const more = visible.filter(p => !p.featured)
+  const changeFilter = (next: ProjectFilter) => {
+    onFilterChange(next)
+    onDeckChange({ id: null, expanded: false })
+  }
 
   let status = visible.length === projects.length
-    ? `Showing all ${projects.length} projects`
-    : `Showing ${visible.length === 1 ? '1 project' : `${visible.length} projects`}`
+    ? `All ${projects.length} projects`
+    : `${visible.length === 1 ? '1 project' : `${visible.length} projects`}`
   if (filter.skill) status += ` that use ${filter.skill}`
   if (filter.cat !== 'all') status += ` in ${CATEGORY_LABELS[filter.cat]}`
 
@@ -35,7 +44,7 @@ export function Projects({ filter, onFilterChange, openIds, onToggleOpen }: Proj
       <div className="wrap">
         <h2 id="projects-h">Projects</h2>
         <p className="section-intro">
-          Open a project for what I built and a small interactive demo. Filter by area, or pick a skill further down to see where I used it.
+          Drag the card sideways, or swipe on a phone, to flip through my projects. Open one with Show more for details and a small interactive demo.
         </p>
 
         <div className="filters" role="group" aria-label="Filter projects by area">
@@ -45,7 +54,7 @@ export function Projects({ filter, onFilterChange, openIds, onToggleOpen }: Proj
               className="chip"
               type="button"
               aria-pressed={filter.cat === cat}
-              onClick={() => onFilterChange({ ...filter, cat })}
+              onClick={() => changeFilter({ ...filter, cat })}
             >
               {CATEGORY_LABELS[cat]}
             </button>
@@ -54,31 +63,21 @@ export function Projects({ filter, onFilterChange, openIds, onToggleOpen }: Proj
         <div className="filter-status" aria-live="polite">
           <span>{status}</span>
           {filter.skill && (
-            <button className="clear" type="button" onClick={() => onFilterChange({ ...filter, skill: null })}>
+            <button className="clear" type="button" onClick={() => changeFilter({ ...filter, skill: null })}>
               Clear skill filter
             </button>
           )}
         </div>
 
-        <div className="proj-list">
-          {featured.map(p => (
-            <ProjectCard key={p.id} project={p} open={openIds.has(p.id)} onToggle={() => onToggleOpen(p.id)} highlightSkill={filter.skill} />
-          ))}
-        </div>
-
-        {more.length > 0 && (
-          <>
-            <h3 className="more-h">More projects</h3>
-            <p className="section-intro">Coursework and side projects: servers, a shell and a computer built from logic gates, among others. Open one to see more.</p>
-            <div className="more-grid">
-              {more.map(p => (
-                <ProjectCard key={p.id} compact project={p} open={openIds.has(p.id)} onToggle={() => onToggleOpen(p.id)} highlightSkill={filter.skill} />
-              ))}
-            </div>
-          </>
-        )}
-
-        {visible.length === 0 && (
+        {visible.length > 0 ? (
+          <ProjectDeck
+            projects={visible}
+            activeId={deck.id}
+            expanded={deck.expanded}
+            onChange={(id, expanded) => onDeckChange({ id, expanded })}
+            highlightSkill={filter.skill}
+          />
+        ) : (
           <p className="empty">
             None of my {CATEGORY_LABELS[filter.cat].toLowerCase()} projects use {filter.skill}. Clear the skill filter to see them.
           </p>

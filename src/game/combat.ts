@@ -79,8 +79,8 @@ export function hurt(g: Game, dir: number) {
   r.anim.lean = dir * -0.5
   g.burst(r.x + r.w / 2, r.y + r.h / 2, 8, RED, 0.8)
   if (r.hp <= 0) {
-    g.say('Out of energy. Back to the checkpoint')
-    g.announce('Out of energy. Back to the last checkpoint.')
+    g.say('Out of energy. Back to the start')
+    g.announce('Out of energy. Back to the start. Robots you destroyed stay destroyed.')
     g.clearBolts = true
     g.enemies.forEach(en => {
       if (en.dead) return

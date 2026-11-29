@@ -4,7 +4,7 @@ import { Education } from './components/Education'
 import { Hero } from './components/Hero'
 import { Intro } from './components/Intro'
 import { Projects } from './components/Projects'
-import type { ProjectFilter } from './components/Projects'
+import type { DeckState, ProjectFilter } from './components/Projects'
 import { Skills } from './components/Skills'
 import { TopBar } from './components/TopBar'
 import { PROFILE } from './config'
@@ -17,7 +17,7 @@ export default function App() {
   const { theme, toggle } = useTheme()
   const reduceMotion = useReducedMotion()
   const [filter, setFilter] = useState<ProjectFilter>({ cat: 'all', skill: null })
-  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set())
+  const [deck, setDeck] = useState<DeckState>({ id: null, expanded: false })
   const [liveMessage, setLiveMessage] = useState('')
 
   /** Read a message out to screen-reader users. */
@@ -26,18 +26,16 @@ export default function App() {
     window.setTimeout(() => setLiveMessage(message), 30)
   }, [])
 
-  const toggleOpen = (id: string) =>
-    setOpenIds(prev => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-
-  const openProject = (id: string) => setOpenIds(prev => new Set(prev).add(id))
+  /** Show one project in the deck with its details open (used by the Education link). */
+  const openProject = (id: string) => {
+    setFilter({ cat: 'all', skill: null })
+    setDeck({ id, expanded: true })
+    document.getElementById('projects')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
 
   const pickSkill = (skill: string) => {
     setFilter({ cat: 'all', skill })
+    setDeck({ id: null, expanded: false })
     document.getElementById('projects')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 
@@ -49,7 +47,7 @@ export default function App() {
         <Hero theme={theme} announce={announce} />
         <div className="sr-only" aria-live="polite">{liveMessage}</div>
         <Intro />
-        <Projects filter={filter} onFilterChange={setFilter} openIds={openIds} onToggleOpen={toggleOpen} />
+        <Projects filter={filter} onFilterChange={setFilter} deck={deck} onDeckChange={setDeck} />
         <Skills onPickSkill={pickSkill} />
         <Education onOpenProject={openProject} />
         <Contact />

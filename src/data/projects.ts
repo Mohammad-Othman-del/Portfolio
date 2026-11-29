@@ -22,7 +22,7 @@ export interface Project {
   note?: string
   links: { label: string; href: string }[]
   demo?: DemoKind
-  /** Featured projects get the big layout; the rest go under "More projects". */
+  /** Featured projects come first in the deck. */
   featured?: boolean
   /** The code lives in a private repo, so there's no public link. */
   privateRepo?: boolean
@@ -115,7 +115,6 @@ export const projects: Project[] = [
       'Redesigned the main menu and added turning controls while wall-running and climbing.',
     ],
     links: [
-      { label: 'Watch on YouTube', href: 'https://www.youtube.com/watch?v=-eIDERGnmZ0' },
       { label: 'View code on GitHub', href: 'https://github.com/Mohammad-Othman-del/Vault-And-Vault' },
     ],
     demo: 'vault-media',

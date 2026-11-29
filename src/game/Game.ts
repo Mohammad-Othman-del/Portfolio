@@ -56,7 +56,6 @@ export class Game {
   won = false
   kills = 0
   runTime = 0
-  cpIndex = -1
   defeated: boolean[] = new Array(TOTAL_ENEMIES).fill(false)
   /** When a gunner last started aiming, so they take turns. */
   lastAimStart = -10
@@ -145,16 +144,15 @@ export class Game {
     r.dash = 0
     r.swing = 0
     r.trail.length = 0
-    r.x = this.cpIndex >= 0 ? L.checkpointXs[this.cpIndex] + L.U * 0.3 : L.startX
+    r.x = L.startX
     r.y = L.groundY - r.h
     let guard = 0
     while (hits(L, r.x, r.y, r.w, r.h) && guard++ < 500) r.x += L.cell
-    r.face = this.cpIndex >= 0 ? 1 : -1
+    r.face = -1
   }
 
   resetGame() {
     this.defeated.fill(false)
-    this.cpIndex = -1
     this.kills = 0
     this.runTime = 0
     this.won = false
@@ -228,14 +226,6 @@ export class Game {
       this.runTime += dt
       updateEnemies(this, dt)
       updateBolts(this, dt)
-      const L = this.level
-      for (let i = this.cpIndex + 1; i < L.checkpointXs.length; i++) {
-        if (this.robot.x > L.checkpointXs[i]) {
-          this.cpIndex = i
-          this.robot.hp = MAX_HP
-          this.say('Checkpoint. Energy refilled')
-        }
-      }
     }
 
     const g = this.level.P.g
