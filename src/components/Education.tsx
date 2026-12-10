@@ -1,11 +1,12 @@
 import { education } from '../data/education'
+import { SignHeading } from './Construction'
 
 export function Education({ onOpenProject }: { onOpenProject: (id: string) => void }) {
   const { yearsDone, yearsTotal } = education
   return (
     <section className="block" id="education" aria-labelledby="edu-h">
       <div className="wrap">
-        <h2 id="edu-h">Education</h2>
+        <SignHeading id="edu-h">Education</SignHeading>
         <div className="edu">
           <div>
             <p className="school">{education.school}</p>

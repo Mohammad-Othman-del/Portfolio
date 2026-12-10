@@ -1,4 +1,5 @@
 import { projects } from '../data/projects'
+import { SignHeading } from './Construction'
 import { skillGroups } from '../data/skills'
 
 /** How many projects use each skill. Computed from the project data, so it never goes stale. */
@@ -9,8 +10,7 @@ export function Skills({ onPickSkill }: { onPickSkill: (skill: string) => void }
   return (
     <section className="block" id="skills" aria-labelledby="skills-h">
       <div className="wrap">
-        <h2 id="skills-h">Skills</h2>
-        <p className="section-intro">The number shows how many of my projects use each skill. Pick one to filter the project list.</p>
+        <SignHeading id="skills-h" note="The number shows how many of my projects use each skill. Pick one to filter the project list.">Skills</SignHeading>
         <div className="skill-groups">
           {skillGroups.map(group => (
             <div key={group.title}>

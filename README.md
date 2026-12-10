@@ -2,9 +2,10 @@
 
 My portfolio site: **https://mohammad-othman-del.github.io/Portfolio/**
 
-Built with React, TypeScript and Vite. The top of the page is a small platformer
-written in TypeScript on an HTML canvas: my name is the first stretch of the level,
-followed by a factory with 10 enemy robots to defeat.
+Built with React, TypeScript and Vite, with a construction-site look: the site is always
+being built. Projects are shown one at a time with their live demos, and at the bottom of
+the page is a small platformer written in TypeScript on an HTML canvas, where my name is
+the first stretch of the level, followed by a factory with 10 enemy robots to defeat.
 
 ## Run it locally
 
@@ -25,6 +26,7 @@ Most changes only touch the data files, not the components:
 | Projects (text, links, skills, demo) | `src/data/projects.ts`   |
 | Skills list                          | `src/data/skills.ts`     |
 | Degree and courses                   | `src/data/education.ts`  |
+| Hackathons (photos in `public/hackathon/`) | `src/data/hackathons.ts` |
 | Resume PDF                           | `public/Mohammad Othman.pdf` |
 | Colours and layout                   | `src/styles.css`         |
 

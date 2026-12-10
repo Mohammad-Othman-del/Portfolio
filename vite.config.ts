@@ -6,4 +6,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // when the site was built, shown in the footer
+  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
 })

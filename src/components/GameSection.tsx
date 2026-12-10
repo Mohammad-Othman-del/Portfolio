@@ -7,6 +7,7 @@ import type { KeyName } from '../game/types'
 import type { Theme } from '../hooks/useTheme'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { formatTime } from '../utils/format'
+import { SignHeading } from './Construction'
 import { PlayIcon } from './Icons'
 import { ResumeLink } from './ResumeLink'
 
@@ -23,8 +24,8 @@ interface HeroProps {
   announce: (message: string) => void
 }
 
-/** The playable level at the top of the page, plus its controls and win panel. */
-export function Hero({ theme, announce }: HeroProps) {
+/** The playable level at the bottom of the page, plus its controls and win panel. */
+export function GameSection({ theme, announce }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const playRef = useRef<HTMLButtonElement>(null)
   const gameRef = useRef<Game | null>(null)
@@ -102,8 +103,13 @@ export function Hero({ theme, announce }: HeroProps) {
   const stopLabel = touch && playing
 
   return (
-    <>
-      <div id="top" className="stage" role="region" aria-label="Mini game">
+    <section className="block game-block" id="game" aria-labelledby="game-h">
+      <div className="wrap">
+        <SignHeading id="game-h" note="A small level built for this site. My name is the first stretch of ground; the factory beyond it holds 10 robots.">
+          Testing ground
+        </SignHeading>
+      </div>
+      <div className="stage" role="region" aria-label="Mini game">
         <canvas
           ref={canvasRef}
           tabIndex={0}
@@ -160,6 +166,6 @@ export function Hero({ theme, announce }: HeroProps) {
           </div>
         )}
       </div>
-    </>
+    </section>
   )
 }

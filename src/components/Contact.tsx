@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { SignHeading } from './Construction'
 import { PROFILE } from '../config'
 import { DownloadIcon, MailIcon } from './Icons'
 import { ResumeLink } from './ResumeLink'
@@ -23,7 +24,7 @@ export function Contact() {
   return (
     <section className="block contact" id="contact" aria-labelledby="contact-h">
       <div className="wrap">
-        <h2 id="contact-h">Let's talk</h2>
+        <SignHeading id="contact-h">Let's talk</SignHeading>
         <p>I'm looking for a student or junior software engineer position. Email is the fastest way to reach me, and my resume has the full picture.</p>
         <div className="btn-row">
           <ResumeLink className="btn btn-primary">
