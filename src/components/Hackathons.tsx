@@ -6,6 +6,8 @@ import { SignHeading } from './Construction'
 import { GitHubIcon } from './Icons'
 
 const photoUrl = (file: string) => import.meta.env.BASE_URL + 'hackathon/' + encodeURIComponent(file)
+/** The small copy made for thumbnails: name.webp -> name-sm.webp */
+const thumbUrl = (file: string) => photoUrl(file.replace(/(\.\w+)$/, '-sm$1'))
 
 /** Each hackathon as a construction-site information board, with its photos taped beside it. */
 export function Hackathons() {
@@ -64,8 +66,15 @@ function HackathonBoard({ h }: { h: Hackathon }) {
 
       <div className="hk-photos">
         {h.photos.map((p, i) => (
-          <button key={p.file} type="button" className="hk-photo" style={{ '--tilt': `${[-2.5, 1.8, -1.2, 2.4][i % 4]}deg` } as CSSProperties} onClick={() => setShown(i)} aria-label={`Enlarge photo: ${p.alt}`}>
-            <img src={photoUrl(p.file)} alt={p.alt} loading="lazy" />
+          <button
+            key={p.file}
+            type="button"
+            className={p.wide ? 'hk-photo hk-photo-wide' : 'hk-photo'}
+            style={{ '--tilt': `${[-1.2, -2.5, 1.8, -1.4, 2.4][i % 5]}deg` } as CSSProperties}
+            onClick={() => setShown(i)}
+            aria-label={`Enlarge photo: ${p.alt}`}
+          >
+            <img src={thumbUrl(p.file)} alt={p.alt} loading="lazy" decoding="async" style={p.pos ? { objectPosition: p.pos } : undefined} />
           </button>
         ))}
       </div>
