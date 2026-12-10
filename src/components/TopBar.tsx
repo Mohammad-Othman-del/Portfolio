@@ -4,9 +4,11 @@ import { ResumeLink } from './ResumeLink'
 
 const SECTIONS = [
   { id: 'projects', label: 'Projects' },
+  { id: 'hackathons', label: 'Hackathon' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
+  { id: 'game', label: 'Game' },
 ]
 
 export function TopBar({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: (origin: { x: number; y: number }) => void }) {

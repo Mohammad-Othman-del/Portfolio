@@ -1,13 +1,14 @@
 import { CATEGORY_LABELS, projects } from '../data/projects'
 import type { ProjectCategory } from '../data/projects'
-import { ProjectDeck } from './ProjectDeck'
+import { SignHeading } from './Construction'
+import { Showcase } from './Showcase'
 
 export interface ProjectFilter {
   cat: ProjectCategory | 'all'
   skill: string | null
 }
 
-/** Which project the deck shows, and whether its details are open. */
+/** Which project the showcase shows, and whether its details are open. */
 export interface DeckState {
   id: string | null
   expanded: boolean
@@ -42,10 +43,9 @@ export function Projects({ filter, onFilterChange, deck, onDeckChange }: Project
   return (
     <section className="block" id="projects" aria-labelledby="projects-h">
       <div className="wrap">
-        <h2 id="projects-h">Projects</h2>
-        <p className="section-intro">
-          Drag the card sideways, or swipe on a phone, to flip through my projects. Open one with Show more for details and a small interactive demo.
-        </p>
+        <SignHeading id="projects-h" note="Try each demo on the stage. Use the arrows, the thumbnails or a swipe to change project.">
+          Projects
+        </SignHeading>
 
         <div className="filters" role="group" aria-label="Filter projects by area">
           {CATEGORIES.map(cat => (
@@ -68,21 +68,25 @@ export function Projects({ filter, onFilterChange, deck, onDeckChange }: Project
             </button>
           )}
         </div>
+      </div>
 
-        {visible.length > 0 ? (
-          <ProjectDeck
+      {visible.length > 0 ? (
+        <div className="wrap wrap-wide">
+          <Showcase
             projects={visible}
             activeId={deck.id}
             expanded={deck.expanded}
             onChange={(id, expanded) => onDeckChange({ id, expanded })}
             highlightSkill={filter.skill}
           />
-        ) : (
+        </div>
+      ) : (
+        <div className="wrap">
           <p className="empty">
             None of my {CATEGORY_LABELS[filter.cat].toLowerCase()} projects use {filter.skill}. Clear the skill filter to see them.
           </p>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   )
 }

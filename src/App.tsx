@@ -1,8 +1,10 @@
 import { useCallback, useState } from 'react'
 import { Contact } from './components/Contact'
+import { CautionTape } from './components/Construction'
 import { Education } from './components/Education'
-import { Hero } from './components/Hero'
-import { Intro } from './components/Intro'
+import { GameSection } from './components/GameSection'
+import { Hackathons } from './components/Hackathons'
+import { Masthead } from './components/Masthead'
 import { Projects } from './components/Projects'
 import type { DeckState, ProjectFilter } from './components/Projects'
 import { Skills } from './components/Skills'
@@ -12,6 +14,7 @@ import { useReducedMotion } from './hooks/useMediaQuery'
 import { useTheme } from './hooks/useTheme'
 
 const YEAR = new Date().getFullYear()
+const BUILT = new Date(__BUILD_DATE__).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
 
 export default function App() {
   const { theme, toggle } = useTheme()
@@ -44,16 +47,21 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <TopBar theme={theme} onToggleTheme={toggle} />
       <main id="main">
-        <Hero theme={theme} announce={announce} />
         <div className="sr-only" aria-live="polite">{liveMessage}</div>
-        <Intro />
+        <Masthead />
         <Projects filter={filter} onFilterChange={setFilter} deck={deck} onDeckChange={setDeck} />
+        <Hackathons />
         <Skills onPickSkill={pickSkill} />
         <Education onOpenProject={openProject} />
         <Contact />
+        <GameSection theme={theme} announce={announce} />
       </main>
       <footer>
-        <div className="wrap">© {YEAR} {PROFILE.name}</div>
+        <CautionTape text="Work in progress" className="tape-slow" />
+        <div className="wrap foot">
+          <span>© {YEAR} {PROFILE.name}</span>
+          <span>This site is never finished. Last rebuilt {BUILT}.</span>
+        </div>
       </footer>
     </>
   )

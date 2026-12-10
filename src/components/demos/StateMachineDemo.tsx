@@ -29,7 +29,7 @@ export function StateMachineDemo() {
   const reduceMotion = useReducedMotion()
 
   const playLevel = () => {
-    document.getElementById('top')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    document.getElementById('game')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
     window.setTimeout(() => robotStore.startLevel(), reduceMotion ? 0 : 450)
   }
 
@@ -37,7 +37,7 @@ export function StateMachineDemo() {
     <div className="demo">
       <h4>State machine, live</h4>
       <p className="note">
-        The robot at the top of this page runs on a small TypeScript version of the same idea, now with a swing attack. Its current state lights up here while you play.
+        The robot in the game at the bottom of this page runs on a small TypeScript version of the same idea, now with a swing attack. Its current state lights up here while you play.
       </p>
       <svg className="sm" viewBox="0 0 400 236" role="img" aria-label="State diagram with six states: Idle, Run, Jump, Fall, Dash and Swing, and the transitions between them. Swing can start from any state.">
         <defs>
