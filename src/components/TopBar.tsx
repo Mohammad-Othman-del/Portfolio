@@ -1,10 +1,11 @@
 import type { Theme } from '../hooks/useTheme'
 import { DownloadIcon, MoonIcon, SunIcon } from './Icons'
 import { ResumeLink } from './ResumeLink'
+import { hackathons, HACKATHONS_HEADING } from '../data/hackathons'
 
 const SECTIONS = [
   { id: 'projects', label: 'Projects' },
-  { id: 'hackathons', label: 'Hackathon' },
+  ...(hackathons.length ? [{ id: 'hackathons', label: HACKATHONS_HEADING }] : []),
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
