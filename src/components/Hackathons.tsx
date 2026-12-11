@@ -169,7 +169,6 @@ function Lightbox({ h, shown, onShow }: { h: Hackathon; shown: number | null; on
                 <button className="btn btn-small" type="button" onClick={() => step(1)} aria-label="Next photo">›</button>
               </span>
             )}
-            <span className="lb-cap">{p.alt}</span>
             <button className="btn btn-small" type="button" onClick={() => onShow(null)}>Close</button>
           </div>
         </>

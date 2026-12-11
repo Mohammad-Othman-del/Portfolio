@@ -590,7 +590,7 @@ footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--
   color: #17202B; background-image: linear-gradient(color-mix(in srgb, var(--hazard) 55%, transparent), var(--hazard) 80%), var(--thumb);
 }
 dialog.lightbox .lb-nav { display: inline-flex; align-items: center; gap: 0.5rem; flex: none; font-weight: 700; }
-dialog.lightbox .lb-cap { flex: 1; min-width: 0; }
+dialog.lightbox .lb-bar > .btn:last-child { margin-left: auto; } /* Close stays on the right even without the photo arrows */
 @media (prefers-reduced-motion: reduce) { .hk-print { transition: none; } }
 /* on phones the photos come first: they are what draws you into an event */
 @media (max-width: 860px) { .hk-stage-photos { order: -2; } }
