@@ -1,7 +1,9 @@
 /**
- * Hackathons for the Hackathon section. Photos go in public/hackathon/ and are
- * referenced by file name; each has a small "-sm" copy used for the thumbnail.
- * The section hides itself while this list is empty.
+ * Hackathons for the Hackathon section, newest first: add a new one at the top.
+ * Photos go in public/hackathon/ and are referenced by file name; each has a small
+ * "-sm" copy used for the thumbnails. The first photo is the one shown first and
+ * the one on the event's thumbnail. The section hides itself while this list is
+ * empty, and shows its arrows and thumbnails once there are two or more.
  */
 export interface Hackathon {
   /** Name of the hackathon */
@@ -18,8 +20,8 @@ export interface Hackathon {
     tags: string[]
     link?: { label: string; href: string }
   }
-  /** wide: spans both columns as a landscape photo. pos: CSS object-position for the thumbnail crop. */
-  photos: { file: string; alt: string; wide?: boolean; pos?: string }[]
+  /** pos: CSS object-position, to keep faces in view when the photo is cropped */
+  photos: { file: string; alt: string; pos?: string }[]
 }
 
 export const hackathons: Hackathon[] = [
@@ -44,7 +46,7 @@ export const hackathons: Hackathon[] = [
       link: { label: 'View code on GitHub', href: 'https://github.com/Mohammad-Othman-del/HACKATHON_2026' },
     },
     photos: [
-      { file: 'award-stage.webp', alt: 'The winning team on stage with the organisers, holding the first-place cheque', wide: true, pos: '50% 40%' },
+      { file: 'award-stage.webp', alt: 'The winning team on stage with the organisers, holding the first-place cheque', pos: '50% 40%' },
       { file: 'cheque.webp', alt: 'Two team members with the 1,500 shekel first-place cheque in front of the ITIQ banner', pos: '50% 30%' },
       { file: 'team-5.webp', alt: 'Two team members working through the app together at the Team 5 table', pos: '50% 35%' },
       { file: 'working-1.webp', alt: 'Building the app at the team table during the hackathon', pos: '50% 40%' },
@@ -52,3 +54,6 @@ export const hackathons: Hackathon[] = [
     ],
   },
 ]
+
+/** Section heading and menu label: singular until there are two. */
+export const HACKATHONS_HEADING = hackathons.length > 1 ? 'Hackathons' : 'Hackathon'

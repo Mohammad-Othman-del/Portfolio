@@ -1,12 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent, PointerEvent } from 'react'
 import { CATEGORY_LABELS } from '../data/projects'
 import type { Project, ProjectCategory } from '../data/projects'
-import { useReducedMotion } from '../hooks/useMediaQuery'
 import { tagMatches } from '../utils/format'
 import { ProjectDemo } from './demos/ProjectDemo'
 import { UnderConstruction } from './demos/UnderConstruction'
 import { ChevronIcon, GitHubIcon, LockIcon } from './Icons'
+import { Carousel } from './Carousel'
 
 interface ShowcaseProps {
   projects: Project[]
@@ -15,8 +13,6 @@ interface ShowcaseProps {
   onChange: (id: string, expanded: boolean) => void
   highlightSkill: string | null
 }
-
-const pad2 = (n: number) => String(n).padStart(2, '0')
 
 /** Small pictures for the thumbnail strip, one per kind of project. */
 function CategoryGlyph({ cat }: { cat: ProjectCategory }) {
@@ -36,79 +32,41 @@ function CategoryGlyph({ cat }: { cat: ProjectCategory }) {
 }
 
 /**
- * The projects, one at a time, in a layout borrowed from game sites: the live demo
- * on a big stage, a yellow panel with the project number, a thumbnail strip to jump
- * around, and a details drawer behind "Show more".
+ * The projects, one at a time, in the shared carousel frame: the live demo on the
+ * stage, and the project's facts and "What I built" in a drawer behind "Show more".
  */
 export function Showcase({ projects, activeId, expanded, onChange, highlightSkill }: ShowcaseProps) {
-  const reduceMotion = useReducedMotion()
   const found = projects.findIndex(p => p.id === activeId)
   const index = found >= 0 ? found : 0
   const project = projects[index]
-  const count = projects.length
-  const [dir, setDir] = useState(1)
-  const strip = useRef<HTMLDivElement>(null)
-  const swipe = useRef<{ x: number; y: number; id: number } | null>(null)
-
-  // keep the current thumbnail in view, scrolling only the strip (never the page)
-  useEffect(() => {
-    const s = strip.current
-    const thumb = s?.querySelector<HTMLElement>('[aria-current="true"]')
-    if (!s || !thumb) return
-    const sr = s.getBoundingClientRect()
-    const tr = thumb.getBoundingClientRect()
-    s.scrollTo({ left: s.scrollLeft + (tr.left - sr.left) - (sr.width - tr.width) / 2, behavior: reduceMotion ? 'auto' : 'smooth' })
-  }, [index, reduceMotion])
-
   if (!project) return null
-
-  const go = (d: number, target?: number) => {
-    if (count < 2) return
-    const next = target ?? (index + d + count) % count
-    setDir(d)
-    onChange(projects[next].id, false)
-  }
-
-  // swipe on the title bar or the yellow panel (the stage is left alone for the demos)
-  const onPointerDown = (e: PointerEvent<HTMLElement>) => {
-    if ((e.target as HTMLElement).closest('button, a')) return
-    swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
-  }
-  const onPointerUp = (e: PointerEvent<HTMLElement>) => {
-    const s = swipe.current
-    swipe.current = null
-    if (!s || s.id !== e.pointerId) return
-    const dx = e.clientX - s.x
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.clientY - s.y)) go(dx < 0 ? 1 : -1)
-  }
-  const swipeProps = { onPointerDown, onPointerUp, onPointerCancel: () => { swipe.current = null } }
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('input, textarea, .term')) return
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(1) }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1) }
-  }
 
   const when = project.facts.find(f => f.label === 'When')?.value
   const code = project.links.find(l => l.href.includes('github.com'))
-  const enter = reduceMotion ? '' : dir > 0 ? ' enter-next' : ' enter-prev'
   const panelId = `sc-details-${project.id}`
 
   return (
-    <div className="sc" onKeyDown={onKeyDown} role="region" aria-roledescription="carousel" aria-label="Projects">
-      <div className="sc-frame">
-        <div className="sc-main">
-          {/* the stage: the project's live demo, or a construction sign when it has none */}
-          <div className="sc-stage">
-            <div className={`sc-demo${enter}`} key={`demo-${project.id}`}>
-              {project.demo ? <ProjectDemo kind={project.demo} /> : <UnderConstruction project={project} />}
-            </div>
-            <div className={`sc-about${enter}`} key={`about-${project.id}`}>
+    <Carousel
+      label="Projects"
+      noun="project"
+      sideLabel="Project"
+      items={projects.map(p => ({ id: p.id, title: p.title, glyph: <CategoryGlyph cat={p.category} /> }))}
+      index={index}
+      onSelect={i => onChange(projects[i].id, false)}
+      meta={<><span className="sc-tag">{CATEGORY_LABELS[project.category]}</span>{when && <span>{when}</span>}</>}
+      kicker={project.kicker}
+      stage={enter => (
+        <>
+          {/* the project's live demo, or a construction sign when it has none */}
+          <div className={`sc-demo${enter}`} key={`demo-${project.id}`}>
+            {project.demo ? <ProjectDemo kind={project.demo} /> : <UnderConstruction project={project} />}
+          </div>
+          <div className={`sc-about${enter}`} key={`about-${project.id}`}>
             <div className="sc-actions">
               {code ? (
                 <a className="sc-code" href={code.href} target="_blank" rel="noopener">
                   <GitHubIcon />
-                  <span>View code on GitHub</span>
+                  <span>View code<span className="lbl-long"> on GitHub</span></span>
                 </a>
               ) : project.privateRepo ? (
                 <span className="sc-private"><LockIcon />Private repo</span>
@@ -124,75 +82,10 @@ export function Showcase({ projects, activeId, expanded, onChange, highlightSkil
                 <li key={t} className={highlightSkill && tagMatches(t, highlightSkill) ? 'match' : undefined}>{t}</li>
               ))}
             </ul>
-            </div>
           </div>
-
-          {/* title bar with the thumbnail strip */}
-          <div className="sc-bar" {...swipeProps}>
-            <div className={`sc-title${enter}`} key={project.id} aria-live="polite">
-              <p className="sc-meta">
-                <span className="sc-tag">{CATEGORY_LABELS[project.category]}</span>
-                {when && <span>{when}</span>}
-              </p>
-              <h3>{project.title}</h3>
-              <p className="sc-kicker">{project.kicker}</p>
-            </div>
-            {count > 1 && (
-              <div className="sc-nav">
-                <button className="sc-arrow" type="button" onClick={() => go(-1)} aria-label="Previous project">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-                </button>
-                <div className="sc-thumbs" ref={strip} role="group" aria-label="Choose a project">
-                  {projects.map((p, i) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      className="sc-thumb"
-                      aria-current={i === index ? 'true' : undefined}
-                      aria-label={p.title}
-                      onClick={() => i !== index && go(i > index ? 1 : -1, i)}
-                    >
-                      <CategoryGlyph cat={p.category} />
-                      <span className="sc-thumb-n">{pad2(i + 1)}</span>
-                      <span className="sc-thumb-t">{p.title}</span>
-                    </button>
-                  ))}
-                </div>
-                <button className="sc-arrow" type="button" onClick={() => go(1)} aria-label="Next project">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* the yellow panel with the big project number */}
-        <div className="sc-side" {...swipeProps} aria-hidden="true">
-          <span className="sc-side-label">Project</span>
-          <span className={`sc-number${enter}`} key={project.id}>{pad2(index + 1)}</span>
-          <span className="sc-side-of">of {pad2(count)}</span>
-        </div>
-
-        {/* vertical counter tab on the edge */}
-        {count > 1 && (
-          <div className="sc-tab">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous project">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m6 15 6-6 6 6M6 4h12" /></svg>
-            </button>
-            <span className="sc-tab-now">{pad2(index + 1)}</span>
-            <button type="button" onClick={() => go(1)} aria-label="Next project">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m6 9 6 6 6-6M6 20h12" /></svg>
-            </button>
-            <span className="sc-tab-next">{pad2(((index + 1) % count) + 1)}</span>
-          </div>
-        )}
-      </div>
-
-      {/* a steel girder under the frame, its holes standing in for a film strip */}
-      <div className="sc-girder" aria-hidden="true">
-        {Array.from({ length: 28 }, (_, i) => <span key={i} />)}
-      </div>
-
+        </>
+      )}
+    >
       {/* details drawer */}
       <div className="sc-details" id={panelId} hidden={!expanded}>
         {expanded && (
@@ -218,6 +111,6 @@ export function Showcase({ projects, activeId, expanded, onChange, highlightSkil
           </div>
         )}
       </div>
-    </div>
+    </Carousel>
   )
 }

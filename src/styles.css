@@ -83,7 +83,7 @@ h4 { font-size: 1.0625rem; font-weight: 700; margin: 0 0 0.6rem; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.top .wrap { display: flex; align-items: center; justify-content: center; gap: 1.25rem; height: 3.9rem; }
+.top > .wrap { display: flex; align-items: center; justify-content: center; gap: 1.25rem; height: 3.9rem; }
 .nav-links { display: flex; gap: 1.4rem; }
 .nav-links a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.98rem; }
 .nav-links a:hover { text-decoration: underline; }
@@ -101,7 +101,24 @@ h4 { font-size: 1.0625rem; font-weight: 700; margin: 0 0 0.6rem; }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 [data-theme="dark"] .icon-sun, :root:not([data-theme="dark"]) .icon-moon { display: none; }
-@media (max-width: 760px) { .nav-links { display: none; } .top .btn-label-long { display: none; } }
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .top .btn-label-long { display: none; }
+  .top > .wrap { justify-content: flex-start; gap: 0.6rem; }
+  .menu-btn { display: inline-flex; gap: 0.45rem; width: auto; padding: 0 0.8rem; font: inherit; font-weight: 700; font-size: 0.95rem; }
+  .theme-btn { margin-left: auto; }
+}
+/* the phone menu drops down under the bar */
+.menu { border-top: 1px solid var(--line); animation: menu-in 0.18s ease-out; }
+.menu ul { list-style: none; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding-block: 0.75rem 1rem; }
+.menu a {
+  display: flex; align-items: center; min-height: 2.9rem; padding: 0 0.9rem; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; text-decoration: none;
+}
+.menu a:hover, .menu a:focus-visible { border-color: var(--ink); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .menu { animation: none; } }
 
 /* ── Hero level ───────────────────────── */
 .stage { position: relative; background: var(--surface); border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -557,42 +574,43 @@ footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--
 }
 .uc-sign span { transform: rotate(-45deg); color: #17202B; font-weight: 900; font-size: 1.9rem; line-height: 1; }
 
-/* ── Hackathon ── */
-.hk { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.25rem; align-items: start; }
-.hk + .hk { margin-top: 3rem; }
-.hk-board {
-  overflow: hidden; color: #E6EBF1; border: 3px solid #17202B; border-radius: 0.75rem; box-shadow: 6px 6px 0 var(--hazard);
-  background-color: var(--panel);
-  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px);
-  padding-bottom: 1.4rem;
+/* ── Hackathon (in the shared carousel frame) ── */
+.hk-gallery { display: grid; gap: 0.9rem; padding-top: 0.6rem; }
+.hk-print {
+  all: unset; position: relative; display: block; cursor: zoom-in; padding: 0.5rem 0.5rem 1.4rem; background: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); transform: rotate(-1.2deg); transition: transform 0.2s;
 }
-.hk-board-head { padding: 0.85rem 1.25rem; background: var(--hazard); color: #17202B; }
-.hk-board-label { font-size: 0.82rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
-.hk-board-head h3 { margin: 0.15rem 0 0; color: #17202B; }
-.hk-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1.1rem; margin: 0; padding: 1rem 1.25rem; border-bottom: 1px dashed #3A4656; }
-.hk-facts dt { color: #98A4B4; }
-.hk-facts dd { margin: 0; font-weight: 700; }
-.hk-summary { margin: 1rem 1.25rem; }
-.hk-board .built { margin: 0 1.25rem 1rem; }
-.hk-board .tags { margin: 0 1.25rem 1.1rem; }
-.hk-board .tags li { background: #263142; border-color: #3A4656; color: #E6EBF1; }
-.hk-board .btn { margin-left: 1.25rem; }
-.hk-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.1rem; padding-top: 0.75rem; }
-.hk-photo {
-  all: unset; position: relative; display: block; cursor: zoom-in; padding: 0.45rem 0.45rem 1.5rem; background: #FFFFFF;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18); transform: rotate(var(--tilt)); transition: transform 0.2s;
-}
-.hk-photo::before {
-  content: ''; position: absolute; top: -0.6rem; left: 50%; width: 4.5rem; height: 1.15rem; transform: translateX(-50%) rotate(-3deg);
+.hk-print::before {
+  /* tape holding the print to the stage */
+  content: ''; position: absolute; z-index: 1; top: -0.65rem; left: 50%; width: 5rem; height: 1.2rem; transform: translateX(-50%) rotate(-3deg);
   background: color-mix(in srgb, var(--hazard) 75%, transparent);
 }
-.hk-photo:hover, .hk-photo:focus-visible { transform: rotate(0deg) scale(1.03); }
-.hk-photo:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-.hk-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.hk-photo-wide { grid-column: 1 / -1; }
-.hk-photo-wide img { aspect-ratio: 3 / 2; }
-@media (prefers-reduced-motion: reduce) { .hk-photo { transition: none; } }
-@media (max-width: 860px) { .hk { grid-template-columns: 1fr; } }
+.hk-print:hover, .hk-print:focus-visible { transform: rotate(0deg); }
+.hk-print:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.hk-print img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hk-strip { display: flex; gap: 0.5rem; overflow-x: auto; padding: 3px; scrollbar-width: thin; }
+.hk-strip button { all: unset; flex: none; width: 4.4rem; cursor: pointer; border: 2px solid var(--line); border-radius: 0.35rem; overflow: hidden; }
+.hk-strip button:hover { border-color: var(--muted); }
+.hk-strip button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--hazard); }
+.hk-strip button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.hk-strip img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hk-facts { margin: 0 0 1rem; }
+.sc-sheet-single { grid-template-columns: 1fr; }
+.sc-sheet-single .built { columns: 2 22rem; column-gap: 2.75rem; }
+.sc-sheet-single .built li { break-inside: avoid; }
+/* thumbnails that carry a photo: darkened so the number and name stay readable */
+.sc-thumb-photo {
+  color: #FFFFFF; background-size: cover; background-position: center;
+  background-image: linear-gradient(rgba(18, 26, 36, 0.35), rgba(18, 26, 36, 0.85)), var(--thumb);
+}
+.sc-thumb-photo[aria-current="true"] {
+  color: #17202B; background-image: linear-gradient(color-mix(in srgb, var(--hazard) 55%, transparent), var(--hazard) 80%), var(--thumb);
+}
+dialog.lightbox .lb-nav { display: inline-flex; align-items: center; gap: 0.5rem; flex: none; font-weight: 700; }
+dialog.lightbox .lb-bar > .btn:last-child { margin-left: auto; } /* Close stays on the right even without the photo arrows */
+@media (prefers-reduced-motion: reduce) { .hk-print { transition: none; } }
+/* on phones the photos come first: they are what draws you into an event */
+@media (max-width: 860px) { .hk-stage-photos { order: -2; } }
 
 /* ── Game section and footer ── */
 .game-block { padding-bottom: 0; }
@@ -600,3 +618,351 @@ footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--
 footer { padding-bottom: 0; }
 footer .tape { margin-bottom: 0; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 2rem; }
+
+/* ── Phones ──────────────────────────────
+   Less padding, one-row swipeable chip lists, compact carousel controls,
+   and tap targets of at least 40 px. Desktop is untouched. */
+.courses-folded { display: grid; gap: 0.5rem; }
+.courses-folded details { border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); }
+.courses-folded summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding: 0 0.95rem;
+  font-weight: 700; cursor: pointer; list-style: none;
+}
+.courses-folded summary::-webkit-details-marker { display: none; }
+.courses-folded summary::after { content: ''; width: 0.55rem; height: 0.55rem; flex: none; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s; }
+.courses-folded details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.courses-folded .count { margin-left: auto; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.courses-folded ul { margin: 0; padding: 0 0.95rem 0.85rem 2rem; }
+.courses-folded li { margin-bottom: 0.3rem; }
+@media (prefers-reduced-motion: reduce) { .courses-folded summary::after { transition: none; } }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .block { padding-block: 2.75rem 3rem; }
+  .sign-row { margin-bottom: 1.25rem; gap: 0.6rem; }
+  .sign { font-size: 1.6rem; box-shadow: 4px 4px 0 var(--ink); }
+  .sign-note { font-size: 0.95rem; }
+
+  /* hero */
+  .masthead { padding-bottom: 2.75rem; }
+  .site-status { margin-top: 1.75rem; font-size: 0.82rem; text-align: left; line-height: 1.35; }
+  .role { margin: 0.85rem 0 1.25rem; }
+  .lede { font-size: 1.15rem; }
+  .masthead .sub { font-size: 0.98rem; margin-bottom: 1.5rem; }
+  .masthead .btn-row { flex-direction: column; align-items: stretch; max-width: 21rem; margin-inline: auto; }
+  .masthead .btn-row .btn { justify-content: center; min-height: 3rem; }
+
+  /* chip lists become one swipeable row that runs to the screen edge, fading out */
+  .filters, .skill-list {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); padding: 3px clamp(1rem, 4vw, 2.5rem);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 2rem), transparent);
+  }
+  .filters::-webkit-scrollbar, .skill-list::-webkit-scrollbar { display: none; }
+  .filters .chip, .skill-list li { flex: none; }
+  .chip, .skill { min-height: 2.5rem; white-space: nowrap; }
+  .filter-status { margin-bottom: 1rem; font-size: 0.9rem; }
+  .skill-groups { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .skill-groups > div, .sc-main, .sc-bar > * { min-width: 0; }
+  .skill-groups h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .skills-foot { margin-top: 1.25rem; font-size: 0.9rem; }
+
+  /* carousel: number squares between the arrows, buttons side by side, less nesting */
+  .sc-frame { border-radius: 1rem 1rem 0 0; }
+  .sc-side { padding: 0.65rem 1rem; }
+  .sc-number { font-size: 2.2rem; }
+  .sc-side-label { font-size: 1.15rem; }
+  .sc-bar { padding: 0.85rem 0.85rem 0.95rem; gap: 0.75rem; }
+  .sc-bar h3 { font-size: 1.1rem; }
+  .sc-nav { gap: 0.4rem; }
+  .sc-arrow { width: 2.75rem; height: 2.6rem; }
+  .sc-thumbs { flex: 1; gap: 0.35rem; }
+  .sc-thumb { width: 2.6rem; height: 2.6rem; padding: 0; display: grid; place-items: center; grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .sc-thumb > :not(.sc-thumb-n) { display: none; }
+  .sc-thumb-n { justify-self: center; font-size: 1rem; }
+  .sc-stage { padding: 0.85rem 0.85rem 1rem; gap: 1rem; }
+  .sc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.9rem; }
+  .sc-actions > :only-child { grid-column: 1 / -1; }
+  .sc-code, .sc-more, .sc-private { justify-content: center; min-height: 2.9rem; padding: 0.4rem 0.6rem; font-size: 0.95rem; }
+  .lbl-long { display: none; }
+  .sc-summary { font-size: 0.98rem; }
+  .sc-demo .demo { padding: 0.9rem; }
+  .sc-sheet { padding: 1.1rem 1rem; }
+  .sc-girder { padding: 0.45rem 0.9rem; }
+  .sc-girder span { height: 0.85rem; }
+  .hk-strip button { width: 3.9rem; }
+
+  /* education */
+  .edu { gap: 1.5rem; }
+  .edu .school { font-size: 1.2rem; }
+
+  /* contact: resume and email across the width, the other two side by side */
+  .contact .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .contact .btn-row > :nth-child(-n+2) { grid-column: 1 / -1; }
+  .contact .btn { justify-content: center; min-height: 3rem; padding-inline: 0.6rem; }
+}
+
+/* ── Building site at the bottom of the page ──
+   Moving parts are SVG groups drawn around their own pivot at (0, 0), so the
+   default SVG transform origin (0 0) is the pivot. Loops have different lengths
+   on purpose, so the site never looks synchronised. */
+.scene-wrap { overflow: hidden; margin-top: 2.5rem; }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 340; min-height: 200px; }
+.scene .ground { fill: var(--ink); }
+.scene .skyline rect { fill: var(--line); opacity: 0.45; }
+.scene .skyline-crane { fill: none; stroke: var(--line); stroke-width: 2; opacity: 0.8; }
+.scene .bird-wing { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+
+/* materials and structures */
+.scene .steel { fill: #5D6B7C; }
+.scene .steel-dark { fill: #47535F; }
+.scene .brace { fill: none; stroke: #5D6B7C; stroke-width: 2; }
+.scene .ladder { fill: none; stroke: #B9864E; stroke-width: 2.5; stroke-linecap: round; }
+.scene .trestle, .scene .rack { fill: none; stroke: #47535F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scene .glass { fill: rgba(126, 186, 228, 0.45); stroke: #5C9CCB; stroke-width: 1.2; stroke-linejoin: round; }
+.scene .glint { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 1.5; stroke-linecap: round; }
+.scene .office { fill: #3E6B8A; }
+.scene .office-rib { stroke: rgba(0, 0, 0, 0.18); stroke-width: 1; }
+.scene .office-sign { fill: var(--hazard); }
+.scene .office-text { font: 800 7px/1 Archivo, system-ui, sans-serif; fill: #17202B; letter-spacing: 0.04em; }
+.scene .lit { fill: #FFD98A; }
+.scene .door { fill: #2E5068; }
+.scene .steps { fill: none; stroke: #47535F; stroke-width: 2; }
+.scene .block-dark { fill: #5D6B7C; }
+.scene .sign-board { fill: #2F6FA8; stroke: #F4F6F8; stroke-width: 1.5; }
+.scene .sign-hat { fill: #F4F6F8; }
+.scene .stick { fill: none; stroke: #47535F; stroke-width: 2.5; stroke-linecap: round; }
+.scene .slab { fill: #A3ACB6; }
+.scene .crack { fill: none; stroke: #5D6B7C; stroke-width: 1; }
+.scene .puff, .scene .dump-dust { fill: #C9C2B6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.scene .dirt { fill: #8B6A47; }
+.scene .dirt-dark { fill: none; stroke: #5E4630; stroke-width: 1.5; stroke-linecap: round; }
+.scene .formwork { fill: #C99459; stroke: #8E6234; stroke-width: 1; }
+.scene .concrete { fill: #9AA1A9; }
+.scene .cone { fill: #F2731D; }
+.scene .cone-band { fill: #F4F6F8; }
+
+/* people */
+.scene .skin { fill: var(--skin, #C68B62); }
+.scene .hand { fill: var(--hand, var(--skin, #C68B62)); }
+.scene .ear { fill: rgba(0, 0, 0, 0.18); }
+.scene .eye { fill: #22282F; }
+.scene .beard { fill: #2A2420; }
+.scene .hat-ridge { fill: none; stroke: rgba(0, 0, 0, 0.2); stroke-width: 1; }
+.scene .hat { fill: var(--hat, var(--hazard)); }
+.scene .vest { fill: var(--vest, #FF7A1A); }
+.scene .shirt, .scene .sleeve { fill: var(--shirt, #34507A); }
+.scene .belt { fill: #22282F; }
+.scene .pouch { fill: #8E6234; }
+.scene .sole { fill: #0F1317; }
+.scene .mask { fill: #22282F; }
+.scene .stripe { fill: #F4F6F8; }
+.scene .trousers { fill: var(--pants, #34404F); }
+.scene .boot, .scene .dark { fill: #22282F; }
+.scene .torch { fill: none; stroke: #22282F; stroke-width: 2.5; stroke-linecap: round; }
+.scene .paddle { fill: #E8402A; stroke: #F4F6F8; stroke-width: 1.5; }
+.scene .tool { fill: #2C333B; }
+.scene .bit { fill: #8A939D; }
+.scene .rake-head { fill: none; stroke: #2C333B; stroke-width: 3; stroke-linecap: round; }
+.scene .tripod { fill: none; stroke: #47535F; stroke-width: 2; }
+.scene .instrument { fill: var(--hazard); }
+.scene .clipboard { fill: #F4F6F8; stroke: #8A939D; stroke-width: 1; }
+.scene .barrow { fill: #4E8A5B; }
+.scene .barrow-handle, .scene .barrow-leg { fill: none; stroke: #2C333B; stroke-width: 2.5; stroke-linecap: round; }
+.scene .brick { fill: #C4553A; stroke: #8E3A26; stroke-width: 0.8; }
+.scene .wheel { fill: #22282F; }
+.scene .spoke { fill: none; stroke: #8A939D; stroke-width: 1.2; }
+
+/* machines: the crane is drawn in the page's ink colour, so it reads in both themes */
+.scene .ink { fill: var(--ink); }
+.scene .ink-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.scene .ink-web { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.scene .cab-window { fill: var(--hazard); }
+.scene .cable { stroke: var(--ink); stroke-width: 1.6; }
+.scene .sling { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.scene .machine, .scene .machine-arm { fill: var(--hazard); stroke: #8A6800; stroke-width: 1; stroke-linejoin: round; }
+.scene .ram { fill: none; stroke: #47535F; stroke-width: 3; stroke-linecap: round; }
+.scene .bucket { fill: #3D4752; }
+.scene .teeth { fill: none; stroke: #3D4752; stroke-width: 2; stroke-linecap: round; }
+.scene .track { fill: #2C333B; }
+.scene .roller { fill: #6B7580; }
+.scene .window { fill: #A9D3EA; }
+.scene .truck { fill: #D9532B; }
+.scene .truck-rib { fill: none; stroke: #A63E1F; stroke-width: 1.5; }
+.scene .tyre { fill: #22282F; stroke: #4F5964; stroke-width: 1.2; }
+.scene .mixer-cab { fill: #2F6FA8; }
+.scene .truck-dark { fill: #A63E1F; }
+.scene .shade { fill: rgba(0, 0, 0, 0.14); }
+.scene .shadow { fill: rgba(0, 0, 0, 0.18); }
+.scene .glare { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.2; stroke-linecap: round; }
+.scene .panel-line { fill: none; stroke: rgba(0, 0, 0, 0.28); stroke-width: 1; }
+.scene .mirror-arm { fill: none; stroke: #22282F; stroke-width: 1.5; }
+.scene .grille { fill: none; stroke: #6B7580; stroke-width: 1; }
+.scene .headlight { fill: #FFF1B8; }
+.scene .bumper { fill: #5D6B7C; }
+.scene .marker { fill: #F2A91D; }
+.scene .arch { fill: none; stroke: #22282F; stroke-width: 4; }
+.scene .exhaust { fill: #8A939D; }
+.scene .tread { fill: none; stroke: #3A424C; stroke-width: 1; stroke-dasharray: 2 2; }
+.scene .rim { fill: #A3ACB6; }
+.scene .rim-dark { fill: #6B7580; }
+.scene .lug { fill: #D3D8DE; }
+.scene .tank { fill: #B8C0C8; }
+.scene .strap { fill: none; stroke: #47535F; stroke-width: 1.2; }
+.scene .tail-light { fill: #E8402A; }
+.scene .ram-steel { fill: #C4CBD2; }
+.scene .water-tank { fill: #DDE3E8; stroke: #9AA3AD; stroke-width: 1; }
+.scene .pedestal { fill: #47535F; }
+.scene .drum-ring { fill: none; stroke: #9AA3AD; stroke-width: 1.4; }
+.scene .hopper { fill: #7C8793; stroke: #47535F; stroke-width: 1; }
+.scene .rail { fill: none; stroke: #47535F; stroke-width: 1.5; }
+.scene .chute-inner { fill: none; stroke: #B8C0C8; stroke-width: 2; stroke-linecap: round; }
+.scene .arm-rod { fill: none; stroke: #22282F; stroke-width: 1.5; }
+.scene .drum { fill: #E5E9EE; }
+.scene .drum-rim { fill: none; stroke: #7C8793; stroke-width: 1.5; }
+.scene .drum-stripe { fill: none; stroke: var(--hazard); stroke-width: 7; }
+.scene .chute { fill: none; stroke: #7C8793; stroke-width: 6; stroke-linecap: round; }
+.scene .pour { fill: none; stroke: #9AA1A9; stroke-width: 4; stroke-dasharray: 3 2; }
+.scene .beacon { fill: #F2A91D; }
+.scene .beacon-red { fill: #E8402A; }
+.scene .blink { fill: #E8402A; }
+.scene .weld-glow { opacity: 0; }
+.scene .spark { stroke: #FFB43A; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+
+/* building site: detail added in the second pass */
+.scene .tripod-clamp { fill: none; stroke: #22282F; stroke-width: 2; }
+.scene .lens { fill: #5C9CCB; }
+.scene .clip-lines { fill: none; stroke: #8A939D; stroke-width: 0.8; }
+.scene .rubble { fill: #7C8793; }
+.scene .hose { fill: none; stroke: #22282F; stroke-width: 1.8; stroke-linecap: round; }
+.scene .grip { fill: #22282F; }
+.scene .tool-ribs { fill: none; stroke: #47535F; stroke-width: 1; }
+.scene .handle { fill: none; stroke: #8E6234; stroke-width: 2.5; stroke-linecap: round; }
+.scene .tines { fill: none; stroke: #2C333B; stroke-width: 1.5; stroke-linecap: round; }
+.scene .barrow-rim { fill: none; stroke: #3D6E48; stroke-width: 2; }
+.scene .track-shoes { fill: none; stroke: #444D57; stroke-width: 2; stroke-dasharray: 3 2.2; }
+.scene .track-frame { fill: #3A424C; }
+.scene .sprocket { fill: #4A535E; }
+.scene .sprocket-teeth { fill: none; stroke: #2C333B; stroke-width: 2; stroke-dasharray: 2 2; }
+.scene .grille-dark { fill: none; stroke: #22282F; stroke-width: 1.5; }
+.scene .cab-frame { fill: none; stroke: #C99400; stroke-width: 2; }
+.scene .wiper { fill: none; stroke: #22282F; stroke-width: 1; }
+.scene .cyl { fill: none; stroke: #3A424C; stroke-width: 5; stroke-linecap: round; }
+.scene .cyl-rod { fill: none; stroke: #D3D8DE; stroke-width: 2.4; stroke-linecap: round; }
+.scene .pin { fill: #3A424C; }
+.scene .link { fill: none; stroke: #3A424C; stroke-width: 2.5; stroke-linecap: round; }
+.scene .bucket-rib { fill: none; stroke: #2C333B; stroke-width: 1.2; }
+.scene .pebble { fill: #5E4630; }
+.scene .ballast { fill: #A3ACB6; stroke: var(--ink); stroke-width: 1; }
+.scene .ballast-line { fill: none; stroke: #7C8793; stroke-width: 1; }
+.scene .hazard-band { fill: var(--hazard); }
+.scene .ink-chord { stroke-width: 3; }
+.scene .winch { fill: var(--hazard); }
+.scene .cab-frame-ink { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.scene .hook-block { fill: var(--hazard); stroke: var(--ink); stroke-width: 1; }
+.scene .hook { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.scene .flange { fill: none; stroke: rgba(0, 0, 0, 0.2); stroke-width: 1; }
+.scene .deck { fill: #7C8793; }
+.scene .deck-ribs { fill: none; stroke: #5D6B7C; stroke-width: 1; stroke-dasharray: 2 2; }
+.scene .gusset { fill: #47535F; }
+.scene .bolt { fill: #C4CBD2; }
+.scene .banner { fill: var(--hazard); stroke: #22282F; stroke-width: 1; }
+.scene .banner-text { font: 800 7px/1 Archivo, system-ui, sans-serif; fill: #17202B; letter-spacing: 0.04em; }
+.scene .pipe { fill: #3E7CB1; }
+.scene .pipe-end { fill: #2F6596; }
+.scene .pipe-hole { fill: #1C3D5C; }
+.scene .guardrail { fill: none; stroke: var(--hazard); stroke-width: 2; stroke-linecap: round; }
+.scene .bottle-green { fill: #3F7D4E; }
+.scene .bottle-grey { fill: #8A939D; }
+.scene .chain { fill: none; stroke: #C4CBD2; stroke-width: 1.2; stroke-dasharray: 1.5 1; }
+.scene .welder-box { fill: #2F6FA8; }
+.scene .dial { fill: #F4F6F8; stroke: #22282F; stroke-width: 0.8; }
+.scene .strap-orange { fill: none; stroke: #F2731D; stroke-width: 1.6; }
+.scene .office-edge { fill: rgba(0, 0, 0, 0.2); }
+.scene .blinds { fill: none; stroke: rgba(140, 110, 50, 0.45); stroke-width: 1; }
+.scene .office-person { fill: #6B5A45; opacity: 0.7; }
+.scene .win-frame { fill: none; stroke: #F4F6F8; stroke-width: 1.4; }
+.scene .ac { fill: #DDE3E8; stroke: #9AA3AD; stroke-width: 1; }
+.scene .ac-fan { fill: none; stroke: #9AA3AD; stroke-width: 1.2; }
+.scene .lamp { fill: #FFE9A8; }
+.scene .tracks { fill: none; stroke: var(--muted); stroke-opacity: 0.25; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.scene .ground-pebble { fill: var(--muted); opacity: 0.35; }
+.scene .spin-slow { animation: spin 2.4s linear infinite; }
+
+/* the loops */
+.scene .trolley-run { animation: crane-run 16s ease-in-out infinite; }
+.scene .cable { animation: crane-cable 16s ease-in-out infinite; }
+.scene .load { animation: crane-load 16s ease-in-out infinite; }
+.scene .sway { animation: sway 3.2s ease-in-out infinite alternate; }
+.scene .ex-boom { animation: ex-boom 8s ease-in-out infinite; }
+.scene .ex-stick { animation: ex-stick 8s ease-in-out infinite; }
+.scene .ex-bucket { animation: ex-bucket 8s ease-in-out infinite; }
+.scene .ex-dirt { animation: ex-dirt 8s steps(1, end) infinite; }
+.scene .clods { animation: clods 8s ease-in infinite; }
+.scene .dump-dust { animation: dump-dust 8s ease-out infinite; }
+.scene .drum-stripes { animation: drum 1.3s linear infinite; }
+.scene .pour { animation: pour 0.4s linear infinite; }
+.scene .signal-arm { animation: signal 1.5s ease-in-out infinite alternate; }
+.scene .hammer-arm { animation: hammer 0.9s ease-in infinite; }
+.scene .jack { animation: jack 0.09s linear infinite alternate; }
+.scene .puff { animation: puff 0.75s ease-out infinite; }
+.scene .walk { animation: walk 10s linear infinite; }
+.scene .leg-a { animation: stride 0.55s ease-in-out infinite alternate; }
+.scene .leg-b { animation: stride 0.55s ease-in-out -0.55s infinite alternate; }
+.scene .spin-fast { animation: spin 0.7s linear infinite; }
+.scene .rake { animation: rake 1.4s ease-in-out infinite alternate; }
+.scene .welder-arm { animation: weld-arm 0.9s ease-in-out infinite alternate; }
+.scene .weld { animation: weld-burst 4.5s steps(1, end) infinite; }
+.scene .weld-glow { animation: weld-glow 0.16s linear infinite alternate; }
+.scene .spark { animation: spark 0.45s ease-out infinite; }
+.scene .beacon { animation: beacon 1.4s steps(1, end) infinite; }
+.scene .beacon-late { animation-delay: -0.7s; }
+.scene .blink { animation: beacon 2.2s steps(1, end) infinite; }
+.scene .lit-flicker { animation: flicker 9s steps(1, end) infinite; }
+.scene .bird { animation: fly 38s linear infinite; }
+.scene .bird-2 { animation-duration: 46s; animation-delay: -20s; }
+.scene .bird-wing { transform-box: fill-box; transform-origin: center; animation: flap 0.5s ease-in-out infinite alternate; }
+.scene[data-paused] *, .scene[data-paused] { animation-play-state: paused; }
+
+@keyframes crane-run { 0%, 100% { transform: translateX(215px); } 18%, 62% { transform: translateX(0); } 80% { transform: translateX(215px); } }
+@keyframes crane-cable { 0%, 18%, 62%, 100% { transform: scaleY(0.25); } 32%, 48% { transform: scaleY(1); } }
+@keyframes crane-load { 0%, 18%, 62%, 100% { transform: translateY(-46px); } 32%, 48% { transform: translateY(0); } }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+/* excavator: dig in the pile, scoop, swing up over the truck, dump, come back */
+@keyframes ex-boom { 0%, 15%, 82%, 100% { transform: rotate(-16deg); } 22% { transform: rotate(-22deg); } 38%, 58% { transform: rotate(-39.1deg); } }
+@keyframes ex-stick { 0%, 15%, 82%, 100% { transform: rotate(140deg); } 22% { transform: rotate(130deg); } 38%, 58% { transform: rotate(58.7deg); } }
+@keyframes ex-bucket { 0%, 82%, 100% { transform: rotate(-20deg); } 15%, 38% { transform: rotate(45deg); } 47%, 58% { transform: rotate(-75deg); } }
+@keyframes ex-dirt { 0% { opacity: 0; } 14% { opacity: 1; } 47% { opacity: 0; } }
+@keyframes clods { 0%, 46% { opacity: 0; transform: translateY(0); } 48% { opacity: 1; transform: translateY(0); } 56% { opacity: 1; transform: translateY(14px); } 57%, 100% { opacity: 0; transform: translateY(14px); } }
+@keyframes dump-dust { 0%, 52% { opacity: 0; transform: scale(0.4); } 55% { opacity: 0.55; } 68%, 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes drum { from { transform: translateX(0); } to { transform: translateX(24px); } }
+@keyframes pour { to { stroke-dashoffset: -5; } }
+@keyframes signal { from { transform: rotate(-28deg); } to { transform: rotate(22deg); } }
+@keyframes hammer { 0%, 55% { transform: rotate(-140deg); } 72% { transform: rotate(-40deg); } 100% { transform: rotate(-140deg); } }
+@keyframes jack { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+@keyframes puff { 0% { opacity: 0.7; transform: scale(0.3) translateY(0); } 100% { opacity: 0; transform: scale(1.6) translateY(-6px); } }
+@keyframes walk {
+  0% { transform: translateX(25px) scaleX(1); }
+  45% { transform: translateX(80px) scaleX(1); }
+  50% { transform: translateX(80px) scaleX(-1); }
+  95% { transform: translateX(25px) scaleX(-1); }
+  100% { transform: translateX(25px) scaleX(1); }
+}
+@keyframes stride { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rake { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+@keyframes weld-arm { from { transform: translate(0, 0); } to { transform: translate(1px, -1px); } }
+@keyframes weld-burst { 0% { opacity: 1; } 72% { opacity: 0; } }
+@keyframes weld-glow { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes spark { 0% { opacity: 1; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes beacon { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes flicker { 0% { opacity: 1; } 91% { opacity: 0.35; } 92% { opacity: 1; } 94% { opacity: 0.35; } 95% { opacity: 1; } }
+@keyframes fly { from { transform: translate(-40px, 70px); } to { transform: translate(1660px, 40px); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene { animation: none !important; }
+  .scene .weld-glow { opacity: 0.6; }
+  .scene .bird { display: none; }
+}

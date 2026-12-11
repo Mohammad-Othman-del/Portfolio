@@ -1,8 +1,11 @@
 import { education } from '../data/education'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { SignHeading } from './Construction'
 
 export function Education({ onOpenProject }: { onOpenProject: (id: string) => void }) {
   const { yearsDone, yearsTotal } = education
+  // on phones the course groups fold up, so the section isn't two screens of lists
+  const compact = useMediaQuery('(max-width: 640px)')
   return (
     <section className="block" id="education" aria-labelledby="edu-h">
       <div className="wrap">
@@ -22,14 +25,28 @@ export function Education({ onOpenProject }: { onOpenProject: (id: string) => vo
               <a href="#projects" onClick={e => { e.preventDefault(); onOpenProject('metroidvania') }}>online co-op Metroidvania game</a>.
             </p>
           </div>
-          <div className="courses">
-            {education.courseGroups.map(g => (
-              <div key={g.title}>
-                <h3>{g.title}</h3>
-                <ul>{g.courses.map(c => <li key={c}>{c}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          {compact ? (
+            <div className="courses-folded">
+              {education.courseGroups.map(g => (
+                <details key={g.title}>
+                  <summary>
+                    <span>{g.title}</span>
+                    <span className="count">{g.courses.length} course{g.courses.length > 1 ? 's' : ''}</span>
+                  </summary>
+                  <ul>{g.courses.map(c => <li key={c}>{c}</li>)}</ul>
+                </details>
+              ))}
+            </div>
+          ) : (
+            <div className="courses">
+              {education.courseGroups.map(g => (
+                <div key={g.title}>
+                  <h3>{g.title}</h3>
+                  <ul>{g.courses.map(c => <li key={c}>{c}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
