@@ -3,6 +3,7 @@ import { Contact } from './components/Contact'
 import { CautionTape } from './components/Construction'
 import { Education } from './components/Education'
 import { GameSection } from './components/GameSection'
+import { SiteScene } from './components/SiteScene'
 import { Hackathons } from './components/Hackathons'
 import { Masthead } from './components/Masthead'
 import { Projects } from './components/Projects'
@@ -56,6 +57,7 @@ export default function App() {
         <Contact />
         <GameSection theme={theme} announce={announce} />
       </main>
+      <SiteScene />
       <footer>
         <CautionTape text="Work in progress" className="tape-slow" />
         <div className="wrap foot">

@@ -601,3 +601,78 @@ dialog.lightbox .lb-bar > .btn:last-child { margin-left: auto; } /* Close stays 
 footer { padding-bottom: 0; }
 footer .tape { margin-bottom: 0; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 2rem; }
+
+/* ── Building site at the bottom of the page ── */
+.scene-wrap { overflow: hidden; margin-top: 2.5rem; }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; min-height: 190px; }
+.scene .scene-ground { fill: var(--ink); }
+.scene .ibeam rect { fill: #5D6B7C; }
+.scene .ibeam .ibeam-web { fill: #47535F; }
+.scene .timber, .scene .pallet rect { fill: #8E6234; }
+.scene .wood rect { fill: #C99459; stroke: #8E6234; stroke-width: 1; }
+.scene .blocks rect { fill: #A3ACB6; stroke: #7C8793; stroke-width: 1; }
+.scene .trestle path, .scene .rack path { fill: none; stroke: #47535F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scene .frame rect { fill: #5D6B7C; }
+.scene .frame .brace { fill: none; stroke: #5D6B7C; stroke-width: 2; }
+.scene .glass path { fill: rgba(126, 186, 228, 0.45); stroke: #5C9CCB; stroke-width: 1.2; stroke-linejoin: round; }
+.scene .glass .glint { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 1.5; stroke-linecap: round; }
+/* people */
+.scene .skin { fill: #C68B62; }
+.scene .hat { fill: var(--hazard); }
+.scene .vest { fill: #FF7A1A; }
+.scene .stripe { fill: #F4F6F8; }
+.scene .sleeve { fill: #FF7A1A; }
+.scene .trousers { fill: #34404F; }
+.scene .boot { fill: #22282F; }
+.scene .mask { fill: #22282F; }
+.scene .torch { fill: none; stroke: #22282F; stroke-width: 2.5; stroke-linecap: round; }
+.scene .paddle-stick { fill: none; stroke: #22282F; stroke-width: 2; stroke-linecap: round; }
+.scene .paddle { fill: #E8402A; stroke: #F4F6F8; stroke-width: 1.5; }
+/* crane: drawn in the page's ink colour, so it reads in both themes */
+.scene .crane-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.scene .crane-web { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.scene .crane-solid, .scene .crane-pad { fill: var(--ink); }
+.scene .cab-window { fill: var(--hazard); }
+.scene .cable { stroke: var(--ink); stroke-width: 1.6; }
+.scene .sling { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.scene .beacon { fill: #E8402A; }
+/* cones and barrier */
+.scene .cone path { fill: #F2731D; }
+.scene .cone .cone-band { fill: #F4F6F8; }
+.scene .cone rect { fill: #22282F; }
+.scene .barrier-leg { fill: #47535F; }
+.scene .barrier-board { fill: #F4F6F8; stroke: #22282F; stroke-width: 1.5; }
+.scene .barrier-stripes { fill: #E8402A; }
+.scene .weld-glow { opacity: 0; }
+.scene .sparks line { stroke: #FFB43A; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+
+/* the loops: the crane moves its beam out and down onto the frame and back (16 s),
+   the signaller waves the paddle, the welder works in bursts */
+.scene .trolley-run, .scene .cable, .scene .load, .scene .sway, .scene .signal-arm, .scene .welder-arm, .scene .sparks line { transform-box: fill-box; }
+.scene .trolley-run { animation: crane-run 16s ease-in-out infinite; }
+.scene .cable { transform-origin: 50% 0; animation: crane-cable 16s ease-in-out infinite; }
+.scene .load { animation: crane-load 16s ease-in-out infinite; }
+.scene .sway { transform-origin: 50% 0; animation: crane-sway 3.2s ease-in-out infinite alternate; }
+.scene .signal-arm { transform-origin: 0% 100%; animation: signal 1.5s ease-in-out infinite alternate; }
+.scene .welder-arm { animation: weld-arm 0.9s ease-in-out infinite alternate; }
+.scene .weld { animation: weld-burst 4.5s steps(1, end) infinite; }
+.scene .weld-glow { animation: weld-glow 0.16s linear infinite alternate; }
+.scene .sparks line { transform-origin: 0% 50%; animation: spark 0.45s ease-out infinite; }
+.scene .beacon { animation: beacon 1.4s steps(1, end) infinite; }
+.scene[data-paused] *, .scene[data-paused] { animation-play-state: paused; }
+
+@keyframes crane-run { 0%, 100% { transform: translateX(205px); } 18%, 62% { transform: translateX(0); } 80% { transform: translateX(205px); } }
+@keyframes crane-cable { 0%, 18%, 62%, 100% { transform: scaleY(0.25); } 32%, 48% { transform: scaleY(1); } }
+@keyframes crane-load { 0%, 18%, 62%, 100% { transform: translateY(-61px); } 32%, 48% { transform: translateY(0); } }
+@keyframes crane-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes signal { from { transform: rotate(-28deg); } to { transform: rotate(22deg); } }
+@keyframes weld-arm { from { transform: translate(0, 0); } to { transform: translate(1px, -1px); } }
+@keyframes weld-burst { 0% { opacity: 1; } 72% { opacity: 0; } }
+@keyframes weld-glow { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes spark { 0% { opacity: 1; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes beacon { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene { animation: none !important; }
+  .scene .weld-glow { opacity: 0.6; }
+}
