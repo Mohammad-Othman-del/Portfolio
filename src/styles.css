@@ -602,77 +602,171 @@ footer { padding-bottom: 0; }
 footer .tape { margin-bottom: 0; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 2rem; }
 
-/* ── Building site at the bottom of the page ── */
+/* ── Building site at the bottom of the page ──
+   Moving parts are SVG groups drawn around their own pivot at (0, 0), so the
+   default SVG transform origin (0 0) is the pivot. Loops have different lengths
+   on purpose, so the site never looks synchronised. */
 .scene-wrap { overflow: hidden; margin-top: 2.5rem; }
-.scene { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; min-height: 190px; }
-.scene .scene-ground { fill: var(--ink); }
-.scene .ibeam rect { fill: #5D6B7C; }
-.scene .ibeam .ibeam-web { fill: #47535F; }
-.scene .timber, .scene .pallet rect { fill: #8E6234; }
-.scene .wood rect { fill: #C99459; stroke: #8E6234; stroke-width: 1; }
-.scene .blocks rect { fill: #A3ACB6; stroke: #7C8793; stroke-width: 1; }
-.scene .trestle path, .scene .rack path { fill: none; stroke: #47535F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.scene .frame rect { fill: #5D6B7C; }
-.scene .frame .brace { fill: none; stroke: #5D6B7C; stroke-width: 2; }
-.scene .glass path { fill: rgba(126, 186, 228, 0.45); stroke: #5C9CCB; stroke-width: 1.2; stroke-linejoin: round; }
-.scene .glass .glint { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 1.5; stroke-linecap: round; }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 340; min-height: 200px; }
+.scene .ground { fill: var(--ink); }
+.scene .skyline rect { fill: var(--line); opacity: 0.45; }
+.scene .skyline-crane { fill: none; stroke: var(--line); stroke-width: 2; opacity: 0.8; }
+.scene .bird-wing { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+
+/* materials and structures */
+.scene .steel { fill: #5D6B7C; }
+.scene .steel-dark { fill: #47535F; }
+.scene .brace { fill: none; stroke: #5D6B7C; stroke-width: 2; }
+.scene .ladder { fill: none; stroke: #B9864E; stroke-width: 2.5; stroke-linecap: round; }
+.scene .trestle, .scene .rack { fill: none; stroke: #47535F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.scene .glass { fill: rgba(126, 186, 228, 0.45); stroke: #5C9CCB; stroke-width: 1.2; stroke-linejoin: round; }
+.scene .glint { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 1.5; stroke-linecap: round; }
+.scene .office { fill: #3E6B8A; }
+.scene .office-rib { stroke: rgba(0, 0, 0, 0.18); stroke-width: 1; }
+.scene .office-sign { fill: var(--hazard); }
+.scene .office-text { font: 800 7px/1 Archivo, system-ui, sans-serif; fill: #17202B; letter-spacing: 0.04em; }
+.scene .lit { fill: #FFD98A; }
+.scene .door { fill: #2E5068; }
+.scene .steps { fill: none; stroke: #47535F; stroke-width: 2; }
+.scene .block-dark { fill: #5D6B7C; }
+.scene .sign-board { fill: #2F6FA8; stroke: #F4F6F8; stroke-width: 1.5; }
+.scene .sign-hat { fill: #F4F6F8; }
+.scene .stick { fill: none; stroke: #47535F; stroke-width: 2.5; stroke-linecap: round; }
+.scene .slab { fill: #A3ACB6; }
+.scene .crack { fill: none; stroke: #5D6B7C; stroke-width: 1; }
+.scene .puff, .scene .dump-dust { fill: #C9C2B6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.scene .dirt { fill: #8B6A47; }
+.scene .dirt-dark { fill: none; stroke: #5E4630; stroke-width: 1.5; stroke-linecap: round; }
+.scene .formwork { fill: #C99459; stroke: #8E6234; stroke-width: 1; }
+.scene .concrete { fill: #9AA1A9; }
+.scene .cone { fill: #F2731D; }
+.scene .cone-band { fill: #F4F6F8; }
+
 /* people */
 .scene .skin { fill: #C68B62; }
 .scene .hat { fill: var(--hazard); }
-.scene .vest { fill: #FF7A1A; }
+.scene .vest, .scene .sleeve { fill: #FF7A1A; }
 .scene .stripe { fill: #F4F6F8; }
-.scene .sleeve { fill: #FF7A1A; }
 .scene .trousers { fill: #34404F; }
-.scene .boot { fill: #22282F; }
-.scene .mask { fill: #22282F; }
+.scene .boot, .scene .dark { fill: #22282F; }
 .scene .torch { fill: none; stroke: #22282F; stroke-width: 2.5; stroke-linecap: round; }
-.scene .paddle-stick { fill: none; stroke: #22282F; stroke-width: 2; stroke-linecap: round; }
 .scene .paddle { fill: #E8402A; stroke: #F4F6F8; stroke-width: 1.5; }
-/* crane: drawn in the page's ink colour, so it reads in both themes */
-.scene .crane-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
-.scene .crane-web { fill: none; stroke: var(--ink); stroke-width: 1.6; }
-.scene .crane-solid, .scene .crane-pad { fill: var(--ink); }
+.scene .tool { fill: #2C333B; }
+.scene .bit { fill: #8A939D; }
+.scene .rake-head { fill: none; stroke: #2C333B; stroke-width: 3; stroke-linecap: round; }
+.scene .tripod { fill: none; stroke: #47535F; stroke-width: 2; }
+.scene .instrument { fill: var(--hazard); }
+.scene .clipboard { fill: #F4F6F8; stroke: #8A939D; stroke-width: 1; }
+.scene .barrow { fill: #4E8A5B; }
+.scene .barrow-handle, .scene .barrow-leg { fill: none; stroke: #2C333B; stroke-width: 2.5; stroke-linecap: round; }
+.scene .brick { fill: #C4553A; stroke: #8E3A26; stroke-width: 0.8; }
+.scene .wheel { fill: #22282F; }
+.scene .spoke { fill: none; stroke: #8A939D; stroke-width: 1.2; }
+
+/* machines: the crane is drawn in the page's ink colour, so it reads in both themes */
+.scene .ink { fill: var(--ink); }
+.scene .ink-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.scene .ink-web { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .scene .cab-window { fill: var(--hazard); }
 .scene .cable { stroke: var(--ink); stroke-width: 1.6; }
 .scene .sling { fill: none; stroke: var(--ink); stroke-width: 1.4; }
-.scene .beacon { fill: #E8402A; }
-/* cones and barrier */
-.scene .cone path { fill: #F2731D; }
-.scene .cone .cone-band { fill: #F4F6F8; }
-.scene .cone rect { fill: #22282F; }
-.scene .barrier-leg { fill: #47535F; }
-.scene .barrier-board { fill: #F4F6F8; stroke: #22282F; stroke-width: 1.5; }
-.scene .barrier-stripes { fill: #E8402A; }
+.scene .machine, .scene .machine-arm { fill: var(--hazard); stroke: #8A6800; stroke-width: 1; stroke-linejoin: round; }
+.scene .ram { fill: none; stroke: #47535F; stroke-width: 3; stroke-linecap: round; }
+.scene .bucket { fill: #3D4752; }
+.scene .teeth { fill: none; stroke: #3D4752; stroke-width: 2; stroke-linecap: round; }
+.scene .track { fill: #2C333B; }
+.scene .roller { fill: #6B7580; }
+.scene .window { fill: #A9D3EA; }
+.scene .truck { fill: #D9532B; }
+.scene .truck-rib { fill: none; stroke: #A63E1F; stroke-width: 1.5; }
+.scene .tyre { fill: #22282F; }
+.scene .hub { fill: #8A939D; }
+.scene .mixer-cab { fill: #2F6FA8; }
+.scene .drum { fill: #E5E9EE; }
+.scene .drum-rim { fill: none; stroke: #7C8793; stroke-width: 1.5; }
+.scene .drum-stripe { fill: none; stroke: var(--hazard); stroke-width: 7; }
+.scene .drum-frame { fill: none; stroke: #22282F; stroke-width: 3; }
+.scene .chute { fill: none; stroke: #7C8793; stroke-width: 5; stroke-linecap: round; }
+.scene .pour { fill: none; stroke: #9AA1A9; stroke-width: 4; stroke-dasharray: 3 2; }
+.scene .beacon { fill: #F2A91D; }
+.scene .beacon-red { fill: #E8402A; }
+.scene .blink { fill: #E8402A; }
 .scene .weld-glow { opacity: 0; }
-.scene .sparks line { stroke: #FFB43A; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+.scene .spark { stroke: #FFB43A; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
 
-/* the loops: the crane moves its beam out and down onto the frame and back (16 s),
-   the signaller waves the paddle, the welder works in bursts */
-.scene .trolley-run, .scene .cable, .scene .load, .scene .sway, .scene .signal-arm, .scene .welder-arm, .scene .sparks line { transform-box: fill-box; }
+/* the loops */
 .scene .trolley-run { animation: crane-run 16s ease-in-out infinite; }
-.scene .cable { transform-origin: 50% 0; animation: crane-cable 16s ease-in-out infinite; }
+.scene .cable { animation: crane-cable 16s ease-in-out infinite; }
 .scene .load { animation: crane-load 16s ease-in-out infinite; }
-.scene .sway { transform-origin: 50% 0; animation: crane-sway 3.2s ease-in-out infinite alternate; }
-.scene .signal-arm { transform-origin: 0% 100%; animation: signal 1.5s ease-in-out infinite alternate; }
+.scene .sway { animation: sway 3.2s ease-in-out infinite alternate; }
+.scene .ex-boom { animation: ex-boom 8s ease-in-out infinite; }
+.scene .ex-stick { animation: ex-stick 8s ease-in-out infinite; }
+.scene .ex-bucket { animation: ex-bucket 8s ease-in-out infinite; }
+.scene .ex-dirt { animation: ex-dirt 8s steps(1, end) infinite; }
+.scene .clods { animation: clods 8s ease-in infinite; }
+.scene .dump-dust { animation: dump-dust 8s ease-out infinite; }
+.scene .drum-stripes { animation: drum 1.3s linear infinite; }
+.scene .pour { animation: pour 0.4s linear infinite; }
+.scene .signal-arm { animation: signal 1.5s ease-in-out infinite alternate; }
+.scene .hammer-arm { animation: hammer 0.9s ease-in infinite; }
+.scene .jack { animation: jack 0.09s linear infinite alternate; }
+.scene .puff { animation: puff 0.75s ease-out infinite; }
+.scene .walk { animation: walk 10s linear infinite; }
+.scene .leg-a { animation: stride 0.55s ease-in-out infinite alternate; }
+.scene .leg-b { animation: stride 0.55s ease-in-out -0.55s infinite alternate; }
+.scene .spin-fast { animation: spin 0.7s linear infinite; }
+.scene .rake { animation: rake 1.4s ease-in-out infinite alternate; }
 .scene .welder-arm { animation: weld-arm 0.9s ease-in-out infinite alternate; }
 .scene .weld { animation: weld-burst 4.5s steps(1, end) infinite; }
 .scene .weld-glow { animation: weld-glow 0.16s linear infinite alternate; }
-.scene .sparks line { transform-origin: 0% 50%; animation: spark 0.45s ease-out infinite; }
+.scene .spark { animation: spark 0.45s ease-out infinite; }
 .scene .beacon { animation: beacon 1.4s steps(1, end) infinite; }
+.scene .beacon-late { animation-delay: -0.7s; }
+.scene .blink { animation: beacon 2.2s steps(1, end) infinite; }
+.scene .lit-flicker { animation: flicker 9s steps(1, end) infinite; }
+.scene .bird { animation: fly 38s linear infinite; }
+.scene .bird-2 { animation-duration: 46s; animation-delay: -20s; }
+.scene .bird-wing { transform-box: fill-box; transform-origin: center; animation: flap 0.5s ease-in-out infinite alternate; }
 .scene[data-paused] *, .scene[data-paused] { animation-play-state: paused; }
 
-@keyframes crane-run { 0%, 100% { transform: translateX(205px); } 18%, 62% { transform: translateX(0); } 80% { transform: translateX(205px); } }
+@keyframes crane-run { 0%, 100% { transform: translateX(215px); } 18%, 62% { transform: translateX(0); } 80% { transform: translateX(215px); } }
 @keyframes crane-cable { 0%, 18%, 62%, 100% { transform: scaleY(0.25); } 32%, 48% { transform: scaleY(1); } }
-@keyframes crane-load { 0%, 18%, 62%, 100% { transform: translateY(-61px); } 32%, 48% { transform: translateY(0); } }
-@keyframes crane-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes crane-load { 0%, 18%, 62%, 100% { transform: translateY(-46px); } 32%, 48% { transform: translateY(0); } }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+/* excavator: dig in the pile, scoop, swing up over the truck, dump, come back */
+@keyframes ex-boom { 0%, 15%, 82%, 100% { transform: rotate(-16deg); } 22% { transform: rotate(-22deg); } 38%, 58% { transform: rotate(-39.1deg); } }
+@keyframes ex-stick { 0%, 15%, 82%, 100% { transform: rotate(140deg); } 22% { transform: rotate(130deg); } 38%, 58% { transform: rotate(58.7deg); } }
+@keyframes ex-bucket { 0%, 82%, 100% { transform: rotate(-20deg); } 15%, 38% { transform: rotate(45deg); } 47%, 58% { transform: rotate(-75deg); } }
+@keyframes ex-dirt { 0% { opacity: 0; } 14% { opacity: 1; } 47% { opacity: 0; } }
+@keyframes clods { 0%, 46% { opacity: 0; transform: translateY(0); } 48% { opacity: 1; transform: translateY(0); } 56% { opacity: 1; transform: translateY(14px); } 57%, 100% { opacity: 0; transform: translateY(14px); } }
+@keyframes dump-dust { 0%, 52% { opacity: 0; transform: scale(0.4); } 55% { opacity: 0.55; } 68%, 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes drum { from { transform: translateX(0); } to { transform: translateX(24px); } }
+@keyframes pour { to { stroke-dashoffset: -5; } }
 @keyframes signal { from { transform: rotate(-28deg); } to { transform: rotate(22deg); } }
+@keyframes hammer { 0%, 55% { transform: rotate(-140deg); } 72% { transform: rotate(-40deg); } 100% { transform: rotate(-140deg); } }
+@keyframes jack { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+@keyframes puff { 0% { opacity: 0.7; transform: scale(0.3) translateY(0); } 100% { opacity: 0; transform: scale(1.6) translateY(-6px); } }
+@keyframes walk {
+  0% { transform: translateX(25px) scaleX(1); }
+  45% { transform: translateX(80px) scaleX(1); }
+  50% { transform: translateX(80px) scaleX(-1); }
+  95% { transform: translateX(25px) scaleX(-1); }
+  100% { transform: translateX(25px) scaleX(1); }
+}
+@keyframes stride { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rake { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
 @keyframes weld-arm { from { transform: translate(0, 0); } to { transform: translate(1px, -1px); } }
 @keyframes weld-burst { 0% { opacity: 1; } 72% { opacity: 0; } }
 @keyframes weld-glow { from { opacity: 0.55; } to { opacity: 1; } }
 @keyframes spark { 0% { opacity: 1; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.6); } }
 @keyframes beacon { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes flicker { 0% { opacity: 1; } 91% { opacity: 0.35; } 92% { opacity: 1; } 94% { opacity: 0.35; } 95% { opacity: 1; } }
+@keyframes fly { from { transform: translate(-40px, 70px); } to { transform: translate(1660px, 40px); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.6); } }
 
 @media (prefers-reduced-motion: reduce) {
   .scene *, .scene { animation: none !important; }
   .scene .weld-glow { opacity: 0.6; }
+  .scene .bird { display: none; }
 }
