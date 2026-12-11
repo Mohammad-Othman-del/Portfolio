@@ -643,11 +643,21 @@ footer .tape { margin-bottom: 0; }
 .scene .cone-band { fill: #F4F6F8; }
 
 /* people */
-.scene .skin { fill: #C68B62; }
-.scene .hat { fill: var(--hazard); }
-.scene .vest, .scene .sleeve { fill: #FF7A1A; }
+.scene .skin { fill: var(--skin, #C68B62); }
+.scene .hand { fill: var(--hand, var(--skin, #C68B62)); }
+.scene .ear { fill: rgba(0, 0, 0, 0.18); }
+.scene .eye { fill: #22282F; }
+.scene .beard { fill: #2A2420; }
+.scene .hat-ridge { fill: none; stroke: rgba(0, 0, 0, 0.2); stroke-width: 1; }
+.scene .hat { fill: var(--hat, var(--hazard)); }
+.scene .vest { fill: var(--vest, #FF7A1A); }
+.scene .shirt, .scene .sleeve { fill: var(--shirt, #34507A); }
+.scene .belt { fill: #22282F; }
+.scene .pouch { fill: #8E6234; }
+.scene .sole { fill: #0F1317; }
+.scene .mask { fill: #22282F; }
 .scene .stripe { fill: #F4F6F8; }
-.scene .trousers { fill: #34404F; }
+.scene .trousers { fill: var(--pants, #34404F); }
 .scene .boot, .scene .dark { fill: #22282F; }
 .scene .torch { fill: none; stroke: #22282F; stroke-width: 2.5; stroke-linecap: round; }
 .scene .paddle { fill: #E8402A; stroke: #F4F6F8; stroke-width: 1.5; }
@@ -718,6 +728,66 @@ footer .tape { margin-bottom: 0; }
 .scene .blink { fill: #E8402A; }
 .scene .weld-glow { opacity: 0; }
 .scene .spark { stroke: #FFB43A; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+
+/* building site: detail added in the second pass */
+.scene .tripod-clamp { fill: none; stroke: #22282F; stroke-width: 2; }
+.scene .lens { fill: #5C9CCB; }
+.scene .clip-lines { fill: none; stroke: #8A939D; stroke-width: 0.8; }
+.scene .rubble { fill: #7C8793; }
+.scene .hose { fill: none; stroke: #22282F; stroke-width: 1.8; stroke-linecap: round; }
+.scene .grip { fill: #22282F; }
+.scene .tool-ribs { fill: none; stroke: #47535F; stroke-width: 1; }
+.scene .handle { fill: none; stroke: #8E6234; stroke-width: 2.5; stroke-linecap: round; }
+.scene .tines { fill: none; stroke: #2C333B; stroke-width: 1.5; stroke-linecap: round; }
+.scene .barrow-rim { fill: none; stroke: #3D6E48; stroke-width: 2; }
+.scene .track-shoes { fill: none; stroke: #444D57; stroke-width: 2; stroke-dasharray: 3 2.2; }
+.scene .track-frame { fill: #3A424C; }
+.scene .sprocket { fill: #4A535E; }
+.scene .sprocket-teeth { fill: none; stroke: #2C333B; stroke-width: 2; stroke-dasharray: 2 2; }
+.scene .grille-dark { fill: none; stroke: #22282F; stroke-width: 1.5; }
+.scene .cab-frame { fill: none; stroke: #C99400; stroke-width: 2; }
+.scene .wiper { fill: none; stroke: #22282F; stroke-width: 1; }
+.scene .cyl { fill: none; stroke: #3A424C; stroke-width: 5; stroke-linecap: round; }
+.scene .cyl-rod { fill: none; stroke: #D3D8DE; stroke-width: 2.4; stroke-linecap: round; }
+.scene .pin { fill: #3A424C; }
+.scene .link { fill: none; stroke: #3A424C; stroke-width: 2.5; stroke-linecap: round; }
+.scene .bucket-rib { fill: none; stroke: #2C333B; stroke-width: 1.2; }
+.scene .pebble { fill: #5E4630; }
+.scene .ballast { fill: #A3ACB6; stroke: var(--ink); stroke-width: 1; }
+.scene .ballast-line { fill: none; stroke: #7C8793; stroke-width: 1; }
+.scene .hazard-band { fill: var(--hazard); }
+.scene .ink-chord { stroke-width: 3; }
+.scene .winch { fill: var(--hazard); }
+.scene .cab-frame-ink { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.scene .hook-block { fill: var(--hazard); stroke: var(--ink); stroke-width: 1; }
+.scene .hook { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.scene .flange { fill: none; stroke: rgba(0, 0, 0, 0.2); stroke-width: 1; }
+.scene .deck { fill: #7C8793; }
+.scene .deck-ribs { fill: none; stroke: #5D6B7C; stroke-width: 1; stroke-dasharray: 2 2; }
+.scene .gusset { fill: #47535F; }
+.scene .bolt { fill: #C4CBD2; }
+.scene .banner { fill: var(--hazard); stroke: #22282F; stroke-width: 1; }
+.scene .banner-text { font: 800 7px/1 Archivo, system-ui, sans-serif; fill: #17202B; letter-spacing: 0.04em; }
+.scene .pipe { fill: #3E7CB1; }
+.scene .pipe-end { fill: #2F6596; }
+.scene .pipe-hole { fill: #1C3D5C; }
+.scene .guardrail { fill: none; stroke: var(--hazard); stroke-width: 2; stroke-linecap: round; }
+.scene .bottle-green { fill: #3F7D4E; }
+.scene .bottle-grey { fill: #8A939D; }
+.scene .chain { fill: none; stroke: #C4CBD2; stroke-width: 1.2; stroke-dasharray: 1.5 1; }
+.scene .welder-box { fill: #2F6FA8; }
+.scene .dial { fill: #F4F6F8; stroke: #22282F; stroke-width: 0.8; }
+.scene .strap-orange { fill: none; stroke: #F2731D; stroke-width: 1.6; }
+.scene .office-edge { fill: rgba(0, 0, 0, 0.2); }
+.scene .blinds { fill: none; stroke: rgba(140, 110, 50, 0.45); stroke-width: 1; }
+.scene .office-person { fill: #6B5A45; opacity: 0.7; }
+.scene .win-frame { fill: none; stroke: #F4F6F8; stroke-width: 1.4; }
+.scene .ac { fill: #DDE3E8; stroke: #9AA3AD; stroke-width: 1; }
+.scene .ac-fan { fill: none; stroke: #9AA3AD; stroke-width: 1.2; }
+.scene .lamp { fill: #FFE9A8; }
+.scene .tracks { fill: none; stroke: var(--muted); stroke-opacity: 0.25; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.scene .ground-pebble { fill: var(--muted); opacity: 0.35; }
+.scene .spin-slow { animation: spin 2.4s linear infinite; }
 
 /* the loops */
 .scene .trolley-run { animation: crane-run 16s ease-in-out infinite; }
