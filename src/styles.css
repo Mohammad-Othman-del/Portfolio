@@ -679,14 +679,39 @@ footer .tape { margin-bottom: 0; }
 .scene .window { fill: #A9D3EA; }
 .scene .truck { fill: #D9532B; }
 .scene .truck-rib { fill: none; stroke: #A63E1F; stroke-width: 1.5; }
-.scene .tyre { fill: #22282F; }
-.scene .hub { fill: #8A939D; }
+.scene .tyre { fill: #22282F; stroke: #4F5964; stroke-width: 1.2; }
 .scene .mixer-cab { fill: #2F6FA8; }
+.scene .truck-dark { fill: #A63E1F; }
+.scene .shade { fill: rgba(0, 0, 0, 0.14); }
+.scene .shadow { fill: rgba(0, 0, 0, 0.18); }
+.scene .glare { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.2; stroke-linecap: round; }
+.scene .panel-line { fill: none; stroke: rgba(0, 0, 0, 0.28); stroke-width: 1; }
+.scene .mirror-arm { fill: none; stroke: #22282F; stroke-width: 1.5; }
+.scene .grille { fill: none; stroke: #6B7580; stroke-width: 1; }
+.scene .headlight { fill: #FFF1B8; }
+.scene .bumper { fill: #5D6B7C; }
+.scene .marker { fill: #F2A91D; }
+.scene .arch { fill: none; stroke: #22282F; stroke-width: 4; }
+.scene .exhaust { fill: #8A939D; }
+.scene .tread { fill: none; stroke: #3A424C; stroke-width: 1; stroke-dasharray: 2 2; }
+.scene .rim { fill: #A3ACB6; }
+.scene .rim-dark { fill: #6B7580; }
+.scene .lug { fill: #D3D8DE; }
+.scene .tank { fill: #B8C0C8; }
+.scene .strap { fill: none; stroke: #47535F; stroke-width: 1.2; }
+.scene .tail-light { fill: #E8402A; }
+.scene .ram-steel { fill: #C4CBD2; }
+.scene .water-tank { fill: #DDE3E8; stroke: #9AA3AD; stroke-width: 1; }
+.scene .pedestal { fill: #47535F; }
+.scene .drum-ring { fill: none; stroke: #9AA3AD; stroke-width: 1.4; }
+.scene .hopper { fill: #7C8793; stroke: #47535F; stroke-width: 1; }
+.scene .rail { fill: none; stroke: #47535F; stroke-width: 1.5; }
+.scene .chute-inner { fill: none; stroke: #B8C0C8; stroke-width: 2; stroke-linecap: round; }
+.scene .arm-rod { fill: none; stroke: #22282F; stroke-width: 1.5; }
 .scene .drum { fill: #E5E9EE; }
 .scene .drum-rim { fill: none; stroke: #7C8793; stroke-width: 1.5; }
 .scene .drum-stripe { fill: none; stroke: var(--hazard); stroke-width: 7; }
-.scene .drum-frame { fill: none; stroke: #22282F; stroke-width: 3; }
-.scene .chute { fill: none; stroke: #7C8793; stroke-width: 5; stroke-linecap: round; }
+.scene .chute { fill: none; stroke: #7C8793; stroke-width: 6; stroke-linecap: round; }
 .scene .pour { fill: none; stroke: #9AA1A9; stroke-width: 4; stroke-dasharray: 3 2; }
 .scene .beacon { fill: #F2A91D; }
 .scene .beacon-red { fill: #E8402A; }

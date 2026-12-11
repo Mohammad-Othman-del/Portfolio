@@ -37,7 +37,7 @@ export function SiteScene() {
             <stop offset="1" stopColor="#FF9A1F" stopOpacity="0" />
           </radialGradient>
           <clipPath id="drum-clip">
-            <ellipse cx="0" cy="0" rx="54" ry="25" />
+            <path d={DRUM} />
           </clipPath>
         </defs>
 
@@ -307,59 +307,140 @@ function DirtPile() {
   )
 }
 
-function DumpTruck() {
+/**
+ * A cab-over truck cab, facing right, drawn from its rear-bottom corner at
+ * ground level (0, 0); its front wheel sits at x 34. `paint` is the body colour class.
+ */
+function Cab({ paint, beacon }: { paint: string; beacon?: ReactNode }) {
   return (
     <g>
-      <rect className="dark" x="340" y="286" width="160" height="9" />
-      <path className="dirt" d="M348 252Q392 226 436 252Z" />
-      <path className="truck" d="M342 250H440L436 288H346Z" />
-      <path className="truck-rib" d="M362 252v34M382 252v34M402 252v34M422 252v34" />
-      <path className="truck" d="M446 256H486L500 274V290H446Z" />
-      <path className="window" d="M452 260H482L492 274H452Z" />
-      <circle className="dark" cx="468" cy="270" r="4.5" />
-      <circle className="beacon beacon-late" cx="466" cy="253" r="2.6" />
-      {[365, 392, 478].map(x => (
-        <g key={x}>
-          <circle className="tyre" cx={x} cy="299" r="11" />
-          <circle className="hub" cx={x} cy="299" r="4" />
-        </g>
-      ))}
+      {/* exhaust stack behind the cab */}
+      <rect className="exhaust" x="-6" y="-72" width="3.5" height="50" rx="1" />
+      <rect className="dark" x="-7" y="-75" width="5.5" height="3.5" rx="1" />
+      <path className={paint} d="M0-20V-58Q0-62 4-62H42Q47-62 49-58L57-41Q58-39 58-36V-20Z" />
+      <rect className="shade" x="0" y="-31" width="58" height="11" />
+      {/* side window with the driver, and the windscreen edge */}
+      <path className="window" d="M7-57H40L47-44H7Z" />
+      <circle className="dark" cx="27" cy="-48" r="4.5" />
+      <path className="glare" d="M12-55l6 9M17-55l4 6" />
+      <path className="window" d="M45-59h3l9 17h-3z" />
+      <rect className="shade" x="2" y="-62" width="45" height="2.5" />
+      {/* door, handle, steps */}
+      <path className="panel-line" d="M5-57V-21H38V-42" />
+      <rect className="dark" x="31" y="-39" width="5" height="1.6" rx="0.8" />
+      <rect className="dark" x="12" y="-20" width="12" height="2.5" />
+      <rect className="dark" x="14" y="-14.5" width="10" height="2" />
+      {/* mirror, grille, headlight, bumper, roof marker lights */}
+      <path className="mirror-arm" d="M47-50h6" />
+      <rect className="dark" x="52" y="-57" width="3" height="11" rx="1" />
+      <rect className="dark" x="52.5" y="-35" width="5.5" height="10" />
+      <path className="grille" d="M53-32h5M53-29.5h5M53-27h5" />
+      <rect className="headlight" x="54.5" y="-24.5" width="4" height="3.5" rx="0.8" />
+      <rect className="bumper" x="47" y="-21" width="13" height="5" rx="1" />
+      {[10, 19, 28].map(x => <rect key={x} className="marker" x={x} y="-64" width="4" height="2" rx="0.5" />)}
+      {/* wheel arch */}
+      <path className="arch" d="M19-15A15 15 0 0 1 49-15" />
+      {beacon}
+    </g>
+  )
+}
+
+/** A truck wheel: tyre, tread ring, two-tone rim, lug nuts and hub. */
+function Wheel({ x }: { x: number }) {
+  return (
+    <g transform={`translate(${x} 299)`}>
+      <circle className="tyre" r="11" />
+      <circle className="tread" r="9.3" />
+      <circle className="rim" r="6.4" />
+      <circle className="rim-dark" r="4.3" />
+      {[0, 72, 144, 216, 288].map(a => <circle key={a} className="lug" cx={3 * Math.cos((a * Math.PI) / 180)} cy={3 * Math.sin((a * Math.PI) / 180)} r="0.8" />)}
+      <circle className="rim" r="1.5" />
+    </g>
+  )
+}
+
+function DumpTruck() {
+  let ribs = ''
+  for (let x = 362; x < 436; x += 18) ribs += `M${x} 251V283`
+  return (
+    <g>
+      <ellipse className="shadow" cx="420" cy="311" rx="88" ry="4" />
+      <rect className="dark" x="336" y="286" width="164" height="8" />
+      {/* fuel tank, mudflap, rear underrun bar and light */}
+      <rect className="tank" x="408" y="290" width="26" height="11" rx="4" />
+      <path className="strap" d="M414 290v11M428 290v11" />
+      <rect className="dark" x="349" y="291" width="3" height="15" rx="1" />
+      <rect className="dark" x="334" y="294" width="20" height="3" />
+      {/* the load, the tub and its top rail, ribs and tailgate hinge */}
+      <path className="dirt" d="M346 247Q392 219 438 247Z" />
+      <path className="truck" d="M340 247H440V252L436 284H354L340 268Z" />
+      <path className="shade" d="M343 271L354 284H436L437.5 271Z" />
+      <path className="truck-rib" d={ribs + 'M345 264H438'} />
+      <rect className="truck-dark" x="336" y="244.5" width="107" height="5" rx="1" />
+      <circle className="dark" cx="341" cy="252" r="2.3" />
+      <rect className="tail-light" x="335" y="275" width="4" height="7" rx="1" />
+      {/* lift ram between tub and cab, and the guard over the cab */}
+      <rect className="ram-steel" x="440" y="256" width="4" height="30" />
+      <path className="truck-dark" d="M436 243H490Q494 243 494 247H436Z" />
+            <g transform="translate(444 310)">
+        <Cab paint="truck" />
+      </g>
+      <circle className="beacon beacon-late" cx="480" cy="240" r="2.6" />
+      {/* arches over the rear pair */}
+      <path className="arch" d="M352 295A14 14 0 0 1 378 295M379 295A14 14 0 0 1 405 295" />
+      {[365, 392, 478].map(x => <Wheel key={x} x={x} />)}
     </g>
   )
 }
 
 function MixerTruck() {
+  let rungs = ''
+  for (let y = 284; y > 246; y -= 7) rungs += `M1434 ${y}h8`
   return (
     <g>
-      {/* formwork box being filled, and the concrete stream from the chute */}
+      {/* formwork box being filled */}
       <rect className="formwork" x="1372" y="296" width="44" height="14" />
       <rect className="concrete" x="1374" y="298" width="40" height="5" />
-      <path className="chute" d="M1434 260L1403 293" />
-      <path className="pour" d="M1402 294L1398 300" />
-      {/* chassis, cab, drum */}
-      <rect className="dark" x="1424" y="286" width="164" height="9" />
-      <path className="mixer-cab" d="M1536 256H1572L1588 274V292H1536Z" />
-      <path className="window" d="M1542 260H1568L1580 274H1542Z" />
-      <circle className="dark" cx="1558" cy="270" r="4.5" />
-      <path className="drum-frame" d="M1446 286L1452 268M1520 286L1514 276" />
-      <g transform="translate(1482 262) rotate(8)">
-        <ellipse className="drum" rx="54" ry="25" />
+      <ellipse className="shadow" cx="1505" cy="311" rx="92" ry="4" />
+      <rect className="dark" x="1420" y="286" width="170" height="8" />
+      <rect className="tank" x="1492" y="290" width="26" height="11" rx="4" />
+      <path className="strap" d="M1498 290v11M1512 290v11" />
+      <rect className="dark" x="1436" y="291" width="3" height="15" rx="1" />
+      <rect className="tail-light" x="1418" y="279" width="4" height="7" rx="1" />
+      {/* water tank and the stands that carry the drum */}
+      <rect className="water-tank" x="1522" y="252" width="11" height="34" rx="4" />
+      <path className="pedestal" d="M1424 286L1430 262H1446L1450 286ZM1500 286L1505 270H1520L1523 286Z" />
+      {/* the drum: pear-shaped, rings, spiral stripes turning, opening at the back */}
+      <g transform="translate(1474 258) rotate(8)">
+        <path className="drum" d={DRUM} />
         <g clipPath="url(#drum-clip)">
           <g className="drum-stripes">
-            {Array.from({ length: 9 }, (_, i) => <path key={i} className="drum-stripe" d={`M${-104 + i * 24} 30L${-86 + i * 24} -30`} />)}
+            {Array.from({ length: 10 }, (_, i) => <path key={i} className="drum-stripe" d={`M${-110 + i * 24} 32L${-90 + i * 24} -32`} />)}
           </g>
         </g>
-        <ellipse className="drum-rim" rx="54" ry="25" />
+        <path className="drum-ring" d="M-44-21Q-39 0-44 21M22-25Q28 0 22 25" />
+        <path className="drum-rim" d={DRUM} />
+        <ellipse className="dark" cx="-60" cy="0" rx="2.5" ry="7" />
       </g>
-      {[1452, 1478, 1564].map(x => (
-        <g key={x}>
-          <circle className="tyre" cx={x} cy="299" r="11" />
-          <circle className="hub" cx={x} cy="299" r="4" />
-        </g>
-      ))}
+      {/* hopper, ladder and the segmented chute on its support arm */}
+      <path className="hopper" d="M1402 234H1428L1421 247H1409Z" />
+      <path className="rail" d={`M1434 288L1436 244M1442 288L1444 244${rungs}`} />
+      <path className="chute" d="M1413 252L1396 292" />
+      <path className="chute-inner" d="M1413 252L1396 292" />
+      <path className="strap" d="M1409 262l5 2M1404 274l5 2M1400 284l5 2" />
+      <path className="arm-rod" d="M1424 290L1404 276" />
+      <path className="pour" d="M1396 292L1393 300" />
+      <g transform="translate(1534 310)">
+        <Cab paint="mixer-cab" />
+      </g>
+      <path className="arch" d="M1439 295A14 14 0 0 1 1465 295M1466 295A14 14 0 0 1 1492 295" />
+      {[1452, 1478, 1568].map(x => <Wheel key={x} x={x} />)}
     </g>
   )
 }
+
+/** The mixer drum's outline, in its own frame (centre at 0, 0). */
+const DRUM = 'M-60-7L-44-21Q-12-30 22-25L48-13Q55 0 48 13L22 25Q-12 30-44 21L-60 7Z'
 
 function Crane() {
   // mast at x 1000–1026; jib out to x 590; the trolley runs between x 715 (over the frame) and 930
