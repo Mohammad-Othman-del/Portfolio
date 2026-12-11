@@ -64,7 +64,7 @@ export function Hackathons() {
                   {code && (
                     <a className="sc-code" href={code.href} target="_blank" rel="noopener">
                       {code.href.includes('github.com') && <GitHubIcon />}
-                      <span>{code.label}</span>
+                      <span>{code.label.endsWith(' on GitHub') ? <>{code.label.slice(0, -10)}<span className="lbl-long"> on GitHub</span></> : code.label}</span>
                     </a>
                   )}
                   {h.project.built.length > 0 && (

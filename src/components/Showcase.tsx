@@ -66,7 +66,7 @@ export function Showcase({ projects, activeId, expanded, onChange, highlightSkil
               {code ? (
                 <a className="sc-code" href={code.href} target="_blank" rel="noopener">
                   <GitHubIcon />
-                  <span>View code on GitHub</span>
+                  <span>View code<span className="lbl-long"> on GitHub</span></span>
                 </a>
               ) : project.privateRepo ? (
                 <span className="sc-private"><LockIcon />Private repo</span>
