@@ -39,8 +39,6 @@ body {
   font-size: 1.0625rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 a { color: var(--link); text-underline-offset: 0.18em; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
@@ -349,24 +347,8 @@ footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--
 .follow li { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 2.8rem; align-items: center; gap: 0.6rem; font-size: 0.92rem; }
 .follow .pct { text-align: right; font-weight: 700; }
 
-/* ═══ Construction site ═════════════════════════════════════
-   Caution tape, signs, steel panels and a blueprint grid: the
-   site is always being built. Colours stay the site's own. */
-
-/* Caution tape: scrolls slowly; still for reduced motion */
-.tape { overflow: hidden; background: var(--hazard); border-block: 3px solid #17202B; }
-.tape-track { display: flex; width: max-content; animation: tape-roll 45s linear infinite; }
-.tape span {
-  display: inline-flex; align-items: center; gap: 1.1rem; padding: 0.3rem 1.1rem; white-space: nowrap;
-  color: #17202B; font-weight: 900; font-stretch: 75%; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.95rem;
-}
-.tape span::after {
-  content: ''; width: 2.6rem; height: 0.85rem; flex: none;
-  background: repeating-linear-gradient(-45deg, #17202B 0 6px, transparent 6px 12px);
-}
-.tape-slow .tape-track { animation-duration: 80s; }
-@keyframes tape-roll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .tape-track { animation: none; } }
+/* ═══ Signs and steel panels ═════════════════════════════════
+   A light construction-site touch; colours stay the site's own. */
 
 /* Section headings as yellow site signs, bolted on */
 .sign-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.5rem; margin-bottom: 1.75rem; }
@@ -599,10 +581,13 @@ dialog.lightbox .lb-bar > .btn:last-child { margin-left: auto; } /* Close stays 
 @media (max-width: 860px) { .hk-stage-photos { order: -2; } }
 
 /* ── Game section and footer ── */
+.game-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.game-head .sign-row { margin-bottom: 0; flex: 1 1 30rem; }
+.game-close { flex: none; margin-top: 0.4rem; }
+.game-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 .game-block { padding-bottom: 0; }
 .game-block .stage { border-top: 3px solid #17202B; }
 footer { padding-bottom: 0; }
-footer .tape { margin-bottom: 0; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 2rem; }
 
 /* ── Phones ──────────────────────────────

@@ -22,10 +22,11 @@ const PAD_BUTTONS: { key: KeyName; label: string }[] = [
 interface HeroProps {
   theme: Theme
   announce: (message: string) => void
+  onClose: () => void
 }
 
 /** The playable level at the bottom of the page, plus its controls and win panel. */
-export function GameSection({ theme, announce }: HeroProps) {
+export function GameSection({ theme, announce, onClose }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const playRef = useRef<HTMLButtonElement>(null)
   const gameRef = useRef<Game | null>(null)
@@ -60,7 +61,13 @@ export function GameSection({ theme, announce }: HeroProps) {
     })
     gameRef.current = game
     robotStore.setStarter(() => game.startLevel())
-    void game.init()
+    void game.init().then(() => {
+      // opened by "Play the level": bring the section into view, then start
+      if (gameRef.current !== game || !robotStore.takePendingStart()) return
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      document.getElementById('game')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      window.setTimeout(() => { if (gameRef.current === game) game.startLevel() }, reduce ? 0 : 450)
+    })
     return () => {
       game.destroy()
       robotStore.setStarter(null)
@@ -105,9 +112,15 @@ export function GameSection({ theme, announce }: HeroProps) {
   return (
     <section className="block game-block" id="game" aria-labelledby="game-h">
       <div className="wrap">
-        <SignHeading id="game-h" note="A small level built for this site. My name is the first stretch of ground; the factory beyond it holds 10 robots.">
-          Testing ground
-        </SignHeading>
+        <div className="game-head">
+          <SignHeading id="game-h" note="A small level built for this site. My name is the first stretch of ground; the factory beyond it holds 10 robots.">
+            Testing ground
+          </SignHeading>
+          <button className="btn btn-small game-close" type="button" onClick={onClose}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            Close the game
+          </button>
+        </div>
       </div>
       <div className="stage" role="region" aria-label="Mini game">
         <canvas
