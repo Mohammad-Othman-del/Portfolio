@@ -13,7 +13,7 @@ export function Masthead() {
           Fourth-year software engineering student at Azrieli College in Jerusalem. I build online multiplayer games in Unity and full-stack web apps in React.
         </p>
         <p className="sub">
-          I'm looking for a student or junior software engineer position. Below are my projects, a hackathon, and at the very bottom, a small game built for this site.
+          I'm looking for a student or junior software engineer position. Below are my projects and a hackathon. There's also a small game hidden in the first project.
         </p>
         <div className="btn-row">
           <ResumeLink className="btn btn-primary">

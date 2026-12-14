@@ -1,9 +1,9 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Contact } from './components/Contact'
-import { CautionTape } from './components/Construction'
 import { Education } from './components/Education'
 import { GameSection } from './components/GameSection'
 import { SiteScene } from './components/SiteScene'
+import { robotStore, useGameOpen } from './game/store'
 import { Hackathons } from './components/Hackathons'
 import { Masthead } from './components/Masthead'
 import { Projects } from './components/Projects'
@@ -23,12 +23,31 @@ export default function App() {
   const [filter, setFilter] = useState<ProjectFilter>({ cat: 'all', skill: null })
   const [deck, setDeck] = useState<DeckState>({ id: null, expanded: false })
   const [liveMessage, setLiveMessage] = useState('')
+  const gameOpen = useGameOpen()
+
+  // a link straight to #game opens the (normally hidden) game section
+  useEffect(() => {
+    const check = () => { if (location.hash === '#game') robotStore.openGame() }
+    check()
+    addEventListener('hashchange', check)
+    return () => removeEventListener('hashchange', check)
+  }, [])
+  useEffect(() => {
+    if (gameOpen && location.hash === '#game') document.getElementById('game')?.scrollIntoView()
+  }, [gameOpen])
+
 
   /** Read a message out to screen-reader users. */
   const announce = useCallback((message: string) => {
     setLiveMessage('')
     window.setTimeout(() => setLiveMessage(message), 30)
   }, [])
+
+  const closeGame = () => {
+    robotStore.closeGame()
+    if (location.hash === '#game') history.replaceState(null, '', location.pathname + location.search)
+    announce('The game is closed. Play the level in the first project opens it again.')
+  }
 
   /** Show one project in the deck with its details open (used by the Education link). */
   const openProject = (id: string) => {
@@ -55,11 +74,10 @@ export default function App() {
         <Skills onPickSkill={pickSkill} />
         <Education onOpenProject={openProject} />
         <Contact />
-        <GameSection theme={theme} announce={announce} />
+        {gameOpen && <GameSection theme={theme} announce={announce} onClose={closeGame} />}
       </main>
       <SiteScene />
       <footer>
-        <CautionTape text="Work in progress" className="tape-slow" />
         <div className="wrap foot">
           <span>© {YEAR} {PROFILE.name}</span>
           <span>This site is never finished. Last rebuilt {BUILT}.</span>
