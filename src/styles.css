@@ -386,21 +386,7 @@ footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--
 
 /* ── Masthead ── */
 .masthead { position: relative; text-align: center; padding-bottom: clamp(3.5rem, 8vw, 5.5rem); overflow: hidden; }
-.masthead .tape { transform: rotate(-1.4deg); margin: 1.5rem -1rem 0; }
-.site-status {
-  display: inline-flex; align-items: center; gap: 0.6rem; margin: clamp(2.25rem, 6vw, 4rem) 0 1.25rem;
-  padding: 0.4rem 0.9rem; border: 1.5px dashed var(--ink); border-radius: 6px; background: var(--surface);
-  font-size: 0.92rem; font-weight: 600;
-}
-.beacon {
-  width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--hazard); flex: none;
-  animation: beacon 1.4s ease-out infinite;
-}
-@keyframes beacon {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hazard) 75%, transparent); }
-  100% { box-shadow: 0 0 0 0.75rem transparent; }
-}
-@media (prefers-reduced-motion: reduce) { .beacon { animation: none; } }
+.masthead > .wrap { padding-top: clamp(2.75rem, 7vw, 4.75rem); }
 .name {
   margin: 0; font-size: clamp(3.1rem, 11vw, 8.25rem); font-weight: 900; font-stretch: 68%;
   line-height: 0.88; letter-spacing: -0.005em; text-transform: uppercase;
@@ -645,7 +631,6 @@ footer .tape { margin-bottom: 0; }
 
   /* hero */
   .masthead { padding-bottom: 2.75rem; }
-  .site-status { margin-top: 1.75rem; font-size: 0.82rem; text-align: left; line-height: 1.35; }
   .role { margin: 0.85rem 0 1.25rem; }
   .lede { font-size: 1.15rem; }
   .masthead .sub { font-size: 0.98rem; margin-bottom: 1.5rem; }

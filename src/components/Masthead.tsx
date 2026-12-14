@@ -1,18 +1,12 @@
 import { PROFILE } from '../config'
-import { CautionTape } from './Construction'
 import { DownloadIcon, GitHubIcon } from './Icons'
 import { ResumeLink } from './ResumeLink'
 
-/** The top of the page: name, role and the two main actions, on a building site. */
+/** The top of the page: name, role and the two main actions. */
 export function Masthead() {
   return (
     <section className="masthead" aria-labelledby="name-h">
-      <CautionTape />
       <div className="wrap">
-        <p className="site-status">
-          <span className="beacon" aria-hidden="true" />
-          Site status: always under construction. It changes as I learn.
-        </p>
         <h1 id="name-h" className="name">{PROFILE.name}</h1>
         <p className="role">Software Engineering Student</p>
         <p className="lede">
