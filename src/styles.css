@@ -364,6 +364,24 @@ footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--
     radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #17202B 2.4px, transparent 3px);
 }
 .sign-note { margin: 0; color: var(--muted); max-width: 52ch; }
+
+/* Scroll reveal (set by useScrollReveal, only when motion is allowed): the section's
+   stripe draws across, the sign swings in with its letters filling from an outline,
+   then each part rises in turn. */
+section[data-reveal]::before { transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1); clip-path: inset(0); }
+section[data-reveal="hidden"]::before { clip-path: inset(0 100% 0 0); }
+.wrap > [data-reveal] {
+  transition: opacity 0.6s cubic-bezier(0.33, 1, 0.68, 1) var(--reveal-delay, 0ms),
+              transform 0.6s cubic-bezier(0.33, 1, 0.68, 1) var(--reveal-delay, 0ms);
+}
+.wrap > [data-reveal="hidden"] { opacity: 0; transform: translateY(24px); }
+.sign-row[data-reveal] .sign {
+  transition: transform 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) var(--reveal-delay, 0ms),
+              color 0.45s ease-out calc(var(--reveal-delay, 0ms) + 0.4s);
+  -webkit-text-stroke: 1.5px #17202B;
+}
+.sign-row[data-reveal="hidden"] .sign { transform: rotate(-6deg) translateY(-12px); color: transparent; }
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
 .contact .sign { box-shadow: 5px 5px 0 #000; }
 
 /* ── Masthead ── */
