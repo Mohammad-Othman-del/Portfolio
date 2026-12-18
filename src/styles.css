@@ -369,19 +369,39 @@ footer { background: var(--ink); color: color-mix(in srgb, var(--bg) 60%, var(--
 /* ── Masthead ── */
 .masthead { position: relative; text-align: center; padding-bottom: clamp(3.5rem, 8vw, 5.5rem); overflow: hidden; }
 .masthead > .wrap { padding-top: clamp(2.75rem, 7vw, 4.75rem); }
-.name {
-  margin: 0; font-size: clamp(3.1rem, 11vw, 8.25rem); font-weight: 900; font-stretch: 68%;
-  line-height: 0.88; letter-spacing: -0.005em; text-transform: uppercase;
+/* the name drawn as an outline, line by line, with the role in solid letters across it */
+.intro { position: relative; display: grid; place-items: center; margin: 0; font-size: inherit; }
+.intro-name { width: min(100%, 1180px); height: auto; overflow: visible; }
+.intro-name text {
+  font-size: 150px; font-weight: 900; font-stretch: 68%;
+  fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 1400; stroke-dashoffset: 0;
+  animation: intro-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
 }
-.role {
-  display: inline-block; margin: 1rem 0 1.5rem; padding: 0.3rem 0.9rem; transform: rotate(-1deg);
-  background: #17202B; color: var(--hazard); font-weight: 800; font-stretch: 100%; font-size: clamp(1rem, 2vw, 1.2rem);
-  border-radius: 4px;
+.intro-name text + text { animation-delay: 0.45s; }
+.intro-role {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: clamp(1.7rem, 4.6vw, 4rem); font-weight: 900; font-stretch: 75%; line-height: 1;
+  letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink);
+  animation: intro-rise 0.6s cubic-bezier(0.33, 1, 0.68, 1) 1.3s both;
 }
-.lede { font-size: clamp(1.2rem, 2.3vw, 1.55rem); line-height: 1.4; max-width: 42ch; margin: 0 auto 1rem; font-weight: 500; }
-.masthead .sub { max-width: 58ch; margin: 0 auto 1.75rem; color: var(--muted); }
+.intro-when { margin: 1.5rem 0 0; font-size: clamp(1.1rem, 1.8vw, 1.45rem); animation: intro-fade 0.5s ease-out 1.75s both; }
+.intro-tools { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem clamp(1rem, 3vw, 2.6rem); margin: 1.4rem 0 0; padding: 0; }
+.intro-tools li { font-weight: 800; font-size: clamp(1rem, 1.5vw, 1.2rem); letter-spacing: 0.04em; color: var(--muted); animation: intro-fade 0.4s ease-out both; }
+.intro-tools li:nth-child(1) { animation-delay: 2.00s; }
+.intro-tools li:nth-child(2) { animation-delay: 2.07s; }
+.intro-tools li:nth-child(3) { animation-delay: 2.14s; }
+.intro-tools li:nth-child(4) { animation-delay: 2.21s; }
+.intro-tools li:nth-child(5) { animation-delay: 2.28s; }
+.intro-tools li:nth-child(6) { animation-delay: 2.35s; }
+.intro-sub { max-width: 58ch; margin: 1.5rem auto 1.75rem; color: var(--muted); animation: intro-fade 0.5s ease-out 2.3s both; }
+.masthead .btn-row { animation: intro-fade 0.5s ease-out 2.45s both; }
+@keyframes intro-draw { from { stroke-dashoffset: 1400; } }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(24px); letter-spacing: 0.14em; } }
+@keyframes intro-fade { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-name text, .intro-role, .intro-when, .intro-tools li, .intro-sub, .masthead .btn-row { animation: none; }
+}
 .masthead .btn-row { justify-content: center; }
-
 /* ── Projects showcase ── */
 .wrap-wide { max-width: 82rem; }
 .sc { --slant: 5rem; position: relative; }
@@ -616,9 +636,13 @@ footer { padding-bottom: 0; }
 
   /* hero */
   .masthead { padding-bottom: 2.75rem; }
-  .role { margin: 0.85rem 0 1.25rem; }
-  .lede { font-size: 1.15rem; }
-  .masthead .sub { font-size: 0.98rem; margin-bottom: 1.5rem; }
+  .intro-name { width: calc(100% + 1.5rem); max-width: none; }
+  .intro-name text { stroke-width: 2.6; }
+  .intro-role { font-size: 1.6rem; }
+  .intro-when { font-size: 1.02rem; margin-top: 1.1rem; }
+  .intro-tools { gap: 0.4rem 0.85rem; }
+  .intro-tools li { font-size: 0.95rem; }
+  .intro-sub { font-size: 0.98rem; margin-bottom: 1.5rem; }
   .masthead .btn-row { flex-direction: column; align-items: stretch; max-width: 21rem; margin-inline: auto; }
   .masthead .btn-row .btn { justify-content: center; min-height: 3rem; }
 
