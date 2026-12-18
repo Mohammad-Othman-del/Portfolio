@@ -12,6 +12,7 @@ import { Skills } from './components/Skills'
 import { TopBar } from './components/TopBar'
 import { PROFILE } from './config'
 import { useReducedMotion } from './hooks/useMediaQuery'
+import { useScrollReveal } from './hooks/useScrollReveal'
 import { useTheme } from './hooks/useTheme'
 
 const YEAR = new Date().getFullYear()
@@ -24,6 +25,7 @@ export default function App() {
   const [deck, setDeck] = useState<DeckState>({ id: null, expanded: false })
   const [liveMessage, setLiveMessage] = useState('')
   const gameOpen = useGameOpen()
+  useScrollReveal(!reduceMotion, gameOpen)
 
   // a link straight to #game opens the (normally hidden) game section
   useEffect(() => {
